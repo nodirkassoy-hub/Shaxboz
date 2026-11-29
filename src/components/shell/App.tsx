@@ -40,6 +40,7 @@ const MODULES: Record<ModuleId, React.ComponentType> = {
   analytics: lazy(() => import('@/components/modules/Analytics')),
   notifications: lazy(() => import('@/components/modules/Notifications')),
   settings: lazy(() => import('@/components/modules/Settings')),
+  students: lazy(() => import('@/components/modules/Students')),
   // Obuna — o'z manziliga ega sahifa; quyidagi effekt uni ochadi.
   subscription: () => <PageSkeleton />,
 };

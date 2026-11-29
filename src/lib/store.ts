@@ -8,7 +8,9 @@ import { TODAY } from './core/dates';
 import { roleOf } from './rbac';
 import { registerAccount } from './core/coa';
 import { loadDemo, getCached, DemoLoadError, type DemoErrorCode, type DemoPayload } from './demo/loader';
+import { seedSchoolDemo } from './seed/school';
 import type { Brand } from './demo/types';
+import type { OrgType } from './config/org';
 
 export interface LoggedAction { type: string; payload: unknown; ctx: Ctx }
 
@@ -47,6 +49,8 @@ interface Store {
   gate: ModuleId | null;
   /** O‘qish rejimi (yozish yopiq) */
   readOnly: boolean;
+  /** Tashkilot turi (serverdan) — menyu va dashboard shunga moslashadi. */
+  orgType: OrgType | null;
   init: () => Promise<void>;
   initBrand: (b: Brand) => Promise<void>;
   retry: () => Promise<void>;
@@ -86,8 +90,62 @@ function errorState(e: unknown): { status: 'error'; ready: false; error: string;
   };
 }
 
+/**
+ * Demo payload → DB. **Normallashtirish**: eski yoki qisman payload'da yangi
+ * kolleksiyalar (masalan `students`, `groups`) bo‘lmasligi mumkin — modul
+ * `undefined.filter` bilan yiqilmasligi uchun bo‘sh massiv qo‘yiladi.
+ */
 function fromPayload(p: DemoPayload): DB {
-  return JSON.parse(JSON.stringify(p.db)) as DB;
+  const db = JSON.parse(JSON.stringify(p.db)) as DB;
+  return normalizeDb(db);
+}
+
+const ARRAY_FIELDS = [
+  'companies', 'branches', 'warehouses', 'parties', 'products', 'moves', 'entries', 'salesOrders',
+  'invoices', 'bills', 'payments', 'purchaseOrders', 'boms', 'workOrders', 'machines', 'employees',
+  'students', 'groups', 'attendance', 'leaves', 'payrollRuns', 'assets', 'projects', 'budgets',
+  'taxTypes', 'taxObligations', 'documents', 'approvals', 'bankLines', 'leads', 'activities',
+  'audit', 'alertRules', 'schedules', 'periods', 'customAccounts', 'sessions', 'logins', 'readAlerts',
+] as const;
+
+export function normalizeDb(db: DB): DB {
+  const rec = db as unknown as Record<string, unknown>;
+  for (const f of ARRAY_FIELDS) if (!Array.isArray(rec[f])) rec[f] = [];
+  if (!rec.stock || typeof rec.stock !== 'object') rec.stock = {};
+  if (!rec.seq || typeof rec.seq !== 'object') rec.seq = {};
+  return db;
+}
+
+/**
+ * Tashkilot turi bo‘yicha bazani tayyorlash.
+ *
+ * Maktab / o‘quv markazi tanlangan bo‘lsa, demo bazaga o‘quvchilar, guruhlar,
+ * kontrakt hisob-fakturalari va to‘lovlar qo‘shiladi (hammasi haqiqiy
+ * buxgalteriya orqali). Bir marta ishlaydi — takroriy qo‘shilmaydi.
+ */
+/** Joriy tashkilot turi (billing store'dan, sinxron). */
+function currentOrgType(): OrgType | null {
+  try {
+    // Aylanma importni oldini olish uchun lazy require
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('./billing/store') as typeof import('./billing/store');
+    return mod.useBilling.getState().orgType();
+  } catch {
+    return null;
+  }
+}
+
+function applyOrgType(db: DB, type: OrgType | null | undefined): DB {
+  if (type !== 'school') return db;
+  try {
+    const co = db.companies[0];
+    if (!co) return db;
+    seedSchoolDemo(db, { companyId: co.id, branchId: co.branchIds[0] ?? db.branches[0]?.id ?? '', ctx: { user: 'Tizim (demo)', role: 'chief_accountant', date: TODAY } });
+  } catch (e) {
+    // Demo ma’lumot qo‘shilmasa ham asosiy ilova ishlashda davom etadi
+    console.warn('[demo] maktab ma’lumotlari qo‘shilmadi', e);
+  }
+  return db;
 }
 
 function replay(db: DB, log: LoggedAction[]): { db: DB; log: LoggedAction[] } {
@@ -130,6 +188,7 @@ export const useApp = create<Store>((set, get) => ({
   toasts: [],
   gate: null,
   readOnly: false,
+  orgType: null,
   widgets: Object.fromEntries(Object.entries(DEFAULT_WIDGETS).map(([k, v]) => [k, v.map((id) => ({ id, visible: true }))])),
 
   init: async () => {
@@ -146,6 +205,13 @@ export const useApp = create<Store>((set, get) => ({
       let log: LoggedAction[] = [];
       try { log = JSON.parse(localStorage.getItem(LS_LOG) || '[]'); } catch { /* buzilgan log */ }
       const r = replay(fromPayload(payload), log);
+      // Tashkilot turini serverdan aniqlaymiz (maktab → o‘quvchilar bazasi)
+      try {
+        const res = await fetch('/api/billing/organization', { cache: 'no-store' });
+        const o = (await res.json()) as { type?: OrgType | null };
+        if (o?.type) { set({ orgType: o.type }); applyOrgType(r.db, o.type); }
+        else { applyOrgType(r.db, currentOrgType()); }
+      } catch { applyOrgType(r.db, currentOrgType()); }
       set({
         status: 'ready', ready: true, db: r.db, log: r.log,
         widgets: (pref.widgets as Record<string, Widget[]>) || get().widgets,
@@ -172,6 +238,7 @@ export const useApp = create<Store>((set, get) => ({
     const cached = getCached(brand);
     if (cached) {
       const r = replay(fromPayload(cached), get().log);
+      applyOrgType(r.db, currentOrgType());
       set({ brand, db: r.db, log: r.log, status: 'ready', ready: true, nav: { module: 'dashboard' }, filters: defaultFilters() });
       persistPref(get());
       return;

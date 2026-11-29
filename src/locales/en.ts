@@ -11,11 +11,12 @@
 import type { Dict } from './types';
 
 const en: Dict = {
-  'nav.dashboard': 'Dashboard', 'nav.ai': 'AI CFO', 'nav.approvals': 'Approvals', 'nav.accounting': 'Accounting', 'nav.finance': 'Finance & Treasury',
+  'nav.students': 'Students', 'nav.dashboard': 'Dashboard', 'nav.ai': 'AI CFO', 'nav.approvals': 'Approvals', 'nav.accounting': 'Accounting', 'nav.finance': 'Finance & Treasury',
   'nav.sales': 'Sales', 'nav.purchasing': 'Purchasing', 'nav.inventory': 'Inventory', 'nav.warehouse': 'Warehouses', 'nav.manufacturing': 'Manufacturing',
   'nav.crm': 'CRM', 'nav.hr': 'HR & Payroll', 'nav.taxes': 'Taxes', 'nav.documents': 'Documents', 'nav.assets': 'Fixed Assets', 'nav.projects': 'Projects',
   'nav.reports': 'Reports', 'nav.analytics': 'Analytics', 'nav.notifications': 'Notifications', 'nav.subscription': 'Subscription', 'nav.settings': 'Settings',
-  'grp.overview': 'Overview', 'grp.finance': 'Finance', 'grp.operations': 'Operations', 'grp.people': 'Customers & people', 'grp.control': 'Control', 'grp.insights': 'Insights',
+  'grp.overview': 'Overview', 'grp.education': 'Education',
+    'grp.finance': 'Finance', 'grp.operations': 'Operations', 'grp.people': 'Customers & people', 'grp.control': 'Control', 'grp.insights': 'Insights',
   'top.search': 'Search customers, invoices, products, people…', 'top.allCompanies': 'Entire group', 'top.allBranches': 'All branches', 'top.role': 'Role (demo)',
   'common.demo': 'DEMO DATA', 'common.estimate': 'ESTIMATE', 'common.fact': 'FACT', 'common.recommendation': 'RECOMMENDATION', 'common.export': 'Export', 'common.filter': 'Filter',
   'common.save': 'Save', 'common.cancel': 'Cancel', 'common.create': 'Create', 'common.close': 'Close', 'common.viewAll': 'View all', 'common.search': 'Search',

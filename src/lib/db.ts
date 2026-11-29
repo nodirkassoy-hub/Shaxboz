@@ -1,5 +1,6 @@
 import type {
   Company, Branch, Warehouse, Party, Product, StockMap, StockMove, JournalEntry, SalesOrder, Invoice, Bill, Payment,
+  Student, StudyGroup,
   PurchaseOrder, Bom, WorkOrder, Machine, Employee, AttendanceDay, LeaveRequest, PayrollRun, FixedAsset, Project,
   BudgetLine, TaxType, TaxObligation, DocRecord, ApprovalItem, BankLine, Lead, CrmActivity, AuditEvent, AlertRule,
   ReportSchedule, PeriodState, JournalLine, SourceType, Currency, RoleId, Account, Session, LoginEvent, DocLine,
@@ -26,6 +27,9 @@ export interface DB {
   workOrders: WorkOrder[];
   machines: Machine[];
   employees: Employee[];
+  /** Ta’lim moduli (maktab / o‘quv markazi) */
+  students: Student[];
+  groups: StudyGroup[];
   attendance: AttendanceDay[];
   leaves: LeaveRequest[];
   payrollRuns: PayrollRun[];
@@ -57,9 +61,59 @@ export const nowTime = () => new Date().toTimeString().slice(0, 8);
 export class OpError extends Error {}
 export const fail = (msg: string): never => { throw new OpError(msg); };
 
+/**
+ * Yangi ID. `db.seq` hisoblagichi **haqiqiy ma’lumot bilan** solishtiriladi:
+ * demo baza allaqachon `inv1…inv915` kabi ID'larga ega bo‘lishi mumkin, va
+ * faqat hisoblagichga tayanish takroriy ID beradi (yozuvlar ustiga yoziladi,
+ * summalar ikki marta hisoblanadi). Shu sababli mavjud ID'lar tarkibidagi
+ * eng katta raqam ham hisobga olinadi.
+ */
+const idCounter = new WeakMap<DB, Record<string, number>>();
+
+function collectionFor(db: DB, prefix: string): unknown[] | null {
+  const map: Record<string, keyof DB> = {
+    je: 'entries', inv: 'invoices', pay: 'payments', so: 'salesOrders', mv: 'moves', bill: 'bills',
+    po: 'purchaseOrders', wo: 'workOrders', doc: 'documents', ap: 'approvals', au: 'audit',
+    stu: 'students', grp: 'groups', c: 'parties', s: 'parties', p: 'products', e: 'employees',
+    lv: 'leaves', sc: 'schedules', d: 'documents', pr: 'projects', a: 'assets', b: 'boms',
+  };
+  const key = map[prefix];
+  const list = key ? (db[key] as unknown as { id?: string }[]) : null;
+  return Array.isArray(list) ? list : null;
+}
+
+function maxExistingId(db: DB, prefix: string): number {
+  const list = collectionFor(db, prefix);
+  let max = 0;
+  if (list) {
+    for (const rec of list as { id?: string }[]) {
+      const id = rec?.id;
+      if (typeof id === 'string' && id.startsWith(prefix)) {
+        const n = Number(id.slice(prefix.length));
+        if (Number.isFinite(n) && n > max) max = n;
+      }
+    }
+  }
+  return max;
+}
+
 export const nextId = (db: DB, prefix: string) => {
-  db.seq[prefix] = (db.seq[prefix] || 0) + 1;
-  return `${prefix}${db.seq[prefix]}`;
+  let counters = idCounter.get(db);
+  if (!counters) { counters = {}; idCounter.set(db, counters); }
+  // Birinchi chaqiriqda: hisoblagich + mavjud yozuvlardagi eng katta raqam
+  if (counters[prefix] === undefined) {
+    counters[prefix] = Math.max(db.seq[prefix] || 0, maxExistingId(db, prefix));
+  }
+  counters[prefix] += 1;
+  // Kafolat: yaratilgan ID hech qaysi kolleksiyada takrorlanmasin
+  const list = collectionFor(db, prefix);
+  if (list) {
+    const taken = new Set((list as { id?: string }[]).map((r) => r.id));
+    let guard = 0;
+    while (taken.has(`${prefix}${counters[prefix]}`) && guard++ < 100_000) counters[prefix] += 1;
+  }
+  db.seq[prefix] = counters[prefix];
+  return `${prefix}${counters[prefix]}`;
 };
 
 export const nextNo = (db: DB, prefix: string, date: string, pad = 5) => {

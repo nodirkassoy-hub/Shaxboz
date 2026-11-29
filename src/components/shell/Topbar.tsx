@@ -10,6 +10,10 @@ import type { Currency, Lang } from '@/lib/types';
 import { useBadges } from './Sidebar';
 import { deriveAlerts, scopeOf } from '@/lib/analytics';
 import { useMemo } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useBilling } from '@/lib/billing/store';
+import { ORG_TYPE_MAP } from '@/lib/config/org';
 
 const PERIODS = [
   { id: 'mtd', label: 'Shu oy (MTD)', from: monthStart(TODAY), to: TODAY },
@@ -23,6 +27,11 @@ export function Topbar() {
   const { db, filters, setFilters, theme, toggleTheme, lang, setLang, role, setRole, setSearch, openAi, setMobileMenu, go, resetDemo, dispatch } = useApp();
   const t = useT();
   const badges = useBadges();
+  const router = useRouter();
+  const billingAcc = useBilling((s) => s.account);
+  const logout = useBilling((s) => s.logout);
+  const orgDef = billingAcc?.org?.type ? ORG_TYPE_MAP[billingAcc.org.type] : null;
+  const authed = Boolean(billingAcc?.id);
   const company = db.companies.find((c) => c.id === filters.companyId);
   const branches = company ? db.branches.filter((b) => company.branchIds.includes(b.id)) : db.branches;
   const period = PERIODS.find((p) => p.from === filters.from && p.to === filters.to);
@@ -134,6 +143,14 @@ export function Topbar() {
           {(close) => (
             <div>
               <div className="flex items-center gap-2.5 px-2.5 py-2"><Avatar name={roleOf(role).persona} size={36} /><div className="min-w-0"><div className="truncate text-[13px] font-semibold text-t1">{roleOf(role).persona}</div><div className="truncate text-[11.5px] text-t3">{roleOf(role).title}</div></div></div>
+              {orgDef && (
+                <div className="mx-1 mb-1 flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-2.5 py-2">
+                  <span className="grid h-6 w-6 place-items-center rounded-lg bg-accent-soft text-[10px] font-bold text-accent">{orgDef.short.slice(0, 2).toUpperCase()}</span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-[12px] font-semibold text-t1">{orgDef.name}</span>
+                    <span className="block text-[10.5px] text-t3">Tashkilot turi</span></span>
+                  <Link href="/onboarding" onClick={close} className="text-[11px] font-semibold text-accent hover:underline">O‘zgartirish</Link>
+                </div>
+              )}
               <div className="px-2.5 pb-1 pt-2 text-[10.5px] font-semibold uppercase tracking-wider text-t3 flex items-center gap-1.5"><UserCog className="h-3 w-3" /> {t('top.role')} <Badge tone="warn">DEMO</Badge></div>
               <div className="thin-scroll max-h-60 overflow-y-auto">
                 {ROLES.map((r) => <MenuItem key={r.id} active={role === r.id} icon={role === r.id ? <Check className="h-3.5 w-3.5" /> : <span className="block w-3.5" />} onClick={() => { setRole(r.id); close(); }}>{r.label}</MenuItem>)}
@@ -146,7 +163,12 @@ export function Topbar() {
                 <MenuItem icon={theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />} onClick={() => { toggleTheme(); }}>{theme === 'dark' ? 'Yorug‘ rejim' : 'Qorong‘i rejim'}</MenuItem>
                 <MenuItem icon={<Shield className="h-4 w-4" />} onClick={() => { go('settings', 'security'); close(); }}>Xavfsizlik</MenuItem>
                 <MenuItem icon={<RotateCcw className="h-4 w-4" />} onClick={() => { if (confirm('Barcha kiritilgan o‘zgarishlar o‘chiriladi va demo ma’lumotlar qayta tiklanadi. Davom etasizmi?')) { resetDemo(); close(); } }}>Demo ma’lumotlarni tiklash</MenuItem>
-                <MenuItem icon={<LogOut className="h-4 w-4" />} onClick={() => { close(); useApp.getState().toast({ kind: 'info', title: 'Demo rejim', body: 'Autentifikatsiya serveri ulanmagan — chiqish imitatsiya qilinmaydi.' }); }}>Chiqish</MenuItem>
+                <MenuItem icon={<RotateCcw className="h-4 w-4" />} onClick={() => { go('subscription'); close(); }}>Obuna va tarif</MenuItem>
+                {authed ? (
+                  <MenuItem icon={<LogOut className="h-4 w-4" />} onClick={() => { void logout().then(() => router.push('/login')); close(); }}>Chiqish</MenuItem>
+                ) : (
+                  <MenuItem icon={<LogOut className="h-4 w-4" />} onClick={() => { close(); useApp.getState().toast({ kind: 'info', title: 'Demo rejim', body: 'Siz demo rejimdasiz — hisob ochish uchun “Bepul boshlash”.' }); }}>Demo rejimdan chiqish</MenuItem>
+                )}
               </div>
             </div>
           )}

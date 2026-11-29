@@ -51,16 +51,20 @@ function SignupForm() {
     return Object.keys(e).length === 0;
   };
 
-  const submit = (ev: React.FormEvent) => {
+  const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!validate()) { setTop('Formada xatolar bor — belgilangan maydonlarni to‘g‘rilang.'); return; }
     setBusy(true);
-    setTimeout(() => {
-      const r = register({ company: form.company, name: form.name, phone: form.phone, email: form.email, stir: form.stir, password: form.password });
-      setBusy(false);
-      if (!r.ok) { setTop(r.error || 'Ro‘yxatdan o‘tishda xatolik.'); return; }
-      router.push(planId ? `/checkout?plan=${planId}&new=1` : '/app');
-    }, 450);
+    // Haqiqiy server hisobi: cookie, parol hash, sinov sanasi serverda.
+    const r = await register({ company: form.company, name: form.name, phone: form.phone, email: form.email, stir: form.stir, password: form.password });
+    setBusy(false);
+    if (!r.ok) {
+      if (r.errors?.length) setErrors((e) => ({ ...e, ...Object.fromEntries(r.errors!.map((x) => [x.field, x.message])) }));
+      setTop(r.error || 'Ro‘yxatdan o‘tishda xatolik.');
+      return;
+    }
+    // Keyingi qadam — tashkilot turini tanlash (yoki to‘lov sahifasi).
+    router.push(planId ? `/checkout?plan=${planId}&new=1` : '/onboarding');
   };
 
   return (

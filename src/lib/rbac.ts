@@ -28,7 +28,7 @@ const ROE: Perm[] = ['view', 'export'];
 type Matrix = Partial<Record<ModuleId, Perm[]>>;
 const everything = (p: Perm[]): Matrix => Object.fromEntries(MODULE_IDS.map((m) => [m, p])) as Matrix;
 
-export const MODULE_IDS: ModuleId[] = ['dashboard', 'ai', 'approvals', 'accounting', 'finance', 'sales', 'purchasing', 'inventory', 'warehouse', 'manufacturing', 'crm', 'hr', 'taxes', 'documents', 'assets', 'projects', 'reports', 'analytics', 'notifications', 'settings'];
+export const MODULE_IDS: ModuleId[] = ['dashboard', 'ai', 'approvals', 'accounting', 'finance', 'sales', 'purchasing', 'inventory', 'warehouse', 'manufacturing', 'crm', 'hr', 'taxes', 'documents', 'assets', 'projects', 'reports', 'analytics', 'notifications', 'settings', 'students'];
 
 export const PERMISSIONS: Record<RoleId, Matrix> = {
   owner: everything(ALL),

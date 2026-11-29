@@ -2,7 +2,7 @@ import type { Company, Branch, Warehouse, Party, Product, Bom, Machine, Employee
 
 // ─── BALANS GROUP — fictional demo holding ─────────────────────
 export const COMPANIES: Company[] = [
-  { id: 'trd', name: 'Balans Trading', short: 'Trading', legalName: '"BALANS TRADING" MChJ', kind: 'trading', stir: '309 482 115', mfo: '00873', bankAccount: '2020 8000 7051 2345 6001', vatPayer: true, address: 'Toshkent sh., Yunusobod t., Amir Temur ko‘ch., 107B', director: 'Rustam Karimov', costing: 'FIFO', branchIds: ['tas', 'sam', 'bux'], color: '#6366f1' },
+  { id: 'trd', name: 'Balans Trading', short: 'Trading', legalName: '"BALANS TRADING" MChJ', kind: 'trading', stir: '309 482 115', mfo: '00873', bankAccount: '2020 8000 7051 2345 6001', vatPayer: true, address: 'Toshkent sh., Yunusobod t., Amir Temur ko‘ch., 107B', director: 'Rustam Karimov', costing: 'FIFO', branchIds: ['tas', 'sam', 'bux'], color: '#e2661a' },
   { id: 'fac', name: 'Balans Factory', short: 'Factory', legalName: '"BALANS FACTORY" MChJ', kind: 'manufacturing', stir: '310 227 904', mfo: '00440', bankAccount: '2020 8000 3004 4217 9002', vatPayer: true, address: 'Toshkent vil., Chirchiq sh., Sanoat zonasi, 14', director: 'Sardor Alimov', costing: 'AVG', branchIds: ['chr'], color: '#10b981' },
   { id: 'srv', name: 'Balans Services', short: 'Services', legalName: '"BALANS SERVICES" MChJ', kind: 'services', stir: '311 650 382', mfo: '00873', bankAccount: '2020 8000 1051 8870 3003', vatPayer: true, address: 'Toshkent sh., Mirobod t., Nukus ko‘ch., 22', director: 'Kamola Yusupova', costing: 'AVG', branchIds: ['tas'], color: '#f59e0b' },
 ];

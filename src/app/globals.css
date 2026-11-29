@@ -7,24 +7,24 @@
    semantic classes below (bg-app, surface, text-1 …) so that the
    entire UI switches theme without per-component conditionals. */
 :root {
-  --bg: #f4f6fb;
-  --bg-grad-1: rgba(99, 102, 241, 0.10);
-  --bg-grad-2: rgba(16, 185, 129, 0.06);
+  --bg: #f7f6f4;
+  --bg-grad-1: rgba(234, 88, 12, 0.07);
+  --bg-grad-2: rgba(15, 23, 42, 0.04);
   --surface: rgba(255, 255, 255, 0.78);
   --surface-solid: #ffffff;
-  --surface-2: rgba(241, 245, 249, 0.85);
-  --surface-3: #eef2f7;
+  --surface-2: rgba(245, 243, 240, 0.9);
+  --surface-3: #efece8;
   --border: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.14);
   --text-1: #0b1220;
   --text-2: #475569;
   --text-3: #8492a6;
-  --accent: #5b5bf0;
-  --accent-2: #7c6cf6;
-  --accent-soft: rgba(91, 91, 240, 0.10);
-  --pos: #059669;
-  --neg: #dc2626;
-  --warn: #d97706;
+  --accent: #e2661a;
+  --accent-2: #f08a3c;
+  --accent-soft: rgba(226, 102, 26, 0.10);
+  --pos: #0f7a5a;
+  --neg: #c0392b;
+  --warn: #b45309;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
   --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.25);
   --glass-hi: rgba(255, 255, 255, 0.9);
@@ -33,21 +33,21 @@
   color-scheme: light;
 }
 .dark {
-  --bg: #070a12;
-  --bg-grad-1: rgba(99, 102, 241, 0.16);
-  --bg-grad-2: rgba(16, 185, 129, 0.07);
-  --surface: rgba(17, 22, 35, 0.72);
-  --surface-solid: #0f1420;
-  --surface-2: rgba(255, 255, 255, 0.035);
-  --surface-3: #161c2b;
+  --bg: #0e0f11;
+  --bg-grad-1: rgba(234, 88, 12, 0.13);
+  --bg-grad-2: rgba(255, 255, 255, 0.03);
+  --surface: rgba(24, 25, 28, 0.78);
+  --surface-solid: #16171a;
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-3: #1e2024;
   --border: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.13);
-  --text-1: #eef2f8;
-  --text-2: #a3aec2;
-  --text-3: #6b778c;
-  --accent: #7b7bff;
-  --accent-2: #9d8cff;
-  --accent-soft: rgba(123, 123, 255, 0.13);
+  --text-1: #f2f1ef;
+  --text-2: #a8a8a6;
+  --text-3: #74757a;
+  --accent: #f97316;
+  --accent-2: #fb923c;
+  --accent-soft: rgba(249, 115, 22, 0.14);
   --pos: #34d399;
   --neg: #f87171;
   --warn: #fbbf24;
@@ -55,7 +55,7 @@
   --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
   --glass-hi: rgba(255, 255, 255, 0.06);
   --chart-grid: rgba(255, 255, 255, 0.05);
-  --chart-text: #6b778c;
+  --chart-text: #74757a;
   color-scheme: dark;
 }
 
@@ -188,7 +188,7 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   mask-image: radial-gradient(circle at 50% 0%, black, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at 50% 0%, black, transparent 72%);
 }
-.gradient-text { background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 45%, #22d3ee 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradient-text { background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 48%, #f6c26b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .marquee { display: flex; gap: 2.5rem; width: max-content; animation: marquee 38s linear infinite; }
 @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none } }

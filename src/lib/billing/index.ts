@@ -51,8 +51,20 @@ export interface Subscription {
   cancelledAt?: string;
 }
 
+/**
+ * Tashkilot profili — onboardingda yig‘iladi va **doimiy** saqlanadi.
+ * `type` butun interfeysni (menyu, dashboard, AI) belgilaydi.
+ */
+export interface OrgProfile {
+  type: import('@/lib/config/org').OrgType;
+  /** Turga xos + umumiy maydonlar (kalit → qiymat). */
+  data: Record<string, string>;
+  completedAt?: string;
+}
+
 export interface Account {
   id: string;
+  org?: OrgProfile;
   company: { name: string; stir: string; phone: string; email: string; address?: string; bank?: string };
   user: { name: string; email: string; phone: string };
   createdAt: string;
@@ -112,6 +124,8 @@ export function createAccount(input: { company: string; name: string; phone: str
     aiUsage: {},
     vatEnabled: true,
     onboarded: false,
+    // Tur onboardingda tanlanadi — undan oldin neytral "company" emas, `undefined`.
+    org: undefined,
   };
 }
 

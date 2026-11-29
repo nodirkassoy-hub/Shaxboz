@@ -47,9 +47,15 @@ interface BillingStore {
   reset: () => void;
   ent: () => Entitlements;
   canUse: (m: ModuleId) => boolean;
-  register: (input: { company: string; name: string; phone: string; email: string; stir?: string; password: string }) => { ok: boolean; error?: string };
-  login: (email: string, password: string) => { ok: boolean; error?: string };
-  logout: () => void;
+  register: (input: { company: string; name: string; phone: string; email: string; stir?: string; password: string }) => Promise<{ ok: boolean; error?: string; errors?: { field: string; message: string }[] }>;
+  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  logout: () => Promise<void>;
+  /** Tashkilot turini tanlash (doimiy, serverda). */
+  setOrgType: (type: import('@/lib/config/org').OrgType) => Promise<{ ok: boolean; error?: string }>;
+  /** Onboarding profilini yakunlash. */
+  saveOrgProfile: (type: import('@/lib/config/org').OrgType, data: Record<string, string>) => Promise<{ ok: boolean; error?: string; errors?: { field: string; message: string }[] }>;
+  /** Joriy tashkilot turi (menyu/dashboard uchun). */
+  orgType: () => import('@/lib/config/org').OrgType | null;
   startCheckout: (planId: PlanId, cycle: Cycle, method: PaymentMethod) => BillingInvoice;
   pay: (invoiceId: string) => { ok: boolean; error?: string };
   choosePlan: (planId: PlanId, cycle: Cycle) => { ok: boolean; note: string; needPayment?: boolean };
@@ -177,29 +183,105 @@ export const useBilling = create<BillingStore>((set, get) => ({
     return e.modules === 'all' || e.modules.includes(m);
   },
 
-  register: (input) => {
+  /**
+   * Ro‘yxatdan o‘tish — **serverda** hisob yaratiladi (cookie + parol hash).
+   * Ilgari bu yerda faqat localStorage yozilardi: serverda hisob paydo
+   * bo‘lmasdi, login ishlamasdi va sinov sanasi brauzerda qolardi.
+   */
+  register: async (input) => {
     const email = input.email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'Email manzili noto‘g‘ri.' };
     if (!/^\+?[\d\s()-]{9,20}$/.test(input.phone.trim())) return { ok: false, error: 'Telefon raqamini to‘g‘ri kiriting (+998 XX XXX XX XX).' };
     if (input.name.trim().length < 3) return { ok: false, error: 'Ism-familiyani kiriting.' };
-    if (input.company.trim().length < 2) return { ok: false, error: 'Kompaniya nomini kiriting.' };
+    if (input.company.trim().length < 2) return { ok: false, error: 'Tashkilot nomini kiriting.' };
     if (input.password.length < 8) return { ok: false, error: 'Parol kamida 8 belgidan iborat bo‘lishi kerak.' };
     if (!/\d/.test(input.password) || !/[a-zA-Zа-яА-Я]/.test(input.password)) return { ok: false, error: 'Parolda harf va raqam bo‘lishi kerak.' };
-    const acc = createAccount({ company: input.company, name: input.name, phone: input.phone, email, stir: input.stir, today: TODAY });
-    acc.team = [{ id: 'u1', name: input.name.trim(), email, role: 'Egasi (direktor)', status: 'active' }];
-    save(acc); set({ account: acc }); syncReadOnly(acc);
+
+    try {
+      const res = await fetch('/api/billing/signup', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...input, email }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; error?: string; errors?: { field: string; message: string }[]; account?: Account;
+      };
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          error: data.error || data.errors?.[0]?.message || 'Ro‘yxatdan o‘tishda xatolik yuz berdi.',
+          errors: data.errors,
+        };
+      }
+    } catch {
+      return { ok: false, error: 'Serverga ulanmadi. Internetni tekshirib, qayta urinib ko‘ring.' };
+    }
+
+    // Server hisobni yaratdi — holatni undan yuklaymiz (sinov sanasi serverda).
+    await get().syncServer();
+    if (!get().account) {
+      // Of layered fallback: server javob berdi, lekin holat o‘qilmadi
+      const acc = createAccount({ company: input.company, name: input.name, phone: input.phone, email, stir: input.stir, today: TODAY });
+      acc.team = [{ id: 'u1', name: input.name.trim(), email, role: 'direktor', status: 'active' }];
+      save(acc); set({ account: acc }); syncReadOnly(acc);
+    }
     return { ok: true };
   },
 
-  login: (email, password) => {
-    const acc = get().account;
-    if (!acc) return { ok: false, error: 'Hisob topilmadi. Ro‘yxatdan o‘ting.' };
-    if (acc.user.email !== email.trim().toLowerCase()) return { ok: false, error: 'Bu email bilan hisob topilmadi.' };
+  /** Kirish — parol serverda (scrypt) tekshiriladi, cookie o‘rnatiladi. */
+  login: async (email, password) => {
     if (password.length < 8) return { ok: false, error: 'Parol kamida 8 belgi.' };
-    return { ok: true };
+    try {
+      const res = await fetch('/api/billing/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: { message: string }[] };
+      if (!res.ok || !data.ok) return { ok: false, error: data.error || data.errors?.[0]?.message || 'Kirish amalga oshmadi.' };
+      await get().syncServer();
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Serverga ulanmadi. Internetni tekshiring.' };
+    }
   },
 
-  logout: () => { save(null); set({ account: null }); syncReadOnly(null); },
+  logout: async () => {
+    try { await fetch('/api/billing/logout', { method: 'POST' }); } catch { /* oflayn */ }
+    save(null); set({ account: null, server: null }); syncReadOnly(null);
+  },
+
+  setOrgType: async (type) => {
+    try {
+      const res = await fetch('/api/billing/organization', {
+        method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; org?: Account['org']; error?: string };
+      if (!res.ok || !data.ok) return { ok: false, error: data.error || 'Tashkilot turini saqlab bo‘lmadi.' };
+      const acc = get().account;
+      if (acc) { acc.org = data.org; save(acc); set({ account: { ...acc } }); }
+      await get().syncServer();
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Serverga ulanmadi.' };
+    }
+  },
+
+  saveOrgProfile: async (type, data) => {
+    try {
+      const res = await fetch('/api/billing/organization', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, data }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: { field: string; message: string }[] };
+      if (!res.ok || !body.ok) return { ok: false, error: body.error || body.errors?.[0]?.message, errors: body.errors };
+      await get().syncServer();
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Serverga ulanmadi.' };
+    }
+  },
+
+  orgType: () => get().server?.account?.org?.type ?? get().account?.org?.type ?? null,
 
   startCheckout: (planId, cycle, method) => {
     const acc = get().account ?? demoAccount();
