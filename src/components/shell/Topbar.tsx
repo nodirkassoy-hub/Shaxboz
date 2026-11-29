@@ -1,5 +1,5 @@
 'use client';
-import { Search, Bell, Sun, Moon, Menu as MenuIcon, Building2, GitBranch, Coins, CalendarRange, ChevronDown, UserCog, RotateCcw, Sparkles, Check, LogOut, Shield } from 'lucide-react';
+import { Search, Bell, Sun, Moon, Menu as MenuIcon, Building2, GitBranch, Coins, CalendarRange, ChevronDown, UserCog, RotateCcw, Sparkles, Check, LogOut, Shield, Cloud } from 'lucide-react';
 import { useApp } from '@/lib/store';
 import { useT } from '@/lib/i18n';
 import { ROLES, roleOf } from '@/lib/rbac';
@@ -24,7 +24,7 @@ const PERIODS = [
 ];
 
 export function Topbar() {
-  const { db, filters, setFilters, theme, toggleTheme, lang, setLang, role, setRole, setSearch, openAi, setMobileMenu, go, resetDemo, dispatch } = useApp();
+  const { db, filters, setFilters, theme, toggleTheme, lang, setLang, role, setRole, setSearch, openAi, setMobileMenu, go, resetDemo, dispatch, sync } = useApp();
   const t = useT();
   const badges = useBadges();
   const router = useRouter();
@@ -186,6 +186,12 @@ export function Topbar() {
         <select aria-label="Valyuta" className="field h-8 w-auto !py-0 text-[12px] sm:hidden" value={filters.currency} onChange={(e) => setFilters({ currency: e.target.value as Currency })}>
           <option value="UZS">UZS</option><option value="USD">USD</option><option value="EUR">EUR</option>
         </select>
+        {/* Saqlash holati — ish bulutda saqlanyaptimi */}
+        <span title={sync === 'saved' ? 'Barcha o‘zgarishlar serverda saqlandi' : sync === 'saving' ? 'Saqlanmoqda…' : sync === 'conflict' ? 'Boshqa qurilma bilan birlashtirildi' : 'Oflayn: o‘zgarishlar faqat shu brauzerda'}
+          className={`hidden items-center gap-1 rounded-lg border border-line px-1.5 py-1 text-[10.5px] font-medium sm:flex ${sync === 'saved' ? 'text-pos' : sync === 'offline' ? 'text-warn' : 'text-t3'}`}>
+          <Cloud className={`h-3 w-3 ${sync === 'saving' ? 'animate-pulse' : ''}`} />
+          {sync === 'saved' ? 'Bulutda' : sync === 'saving' ? 'Saqlanmoqda' : sync === 'conflict' ? 'Birlashtirildi' : sync === 'offline' ? 'Oflayn' : 'Mahalliy'}
+        </span>
         <button onClick={toggleTheme} className="field grid h-8 w-8 shrink-0 place-items-center !p-0 sm:hidden" aria-label="Mavzu">{theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}</button>
       </div>
     </header>

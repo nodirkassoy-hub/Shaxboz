@@ -12,6 +12,8 @@ import { seedSchoolDemo } from './seed/school';
 import type { Brand } from './demo/types';
 import type { OrgType } from './config/org';
 
+export type LogEntry = LoggedAction;
+
 export interface OnboardingState { loaded: boolean; needs: 'type' | 'profile' | null; completed: boolean; orgName?: string }
 
 export interface LoggedAction { type: string; payload: unknown; ctx: Ctx }
@@ -55,6 +57,8 @@ interface Store {
   orgType: OrgType | null;
   /** Onboarding holati: 'type' — tur tanlanmagan, 'profile' — tur bor lekin profil to‘ldirilmagan, null — tayyor */
   onboarding: OnboardingState;
+  /** Serverga saqlash holati: saved = bulutda, offline = faqat brauzerda */
+  sync: SyncState;
   init: () => Promise<void>;
   setOnboarding: (o: OnboardingState) => void;
   initBrand: (b: Brand) => Promise<void>;
@@ -81,6 +85,15 @@ interface Store {
 }
 
 const LS_LOG = 'balans.log.v4';
+const LS_REV = 'balans.rev.v1';
+const LS_PENDING = 'balans.pending.v1';
+
+/** Server bilan sinxronlash holati (UI'da ko‘rsatiladi). */
+export type SyncState = 'local' | 'saving' | 'saved' | 'offline' | 'conflict';
+let syncState: SyncState = 'local';
+let syncRev = 0;
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+let seenTypes = new Set<string>();
 const LS_PREF = 'balans.pref.v4';
 
 /** Replay qilingan amallar uchun baza nusxasi (JSON klon — toza va tez). */
@@ -141,8 +154,14 @@ function currentOrgType(): OrgType | null {
   }
 }
 
-function applyOrgType(db: DB, type: OrgType | null | undefined): DB {
-  if (type !== 'school') return db;
+/**
+ * Tashkilot turiga mos demo ma’lumotlarni tayyorlaydi.
+ * `opts.seed === false` — serverda allaqachon saqlangan jurnal bor: uni
+ * qayta o‘ynatish maktab bazasini ikki marta qo‘shib yuborardi.
+ */
+function applyOrgType(db: DB, type: OrgType | null | undefined, opts: { seed?: boolean } = {}): DB {
+  if (type !== 'school' || opts.seed === false) return db;
+  if (db.students.length > 0) return db; // allaqachon bor — takrorlamaymiz
   try {
     const co = db.companies[0];
     if (!co) return db;
@@ -154,13 +173,71 @@ function applyOrgType(db: DB, type: OrgType | null | undefined): DB {
   return db;
 }
 
+/**
+ * Jurnalni deterministik baza ustida qayta o‘ynatish.
+ * `lenient` — serverdan kelgan yoki boshqa qurilma yozgan jurnal: ba’zi
+ * amallar eskirgan bo‘lishi mumkin, shuning uchun ular jimgina tashlanadi.
+ * Bunda birorta amal muvaffaqiyatsiz bo‘lsa, uning yozgan yarim holati
+ * qolmasligi uchun butun baza nusxasi qaytariladi (atomar).
+ */
 function replay(db: DB, log: LoggedAction[]): { db: DB; log: LoggedAction[] } {
   const ok: LoggedAction[] = [];
   for (const a of log) {
-    try { runAction(db, a.type, a.payload, a.ctx); ok.push(a); } catch { /* baza o‘zgargan bo‘lsa, amal tashlab yuboriladi */ }
+    const backup = structuredClone(db);
+    try {
+      runAction(db, a.type, a.payload, a.ctx);
+      ok.push(a);
+    } catch {
+      // Amal bajarilmadi — bazani shu amaldan oldingi holatga qaytaramiz
+      for (const k of Object.keys(db)) {
+        (db as unknown as Record<string, unknown>)[k] = (backup as unknown as Record<string, unknown>)[k];
+      }
+    }
   }
   for (const acc of db.customAccounts) registerAccount(acc);
   return { db, log: ok };
+}
+
+// ─── Serverga sinxronlash ─────────────────────────────────────
+// Amallar jurnali serverda hisob bo‘yicha saqlanadi (boshqa qurilmada ham
+// ochiladi). Saqlash `debounce` bilan, oflayn bo‘lsa jimgina qayta uriniladi.
+
+async function pushState(log: LoggedAction[]): Promise<void> {
+  syncState = 'saving';
+  useApp.setState({ sync: 'saving' });
+  try {
+    const res = await fetch('/api/db/state', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ log, rev: syncRev }),
+    });
+    if (res.status === 409) {
+      // Boshqa qurilma oldin yozgan: ularning jurnalini olamiz va qo‘shamiz.
+      const body = (await res.json()) as { rev?: number; log?: LoggedAction[] };
+      const theirs = Array.isArray(body.log) ? body.log : [];
+      const seen = new Set(theirs.map((a) => JSON.stringify([a.type, a.payload])));
+      const mineOnly = log.filter((a) => !seen.has(JSON.stringify([a.type, a.payload])));
+      syncRev = Number(body.rev) || 0;
+      syncState = 'conflict';
+      useApp.setState({ sync: 'conflict' });
+      if (mineOnly.length) await pushState([...theirs, ...mineOnly]);
+      return;
+    }
+    if (!res.ok) { syncState = 'offline'; useApp.setState({ sync: 'offline' }); return; }
+    const body = (await res.json()) as { rev?: number };
+    syncRev = Number(body.rev) || syncRev;
+    try { localStorage.setItem(LS_REV, String(syncRev)); } catch { /* ignore */ }
+    syncState = 'saved';
+    useApp.setState({ sync: 'saved' });
+  } catch {
+    syncState = 'offline';
+    useApp.setState({ sync: 'offline' });
+  }
+}
+
+function scheduleSync(log: LoggedAction[]) {
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { void pushState(log); }, 900);
 }
 
 const defaultFilters = (): Filters => ({ companyId: 'all', branchId: 'all', warehouseId: 'all', currency: 'UZS', from: '2026-09-01', to: TODAY });
@@ -196,6 +273,7 @@ export const useApp = create<Store>((set, get) => ({
   readOnly: false,
   orgType: null,
   onboarding: { loaded: false, needs: null, completed: true },
+  sync: 'local',
   widgets: Object.fromEntries(Object.entries(DEFAULT_WIDGETS).map(([k, v]) => [k, v.map((id) => ({ id, visible: true }))])),
 
   init: async () => {
@@ -211,19 +289,39 @@ export const useApp = create<Store>((set, get) => ({
       const payload = await loadDemo(brand);
       let log: LoggedAction[] = [];
       try { log = JSON.parse(localStorage.getItem(LS_LOG) || '[]'); } catch { /* buzilgan log */ }
-      const r = replay(fromPayload(payload), log);
-      // Tashkilot turini serverdan aniqlaymiz (maktab → o‘quvchilar bazasi)
+      let bootLog: LogEntry[] = log;
+      // Tashkilot turi replay'dan oldin kerak (maktab bazasi turga bog‘liq).
+      let o2: { type?: OrgType | null; needs?: 'type' | 'profile' | null; org?: { completedAt?: string; data?: Record<string, string> } } = {};
       try {
         const res = await fetch('/api/billing/organization', { cache: 'no-store' });
-        const o = (await res.json()) as { type?: OrgType | null; needs?: 'type' | 'profile' | null; org?: { completedAt?: string; data?: Record<string, string> } };
-        if (o?.type) { set({ orgType: o.type }); applyOrgType(r.db, o.type); }
-        else { applyOrgType(r.db, currentOrgType()); }
-        if (o && 'needs' in (o as object)) {
-          set({ onboarding: { loaded: true, needs: o.needs ?? null, completed: !o.needs, orgName: o.org?.data?.legalName || o.org?.data?.brandName } });
+        if (res.ok) o2 = (await res.json()) as typeof o2;
+      } catch { /* oflayn */ }
+      // Serverda saqlangan jurnal bo‘lsa — u manba (boshqa qurilmadagi yozuvlar).
+      try {
+        const res = await fetch('/api/db/state', { cache: 'no-store' });
+        if (res.ok) {
+          const st = (await res.json()) as { rev?: number; log?: LogEntry[] };
+          const serverLog: LogEntry[] = Array.isArray(st.log) ? st.log : [];
+          syncRev = Number(st.rev) || 0;
+          try { localStorage.setItem(LS_REV, String(syncRev)); } catch { /* ignore */ }
+          if (serverLog.length) {
+            bootLog = serverLog;
+            set({ sync: 'saved' });
+            try { localStorage.setItem(LS_LOG, JSON.stringify(serverLog)); } catch { /* ignore */ }
+          } else if (log.length) {
+            // Mahalliy (eski) jurnal bor, serverda yo‘q — birinchi marta yuklaymiz
+            void pushState(log);
+          }
         }
-      } catch { applyOrgType(r.db, currentOrgType()); }
+      } catch { /* oflayn — mahalliy jurnal bilan ishlaymiz */ }
+      if (o2.type) set({ orgType: o2.type });
+      if (o2 && 'needs' in (o2 as object)) {
+        set({ onboarding: { loaded: true, needs: o2.needs ?? null, completed: !o2.needs, orgName: o2.org?.data?.legalName || o2.org?.data?.brandName } });
+      }
+      const r = replay(fromPayload(payload), bootLog);
+      applyOrgType(r.db, o2.type ?? currentOrgType(), { seed: bootLog.length === 0 });
       set({
-        status: 'ready', ready: true, db: r.db, log: r.log,
+        status: 'ready', ready: true, db: r.db, log: bootLog,
         widgets: (pref.widgets as Record<string, Widget[]>) || get().widgets,
         filters: { ...defaultFilters(), ...((pref.filters as Partial<Filters>) || {}) },
       });
@@ -284,6 +382,7 @@ export const useApp = create<Store>((set, get) => ({
       const nextLog = type === 'alert.read' ? log : [...log, { type, payload, ctx }];
       set({ db: draft, log: nextLog });
       try { localStorage.setItem(LS_LOG, JSON.stringify(nextLog)); } catch { /* kvota to‘lgan — jurnal xotirada qoladi */ }
+      scheduleSync(nextLog);
       if (opts?.success && !opts.silent) get().toast({ kind: 'success', title: opts.success });
       return result as never;
     } catch (e) {
