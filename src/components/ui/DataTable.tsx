@@ -2,6 +2,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { cx, Empty, SearchInput } from './index';
+import { useTr } from '@/lib/i18n/ui';
 
 export interface Col<T> {
   key: string; header: ReactNode; cell: (r: T) => ReactNode; sort?: (r: T) => number | string; align?: 'left' | 'right' | 'center';
@@ -13,6 +14,7 @@ export function DataTable<T>({ rows, cols, rowKey, onRow, pageSize = 12, search,
   toolbar?: ReactNode; empty?: ReactNode; dense?: boolean; initialSort?: { key: string; dir: 'asc' | 'desc' }; footer?: ReactNode;
   selectable?: boolean; selected?: Set<string>; onSelect?: (s: Set<string>) => void;
 }) {
+  const { tr } = useTr();
   const [q, setQ] = useState('');
   const [page, setPage] = useState(0);
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' } | undefined>(initialSort);
@@ -33,7 +35,7 @@ export function DataTable<T>({ rows, cols, rowKey, onRow, pageSize = 12, search,
     <div>
       {(search || toolbar) && (
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-          {search && <SearchInput value={q} onChange={(v) => { setQ(v); setPage(0); }} placeholder={searchPlaceholder} className="sm:w-72" />}
+          {search && <SearchInput value={q} onChange={(v) => { setQ(v); setPage(0); }} placeholder={searchPlaceholder ? String(tr(searchPlaceholder)) : undefined} className="sm:w-72" />}
           {toolbar && <div className="flex flex-1 flex-wrap items-center gap-2 sm:justify-end">{toolbar}</div>}
         </div>
       )}
@@ -47,7 +49,7 @@ export function DataTable<T>({ rows, cols, rowKey, onRow, pageSize = 12, search,
                   {selectable && <th className="w-9 px-3"><input type="checkbox" checked={!!allOnPage} onChange={() => { const n = new Set(selected); slice.forEach((r) => (allOnPage ? n.delete(rowKey(r)) : n.add(rowKey(r)))); onSelect?.(n); }} className="accent-[var(--accent)]" /></th>}
                   {cols.map((c) => (
                     <th key={c.key} style={{ width: c.width }} className={cx('whitespace-nowrap px-3 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.04em] text-t3', c.align === 'right' && 'text-right', c.align === 'center' && 'text-center', c.className)}>
-                      {c.sort ? <button onClick={() => toggleSort(c.key)} className={cx('inline-flex items-center gap-1 hover:text-t1', c.align === 'right' && 'flex-row-reverse')}>{c.header}{sort?.key === c.key ? (sort.dir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />) : <ArrowUpDown className="h-3 w-3 opacity-40" />}</button> : c.header}
+                      {c.sort ? <button onClick={() => toggleSort(c.key)} className={cx('inline-flex items-center gap-1 hover:text-t1', c.align === 'right' && 'flex-row-reverse')}>{tr(c.header)}{sort?.key === c.key ? (sort.dir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />) : <ArrowUpDown className="h-3 w-3 opacity-40" />}</button> : tr(c.header)}
                     </th>
                   ))}
                 </tr>
@@ -75,7 +77,7 @@ export function DataTable<T>({ rows, cols, rowKey, onRow, pageSize = 12, search,
                   </div>
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                     {cols.filter((c) => c !== prim && !c.hideMobile).map((c) => (
-                      <div key={c.key} className="min-w-0"><dt className="text-[10.5px] uppercase tracking-wide text-t3">{c.mobileLabel || c.header}</dt><dd className="truncate text-[12.5px] text-t1">{c.cell(r)}</dd></div>
+                      <div key={c.key} className="min-w-0"><dt className="text-[10.5px] uppercase tracking-wide text-t3">{tr(c.mobileLabel || c.header)}</dt><dd className="truncate text-[12.5px] text-t1">{c.cell(r)}</dd></div>
                     ))}
                   </dl>
                 </div>

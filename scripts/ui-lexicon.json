@@ -1,0 +1,5116 @@
+{
+ "keep": [
+  "CRM",
+  "BOM",
+  "RFQ",
+  "PO",
+  "QC",
+  "HR",
+  "AI",
+  "CFO",
+  "CEO",
+  "ERP",
+  "API",
+  "PDF",
+  "Excel",
+  "Word",
+  "Telegram",
+  "UZS",
+  "USD",
+  "EUR",
+  "QQS",
+  "STIR",
+  "ERI",
+  "Didox",
+  "Faktura.uz",
+  "Balans",
+  "1C",
+  "BALANS",
+  "Demo",
+  "API",
+  "Email",
+  "SMS",
+  "QC",
+  "SKU",
+  "KPI",
+  "YTD",
+  "CSV",
+  "XML"
+ ],
+ "phrases": {
+  "Bekor qilish": [
+   "Отмена",
+   "Cancel"
+  ],
+  "Saqlash": [
+   "Сохранить",
+   "Save"
+  ],
+  "Yaratish": [
+   "Создать",
+   "Create"
+  ],
+  "Tasdiqlash": [
+   "Утвердить",
+   "Approve"
+  ],
+  "Rad etish": [
+   "Отклонить",
+   "Reject"
+  ],
+  "O‘chirish": [
+   "Удалить",
+   "Delete"
+  ],
+  "Tahrirlash": [
+   "Редактировать",
+   "Edit"
+  ],
+  "Qo‘shish": [
+   "Добавить",
+   "Add"
+  ],
+  "Yopish": [
+   "Закрыть",
+   "Close"
+  ],
+  "Yuborish": [
+   "Отправить",
+   "Send"
+  ],
+  "Qidirish": [
+   "Поиск",
+   "Search"
+  ],
+  "Barchasi": [
+   "Все",
+   "All"
+  ],
+  "Jami": [
+   "Итого",
+   "Total"
+  ],
+  "Sana": [
+   "Дата",
+   "Date"
+  ],
+  "Summa": [
+   "Сумма",
+   "Amount"
+  ],
+  "Holat": [
+   "Статус",
+   "Status"
+  ],
+  "Harakatlar": [
+   "Действия",
+   "Actions"
+  ],
+  "Nomi": [
+   "Название",
+   "Name"
+  ],
+  "Turi": [
+   "Тип",
+   "Type"
+  ],
+  "Miqdor": [
+   "Количество",
+   "Quantity"
+  ],
+  "Narx": [
+   "Цена",
+   "Price"
+  ],
+  "Kompaniya": [
+   "Компания",
+   "Company"
+  ],
+  "Kontragent": [
+   "Контрагент",
+   "Counterparty"
+  ],
+  "Filial": [
+   "Филиал",
+   "Branch"
+  ],
+  "Ombor": [
+   "Склад",
+   "Warehouse"
+  ],
+  "Xodim": [
+   "Сотрудник",
+   "Employee"
+  ],
+  "Loyiha": [
+   "Проект",
+   "Project"
+  ],
+  "Hisob": [
+   "Счёт",
+   "Account"
+  ],
+  "Tafsilotlar": [
+   "Подробности",
+   "Details"
+  ],
+  "Tarix": [
+   "История",
+   "History"
+  ],
+  "Izoh": [
+   "Примечание",
+   "Note"
+  ],
+  "Yangi": [
+   "Новый",
+   "New"
+  ],
+  "Qoralama": [
+   "Черновик",
+   "Draft"
+  ],
+  "Tasdiqlangan": [
+   "Утверждён",
+   "Approved"
+  ],
+  "Rad etilgan": [
+   "Отклонён",
+   "Rejected"
+  ],
+  "Arxiv": [
+   "Архив",
+   "Archive"
+  ],
+  "Imzolangan": [
+   "Подписан",
+   "Signed"
+  ],
+  "To‘langan": [
+   "Оплачен",
+   "Paid"
+  ],
+  "To‘lanmagan": [
+   "Не оплачен",
+   "Unpaid"
+  ],
+  "Bugun": [
+   "Сегодня",
+   "Today"
+  ],
+  "Kecha": [
+   "Вчера",
+   "Yesterday"
+  ],
+  "Bu hafta": [
+   "Эта неделя",
+   "This week"
+  ],
+  "Bu oy": [
+   "Этот месяц",
+   "This month"
+  ],
+  "O‘tgan oy": [
+   "Прошлый месяц",
+   "Last month"
+  ],
+  "Bu yil": [
+   "Этот год",
+   "This year"
+  ],
+  "Barcha kompaniyalar": [
+   "Все компании",
+   "All companies"
+  ],
+  "Barcha filiallar": [
+   "Все филиалы",
+   "All branches"
+  ],
+  "Barcha omborlar": [
+   "Все склады",
+   "All warehouses"
+  ],
+  "Barcha turlar": [
+   "Все типы",
+   "All types"
+  ],
+  "Barcha holatlar": [
+   "Все статусы",
+   "All statuses"
+  ],
+  "Barcha modullar": [
+   "Все модули",
+   "All modules"
+  ],
+  "Daromad": [
+   "Доход",
+   "Revenue"
+  ],
+  "Xarajat": [
+   "Расход",
+   "Expense"
+  ],
+  "Foyda": [
+   "Прибыль",
+   "Profit"
+  ],
+  "Zarar": [
+   "Убыток",
+   "Loss"
+  ],
+  "Balans": [
+   "Баланс",
+   "Balance"
+  ],
+  "Aktiv": [
+   "Актив",
+   "Asset"
+  ],
+  "Passiv": [
+   "Пассив",
+   "Liability"
+  ],
+  "Kapital": [
+   "Капитал",
+   "Equity"
+  ],
+  "Naqd pul": [
+   "Наличные",
+   "Cash"
+  ],
+  "Bank": [
+   "Банк",
+   "Bank"
+  ],
+  "Debitorlik": [
+   "Дебиторская задолженность",
+   "Receivables"
+  ],
+  "Kreditorlik": [
+   "Кредиторская задолженность",
+   "Payables"
+  ],
+  "Soliq": [
+   "Налог",
+   "Tax"
+  ],
+  "Byudjet": [
+   "Бюджет",
+   "Budget"
+  ],
+  "Prognoz": [
+   "Прогноз",
+   "Forecast"
+  ],
+  "Ta’minotchi": [
+   "Поставщик",
+   "Supplier"
+  ],
+  "Mijoz": [
+   "Клиент",
+   "Customer"
+  ],
+  "Mijozlar": [
+   "Клиенты",
+   "Customers"
+  ],
+  "Mahsulot": [
+   "Товар",
+   "Product"
+  ],
+  "Buyurtma": [
+   "Заказ",
+   "Order"
+  ],
+  "Xarid": [
+   "Закупки",
+   "Purchasing"
+  ],
+  "Sotuv": [
+   "Продажи",
+   "Sales"
+  ],
+  "Ishlab chiqarish": [
+   "Производство",
+   "Production"
+  ],
+  "Buxgalteriya": [
+   "Бухгалтерия",
+   "Accounting"
+  ],
+  "Moliya va g‘aznachilik": [
+   "Финансы и казначейство",
+   "Finance & treasury"
+  ],
+  "Hisobotlar": [
+   "Отчёты",
+   "Reports"
+  ],
+  "Sozlamalar": [
+   "Настройки",
+   "Settings"
+  ],
+  "Bildirishnomalar": [
+   "Уведомления",
+   "Notifications"
+  ],
+  "Boshqaruv paneli": [
+   "Панель управления",
+   "Dashboard"
+  ],
+  "O‘quvchilar": [
+   "Учащиеся",
+   "Students"
+  ],
+  "O‘quvchilar ro‘yxati": [
+   "Список учащихся",
+   "Student list"
+  ],
+  "O‘quvchi": [
+   "Учащийся",
+   "Student"
+  ],
+  "O‘quvchi yo‘q": [
+   "Нет учащихся",
+   "No students"
+  ],
+  "O‘quvchi qabul qilish": [
+   "Принять учащегося",
+   "Enroll student"
+  ],
+  "Guruhlar va sinflar": [
+   "Группы и классы",
+   "Groups & classes"
+  ],
+  "Yangi guruh": [
+   "Новая группа",
+   "New group"
+  ],
+  "Oylar bo‘yicha hisob-fakturalar": [
+   "Счета по месяцам",
+   "Invoices by month"
+  ],
+  "Qarzdor o‘quvchilar": [
+   "Учащиеся с долгом",
+   "Students with debt"
+  ],
+  "Qarzdor yo‘q": [
+   "Должников нет",
+   "No debtors"
+  ],
+  "Oylik kontrakt": [
+   "Месячный контракт",
+   "Monthly contract"
+  ],
+  "O‘qituvchi": [
+   "Преподаватель",
+   "Teacher"
+  ],
+  "Xona": [
+   "Кабинет",
+   "Room"
+  ],
+  "Sig‘im": [
+   "Вместимость",
+   "Capacity"
+  ],
+  "Kontrakt": [
+   "Контракт",
+   "Contract"
+  ],
+  "Faol o‘quvchilar": [
+   "Активные учащиеся",
+   "Active students"
+  ],
+  "Qarz": [
+   "Долг",
+   "Debt"
+  ],
+  "Hisoblar": [
+   "Счета",
+   "Invoices"
+  ],
+  "Ta’lim": [
+   "Обучение",
+   "Education"
+  ],
+  "Ta’lim markazi": [
+   "Учебный центр",
+   "Education center"
+  ],
+  "Ta’lim boshqaruv paneli": [
+   "Панель учебного центра",
+   "Education dashboard"
+  ],
+  "Ustuvor vosita": [
+   "Приоритетный инструмент",
+   "Priority tool"
+  ],
+  "Xato Radar": [
+   "Радар ошибок",
+   "Error Radar"
+  ],
+  "Xato": [
+   "Ошибка",
+   "Error"
+  ],
+  "Xatolar": [
+   "Ошибки",
+   "Errors"
+  ],
+  "Audit jurnali": [
+   "Журнал аудита",
+   "Audit log"
+  ],
+  "Provodka": [
+   "Проводка",
+   "Journal entry"
+  ],
+  "Provodkalar": [
+   "Проводки",
+   "Journal entries"
+  ],
+  "Debet": [
+   "Дебет",
+   "Debit"
+  ],
+  "Kredit": [
+   "Кредит",
+   "Credit"
+  ],
+  "Bosh kitob": [
+   "Главная книга",
+   "General ledger"
+  ],
+  "Hisoblar rejasi": [
+   "План счетов",
+   "Chart of accounts"
+  ],
+  "Yopilgan davr": [
+   "Закрытый период",
+   "Closed period"
+  ],
+  "Storno": [
+   "Сторно",
+   "Reversal"
+  ],
+  "Aylanma": [
+   "Оборот",
+   "Turnover"
+  ],
+  "Boshlang‘ich qoldiq": [
+   "Начальный остаток",
+   "Opening balance"
+  ],
+  "Yakuniy qoldiq": [
+   "Конечный остаток",
+   "Closing balance"
+  ],
+  "Qoldiq": [
+   "Остаток",
+   "Balance"
+  ],
+  "Kirim": [
+   "Приход",
+   "Receipt"
+  ],
+  "Chiqim": [
+   "Расход",
+   "Issue"
+  ],
+  "O‘tkazma": [
+   "Перемещение",
+   "Transfer"
+  ],
+  "Partiya": [
+   "Партия",
+   "Batch"
+  ],
+  "Seriya raqami": [
+   "Серийный номер",
+   "Serial number"
+  ],
+  "Kategoriya": [
+   "Категория",
+   "Category"
+  ],
+  "Birlik": [
+   "Единица",
+   "Unit"
+  ],
+  "Xodimlar": [
+   "Сотрудники",
+   "Employees"
+  ],
+  "Ish haqi": [
+   "Зарплата",
+   "Payroll"
+  ],
+  "Ta’tillar": [
+   "Отпуска",
+   "Leaves"
+  ],
+  "Davomat": [
+   "Посещаемость",
+   "Attendance"
+  ],
+  "Lavozim": [
+   "Должность",
+   "Position"
+  ],
+  "Bo‘lim": [
+   "Отдел",
+   "Department"
+  ],
+  "Bo‘limlar": [
+   "Отделы",
+   "Departments"
+  ],
+  "Oklad": [
+   "Оклад",
+   "Salary"
+  ],
+  "Aktivlar": [
+   "Активы",
+   "Assets"
+  ],
+  "Passivlar": [
+   "Пассивы",
+   "Liabilities"
+  ],
+  "Asosiy vositalar": [
+   "Основные средства",
+   "Fixed assets"
+  ],
+  "Amortizatsiya": [
+   "Амортизация",
+   "Depreciation"
+  ],
+  "Sotib olingan": [
+   "Приобретён",
+   "Purchased"
+  ],
+  "Foydali muddat": [
+   "Срок полезного использования",
+   "Useful life"
+  ],
+  "Usul": [
+   "Метод",
+   "Method"
+  ],
+  "Toifa": [
+   "Категория",
+   "Category"
+  ],
+  "Joylashuv": [
+   "Расположение",
+   "Location"
+  ],
+  "Loyihalar": [
+   "Проекты",
+   "Projects"
+  ],
+  "Rentabellik": [
+   "Рентабельность",
+   "Profitability"
+  ],
+  "Haqiqiy xarajat": [
+   "Фактические затраты",
+   "Actual cost"
+  ],
+  "Mehnat": [
+   "Труд",
+   "Labor"
+  ],
+  "Materiallar": [
+   "Материалы",
+   "Materials"
+  ],
+  "Subpudrat": [
+   "Субподряд",
+   "Subcontract"
+  ],
+  "Xarajat markazi": [
+   "Центр затрат",
+   "Cost center"
+  ],
+  "Ta’minotchilar": [
+   "Поставщики",
+   "Suppliers"
+  ],
+  "Ochiq kreditorlik": [
+   "Открытая кредиторка",
+   "Open payables"
+  ],
+  "O‘z vaqtida yetkazish": [
+   "Доставка в срок",
+   "On-time delivery"
+  ],
+  "Tasdiqlash markazi": [
+   "Центр утверждений",
+   "Approvals center"
+  ],
+  "Qisman qabul": [
+   "Частичная приёмка",
+   "Partial receipt"
+  ],
+  "To‘liq qabul qilish": [
+   "Полная приёмка",
+   "Full receipt"
+  ],
+  "Qabul": [
+   "Приёмка",
+   "Receipt"
+  ],
+  "Bekor": [
+   "Отмена",
+   "Cancel"
+  ],
+  "So‘ragan": [
+   "Запросил",
+   "Requested by"
+  ],
+  "Tasdiqlagan": [
+   "Утвердил",
+   "Approved by"
+  ],
+  "Kutilgan sana": [
+   "Ожидаемая дата",
+   "Expected date"
+  ],
+  "Qabul qilingan": [
+   "Принято",
+   "Received"
+  ],
+  "Takliflar": [
+   "Предложения",
+   "Quotes"
+  ],
+  "Tanlash": [
+   "Выбрать",
+   "Select"
+  ],
+  "Taklif kiritish": [
+   "Внести предложение",
+   "Enter quote"
+  ],
+  "Xarid tarixi": [
+   "История закупок",
+   "Purchase history"
+  ],
+  "Xarajatlar tahlili": [
+   "Анализ расходов",
+   "Expense analysis"
+  ],
+  "Mahsulot rentabelligi": [
+   "Рентабельность товара",
+   "Product profitability"
+  ],
+  "Filiallar rentabelligi": [
+   "Рентабельность филиалов",
+   "Branch profitability"
+  ],
+  "Xaridlar hisoboti": [
+   "Отчёт по закупкам",
+   "Purchasing report"
+  ],
+  "Sotuvlar reestri": [
+   "Реестр продаж",
+   "Sales register"
+  ],
+  "Ishlab chiqarish hisoboti": [
+   "Отчёт по производству",
+   "Production report"
+  ],
+  "Ish haqi hisoboti": [
+   "Отчёт по зарплате",
+   "Payroll report"
+  ],
+  "Hisobotlar markazi": [
+   "Центр отчётов",
+   "Reports center"
+  ],
+  "Davriylik": [
+   "Периодичность",
+   "Frequency"
+  ],
+  "Format": [
+   "Формат",
+   "Format"
+  ],
+  "Kutubxona": [
+   "Библиотека",
+   "Library"
+  ],
+  "Filiallar bo‘yicha sotuv": [
+   "Продажи по филиалам",
+   "Sales by branch"
+  ],
+  "Top mahsulotlar": [
+   "Топ товары",
+   "Top products"
+  ],
+  "Savdo buyurtmalari": [
+   "Заказы на продажу",
+   "Sales orders"
+  ],
+  "Yangi savdo buyurtmasi": [
+   "Новый заказ на продажу",
+   "New sales order"
+  ],
+  "Ishlab chiqarishga yuborish": [
+   "В производство",
+   "Send to production"
+  ],
+  "Buyurtmani bekor qilish": [
+   "Отменить заказ",
+   "Cancel order"
+  ],
+  "Mahsulotlar va narxlar": [
+   "Товары и цены",
+   "Products & prices"
+  ],
+  "Narxlar ro‘yxati": [
+   "Прайс-лист",
+   "Price list"
+  ],
+  "Buyurtmalar": [
+   "Заказы",
+   "Orders"
+  ],
+  "Yetkazish sanasi": [
+   "Дата поставки",
+   "Delivery date"
+  ],
+  "Yetkazish": [
+   "Поставка",
+   "Delivery"
+  ],
+  "Omborda": [
+   "На складе",
+   "In stock"
+  ],
+  "Ko‘rinish va til": [
+   "Вид и язык",
+   "Appearance & language"
+  ],
+  "Demo ma’lumotlar": [
+   "Демо-данные",
+   "Demo data"
+  ],
+  "Kirish xavfsizligi": [
+   "Безопасность входа",
+   "Login security"
+  ],
+  "Faol seanslar": [
+   "Активные сессии",
+   "Active sessions"
+  ],
+  "Kirishlar tarixi": [
+   "История входов",
+   "Login history"
+  ],
+  "Interfeys tili": [
+   "Язык интерфейса",
+   "Interface language"
+  ],
+  "Joriy parol": [
+   "Текущий пароль",
+   "Current password"
+  ],
+  "Yangi parol": [
+   "Новый пароль",
+   "New password"
+  ],
+  "Parolni o‘zgartirish": [
+   "Изменить пароль",
+   "Change password"
+  ],
+  "Rollar va ruxsatlar": [
+   "Роли и права",
+   "Roles & permissions"
+  ],
+  "Modul": [
+   "Модуль",
+   "Module"
+  ],
+  "Barcha foydalanuvchilar": [
+   "Все пользователи",
+   "All users"
+  ],
+  "Ulanmagan": [
+   "Не подключено",
+   "Not connected"
+  ],
+  "Ulash": [
+   "Подключить",
+   "Connect"
+  ],
+  "Ishlaydi": [
+   "Работает",
+   "Working"
+  ],
+  "Tugatish": [
+   "Завершить",
+   "Finish"
+  ],
+  "Chiqish": [
+   "Выход",
+   "Logout"
+  ],
+  "Kirish": [
+   "Вход",
+   "Login"
+  ],
+  "Parol": [
+   "Пароль",
+   "Password"
+  ],
+  "Tizimga kirish": [
+   "Вход в систему",
+   "Sign in"
+  ],
+  "Hisob ochish": [
+   "Открыть счёт",
+   "Create account"
+  ],
+  "Narxlar": [
+   "Цены",
+   "Pricing"
+  ],
+  "Tarifni tanlash": [
+   "Выбрать тариф",
+   "Choose plan"
+  ],
+  "Barcha tariflar": [
+   "Все тарифы",
+   "All plans"
+  ],
+  "Imkoniyatlar": [
+   "Возможности",
+   "Features"
+  ],
+  "Qanday ishlaydi": [
+   "Как это работает",
+   "How it works"
+  ],
+  "Ishonch": [
+   "Доверие",
+   "Trust"
+  ],
+  "Boshqaruv panelini sozlash": [
+   "Настроить панель",
+   "Customize dashboard"
+  ],
+  "Vidjetlar": [
+   "Виджеты",
+   "Widgets"
+  ],
+  "Tayyor": [
+   "Готово",
+   "Done"
+  ],
+  "Yuqoriga": [
+   "Вверх",
+   "Up"
+  ],
+  "Pastga": [
+   "Вниз",
+   "Down"
+  ],
+  "Qayta tasniflash taklifi": [
+   "Предложение переклассификации",
+   "Reclassification proposal"
+  ],
+  "Faylni sinash": [
+   "Проверить файл",
+   "Test file"
+  ],
+  "Provodkani ochish": [
+   "Открыть проводку",
+   "Open entry"
+  ],
+  "Ma’lumot manbalari": [
+   "Источники данных",
+   "Data sources"
+  ],
+  "Tahlil": [
+   "Анализ",
+   "Analysis"
+  ],
+  "Tahlilni ko‘rish": [
+   "Смотреть анализ",
+   "View analysis"
+  ],
+  "Bugungi insightlar": [
+   "Инсайты за сегодня",
+   "Today's insights"
+  ],
+  "So‘rash": [
+   "Спросить",
+   "Ask"
+  ],
+  "Batafsil so‘rash": [
+   "Спросить подробнее",
+   "Ask for details"
+  ],
+  "Xulosa olish": [
+   "Получить вывод",
+   "Get summary"
+  ],
+  "Inson nazorati kafolati": [
+   "Гарантия контроля человеком",
+   "Human-control guarantee"
+  ],
+  "Tasdiqlash markaziga": [
+   "В центр утверждений",
+   "To approvals center"
+  ],
+  "Jami ta’sir": [
+   "Общее влияние",
+   "Total impact"
+  ],
+  "Moliyaviy ta’sir": [
+   "Финансовое влияние",
+   "Financial impact"
+  ],
+  "Nima uchun": [
+   "Почему",
+   "Why"
+  ],
+  "Hujjatni ochish": [
+   "Открыть документ",
+   "Open document"
+  ],
+  "Nima tekshirildi": [
+   "Что проверено",
+   "What was checked"
+  ],
+  "Turi bo‘yicha": [
+   "По типу",
+   "By type"
+  ],
+  "Hal qilindi": [
+   "Решено",
+   "Resolved"
+  ],
+  "Ko‘rib chiqilgan": [
+   "Рассмотрено",
+   "Reviewed"
+  ],
+  "E’tiborsiz": [
+   "Проигнорировано",
+   "Ignored"
+  ],
+  "Shubhali yozuv topilmadi": [
+   "Подозрительных записей нет",
+   "No suspicious records"
+  ],
+  "Hujjat": [
+   "Документ",
+   "Document"
+  ],
+  "Hujjatlar": [
+   "Документы",
+   "Documents"
+  ],
+  "Hujjatlar reestri": [
+   "Реестр документов",
+   "Document register"
+  ],
+  "Yangi hujjat": [
+   "Новый документ",
+   "New document"
+  ],
+  "Imzolash": [
+   "Подписать",
+   "Sign"
+  ],
+  "Arxivlash": [
+   "В архив",
+   "Archive"
+  ],
+  "Hujjat tarixi": [
+   "История документа",
+   "Document history"
+  ],
+  "Yuklab olish": [
+   "Скачать",
+   "Download"
+  ],
+  "To‘lov kalendari": [
+   "Платёжный календарь",
+   "Payment calendar"
+  ],
+  "To‘lovlar": [
+   "Платежи",
+   "Payments"
+  ],
+  "Bank hisoblari va kassa": [
+   "Банковские счета и касса",
+   "Bank accounts & cash"
+  ],
+  "Ichki pul o‘tkazmasi": [
+   "Внутренний перевод",
+   "Internal transfer"
+  ],
+  "Bank operatsiyasini provodka qilish": [
+   "Провести банковскую операцию",
+   "Post bank transaction"
+  ],
+  "Byudjet vs fakt": [
+   "Бюджет vs факт",
+   "Budget vs actual"
+  ],
+  "Jami debitorlik": [
+   "Итого дебиторка",
+   "Total receivables"
+  ],
+  "Jami kreditorlik": [
+   "Итого кредиторка",
+   "Total payables"
+  ],
+  "Muddati o‘tgan": [
+   "Просрочено",
+   "Overdue"
+  ],
+  "Shu hafta": [
+   "На этой неделе",
+   "This week"
+  ],
+  "Oldingi oy": [
+   "Прошлый месяц",
+   "Previous month"
+  ],
+  "Keyingi oy": [
+   "Следующий месяц",
+   "Next month"
+  ],
+  "Moslashtirilgan": [
+   "Сверено",
+   "Matched"
+  ],
+  "Moslanmagan": [
+   "Не сверено",
+   "Unmatched"
+  ],
+  "Pul oqimi prognozi": [
+   "Прогноз денежного потока",
+   "Cash flow forecast"
+  ],
+  "Kassa": [
+   "Касса",
+   "Cash desk"
+  ],
+  "Ko‘chirmani import qilish": [
+   "Импорт выписки",
+   "Import statement"
+  ],
+  "Xarajat hisobi": [
+   "Счёт расходов",
+   "Expense account"
+  ],
+  "Summa (so‘m)": [
+   "Сумма (сум)",
+   "Amount (UZS)"
+  ],
+  "Summa (QQS bilan)": [
+   "Сумма (с НДС)",
+   "Amount (incl. VAT)"
+  ],
+  "Summa (QQSsiz)": [
+   "Сумма (без НДС)",
+   "Amount (excl. VAT)"
+  ],
+  "To‘lash": [
+   "Оплатить",
+   "Pay"
+  ],
+  "To‘lov": [
+   "Платёж",
+   "Payment"
+  ],
+  "To‘lov muddati": [
+   "Срок оплаты",
+   "Due date"
+  ],
+  "To‘lov muddati (kun)": [
+   "Срок оплаты (дни)",
+   "Payment term (days)"
+  ],
+  "Kredit limiti": [
+   "Кредитный лимит",
+   "Credit limit"
+  ],
+  "Segment": [
+   "Сегмент",
+   "Segment"
+  ],
+  "Manba": [
+   "Источник",
+   "Source"
+  ],
+  "Konversiya": [
+   "Конверсия",
+   "Conversion"
+  ],
+  "Aloqa shaxsi": [
+   "Контактное лицо",
+   "Contact person"
+  ],
+  "Taxminiy summa": [
+   "Ожидаемая сумма",
+   "Expected amount"
+  ],
+  "Keyingi qadam": [
+   "Следующий шаг",
+   "Next step"
+  ],
+  "Mas’ul": [
+   "Ответственный",
+   "Owner"
+  ],
+  "Yaratilgan": [
+   "Создан",
+   "Created"
+  ],
+  "Faoliyatlar": [
+   "Активности",
+   "Activities"
+  ],
+  "Faoliyat": [
+   "Активность",
+   "Activity"
+  ],
+  "Faoliyat yo‘q": [
+   "Нет активностей",
+   "No activities"
+  ],
+  "Menejerlar": [
+   "Менеджеры",
+   "Managers"
+  ],
+  "To‘lov odati": [
+   "Платёжная привычка",
+   "Payment habit"
+  ],
+  "So‘nggi to‘lovlar": [
+   "Последние платежи",
+   "Recent payments"
+  ],
+  "Yangi lid": [
+   "Новый лид",
+   "New lead"
+  ],
+  "Bitim yo‘qotildi": [
+   "Сделка проиграна",
+   "Deal lost"
+  ],
+  "Yangi mijoz": [
+   "Новый клиент",
+   "New customer"
+  ],
+  "Mijozlar bazasi": [
+   "База клиентов",
+   "Customer base"
+  ],
+  "Yo‘qotildi": [
+   "Проиграно",
+   "Lost"
+  ],
+  "Ehtimollik": [
+   "Вероятность",
+   "Probability"
+  ],
+  "Vaznli": [
+   "Взвешенный",
+   "Weighted"
+  ],
+  "Guruh": [
+   "Группа",
+   "Group"
+  ],
+  "Bandlik": [
+   "Заполненность",
+   "Occupancy"
+  ],
+  "Faol": [
+   "Активный",
+   "Active"
+  ],
+  "Faol buyurtmalar": [
+   "Активные заказы",
+   "Active orders"
+  ],
+  "Mashina": [
+   "Станок",
+   "Machine"
+  ],
+  "Mashinalar": [
+   "Станки",
+   "Machines"
+  ],
+  "Quvvat": [
+   "Мощность",
+   "Capacity"
+  ],
+  "Brigada": [
+   "Бригада",
+   "Crew"
+  ],
+  "Komponent": [
+   "Компонент",
+   "Component"
+  ],
+  "Jami tannarx": [
+   "Итого себестоимость",
+   "Total cost"
+  ],
+  "Sotuv narxi": [
+   "Цена продажи",
+   "Selling price"
+  ],
+  "Haqiqiy tannarx": [
+   "Фактическая себестоимость",
+   "Actual cost"
+  ],
+  "Standart bo‘yicha": [
+   "По стандарту",
+   "By standard"
+  ],
+  "Ish buyurtmasi": [
+   "Производственный заказ",
+   "Work order"
+  ],
+  "Ish buyurtmalari": [
+   "Производственные заказы",
+   "Work orders"
+  ],
+  "Yangi ish buyurtmasi": [
+   "Новый производственный заказ",
+   "New work order"
+  ],
+  "Sifat nazorati": [
+   "Контроль качества",
+   "Quality control"
+  ],
+  "Xomashyo ehtiyoji": [
+   "Потребность в сырье",
+   "Material requirement"
+  ],
+  "Boshlash": [
+   "Начать",
+   "Start"
+  ],
+  "Natija": [
+   "Результат",
+   "Result"
+  ],
+  "Rejalash": [
+   "Планирование",
+   "Scheduling"
+  ],
+  "Qoldiqlar": [
+   "Остатки",
+   "Balances"
+  ],
+  "Mahsulotlar katalogi": [
+   "Каталог товаров",
+   "Product catalog"
+  ],
+  "Yangi mahsulot": [
+   "Новый товар",
+   "New product"
+  ],
+  "Ombor harakatlari tarixi": [
+   "История движений склада",
+   "Stock movement history"
+  ],
+  "Zaxira qiymati": [
+   "Стоимость запаса",
+   "Inventory value"
+  ],
+  "Rezervlangan": [
+   "Зарезервировано",
+   "Reserved"
+  ],
+  "Faqat kam": [
+   "Только низкий",
+   "Low only"
+  ],
+  "Rezerv": [
+   "Резерв",
+   "Reserve"
+  ],
+  "Partiya hisobi": [
+   "Партионный учёт",
+   "Batch accounting"
+  ],
+  "Standart tannarx": [
+   "Стандартная себестоимость",
+   "Standard cost"
+  ],
+  "Ombor qoldiqlari": [
+   "Остатки на складе",
+   "Warehouse balances"
+  ],
+  "Kam zaxira": [
+   "Низкий запас",
+   "Low stock"
+  ],
+  "Ortiqcha zaxira": [
+   "Избыточный запас",
+   "Overstock"
+  ],
+  "Brak": [
+   "Брак",
+   "Defect"
+  ],
+  "Yaroqli": [
+   "Годный",
+   "Good"
+  ],
+  "Bajarilish": [
+   "Выполнение",
+   "Completion"
+  ],
+  "Reja": [
+   "План",
+   "Plan"
+  ],
+  "Norma": [
+   "Норма",
+   "Norm"
+  ],
+  "Fakt": [
+   "Факт",
+   "Actual"
+  ],
+  "Marja": [
+   "Маржа",
+   "Margin"
+  ],
+  "Yalpi foyda": [
+   "Валовая прибыль",
+   "Gross profit"
+  ],
+  "Yalpi marja": [
+   "Валовая маржа",
+   "Gross margin"
+  ],
+  "Sof foyda": [
+   "Чистая прибыль",
+   "Net profit"
+  ],
+  "Sof marja": [
+   "Чистая маржа",
+   "Net margin"
+  ],
+  "Tushum": [
+   "Выручка",
+   "Revenue"
+  ],
+  "Sotish tannarxi": [
+   "Себестоимость продаж",
+   "Cost of sales"
+  ],
+  "Tannarx": [
+   "Себестоимость",
+   "Cost"
+  ],
+  "Operatsion": [
+   "Операционный",
+   "Operating"
+  ],
+  "Tasdiqlashga yuborish": [
+   "Отправить на утверждение",
+   "Submit for approval"
+  ],
+  "Tasdiq kutilmoqda": [
+   "Ожидает утверждения",
+   "Pending approval"
+  ],
+  "Tasdiqlash kutmoqda": [
+   "Ожидает утверждения",
+   "Awaiting approval"
+  ],
+  "Tasdiqlashlar": [
+   "Утверждения",
+   "Approvals"
+  ],
+  "Qabul qilish": [
+   "Приёмка",
+   "Receive"
+  ],
+  "Ko‘rish": [
+   "Просмотр",
+   "View"
+  ],
+  "Ochish": [
+   "Открыть",
+   "Open"
+  ],
+  "Boshqarish": [
+   "Управление",
+   "Manage"
+  ],
+  "Qaytarish": [
+   "Вернуть",
+   "Return"
+  ],
+  "Keyinroq": [
+   "Позже",
+   "Later"
+  ],
+  "Batafsil": [
+   "Подробнее",
+   "Details"
+  ],
+  "Orqaga": [
+   "Назад",
+   "Back"
+  ],
+  "Oldingi": [
+   "Предыдущий",
+   "Previous"
+  ],
+  "Keyingi": [
+   "Следующий",
+   "Next"
+  ],
+  "Eksport": [
+   "Экспорт",
+   "Export"
+  ],
+  "Import": [
+   "Импорт",
+   "Import"
+  ],
+  "Sabab": [
+   "Причина",
+   "Reason"
+  ],
+  "Mavzu": [
+   "Тема",
+   "Subject"
+  ],
+  "Telefon": [
+   "Телефон",
+   "Phone"
+  ],
+  "Manzil": [
+   "Адрес",
+   "Address"
+  ],
+  "Yuridik nomi": [
+   "Юридическое название",
+   "Legal name"
+  ],
+  "Direktor": [
+   "Директор",
+   "Director"
+  ],
+  "Yuridik manzil": [
+   "Юридический адрес",
+   "Legal address"
+  ],
+  "Soliq majburiyatlari": [
+   "Налоговые обязательства",
+   "Tax obligations"
+  ],
+  "Soliq to‘lovi": [
+   "Налоговый платёж",
+   "Tax payment"
+  ],
+  "Ochiq majburiyatlar": [
+   "Открытые обязательства",
+   "Open obligations"
+  ],
+  "Eng yaqin muddat": [
+   "Ближайший срок",
+   "Nearest due date"
+  ],
+  "Soliq markazi": [
+   "Налоговый центр",
+   "Tax center"
+  ],
+  "Soliq kalendari": [
+   "Налоговый календарь",
+   "Tax calendar"
+  ],
+  "Stavkalar, muddat va hisoblar — kod ichida qattiq yozilmagan": [
+   "Ставки, сроки и счета настраиваются",
+   "Rates, deadlines and accounts are configurable"
+  ],
+  "Buxgalteriya provodkalaridan avtomatik hisoblanadi": [
+   "Рассчитывается автоматически по проводкам",
+   "Calculated automatically from journal entries"
+  ],
+  "Tekshirildi": [
+   "Проверено",
+   "Verified"
+  ],
+  "Sozlash": [
+   "Настроить",
+   "Configure"
+  ],
+  "Yoqilgan": [
+   "Включено",
+   "Enabled"
+  ],
+  "Nostandart": [
+   "Нестандартный",
+   "Unusual"
+  ],
+  "Barcha qator": [
+   "Все строки",
+   "All rows"
+  ],
+  "To‘g‘ri": [
+   "Верно",
+   "Correct"
+  ],
+  "Namuna shablon (xatolar bilan — tekshiruvni sinash uchun)": [
+   "Пример шаблона (с ошибками — для проверки)",
+   "Sample template (with errors — for testing)"
+  ],
+  "Import muvaffaqiyatli yakunlandi": [
+   "Импорт успешно завершён",
+   "Import completed successfully"
+  ],
+  "Xato qatorlarni o‘tkazib yuborib, faqat to‘g‘rilarini import qilish": [
+   "Пропустить ошибочные строки и импортировать верные",
+   "Skip invalid rows and import valid ones"
+  ],
+  "Faylni tanlang": [
+   "Выберите файл",
+   "Choose file"
+  ],
+  "Soat": [
+   "Часы",
+   "Hours"
+  ],
+  "Dam olish": [
+   "Выходной",
+   "Day off"
+  ],
+  "Hozir hisoblash": [
+   "Рассчитать сейчас",
+   "Calculate now"
+  ],
+  "Bonus": [
+   "Бонус",
+   "Bonus"
+  ],
+  "Qo‘lga": [
+   "К выплате",
+   "Net pay"
+  ],
+  "Oylik oklad": [
+   "Месячный оклад",
+   "Monthly salary"
+  ],
+  "Oylik ish haqi fondi": [
+   "Месячный фонд зарплаты",
+   "Monthly payroll fund"
+  ],
+  "O‘rtacha ish haqi": [
+   "Средняя зарплата",
+   "Average salary"
+  ],
+  "To‘lanmagan hisob-kitoblar": [
+   "Неоплаченные расчёты",
+   "Unpaid settlements"
+  ],
+  "Ishga qabul sanasi": [
+   "Дата приёма",
+   "Hire date"
+  ],
+  "Ishga kirgan": [
+   "Принят на работу",
+   "Hired"
+  ],
+  "Ish haqi tarixi": [
+   "История зарплаты",
+   "Salary history"
+  ],
+  "Oklad o‘zgarishlari": [
+   "Изменения оклада",
+   "Salary changes"
+  ],
+  "Yangi oklad": [
+   "Новый оклад",
+   "New salary"
+  ],
+  "Yangi xodim": [
+   "Новый сотрудник",
+   "New employee"
+  ],
+  "Xodimlar ro‘yxati": [
+   "Список сотрудников",
+   "Employee list"
+  ],
+  "Davomat tabeli": [
+   "Табель посещаемости",
+   "Attendance sheet"
+  ],
+  "Ta’til so‘rovi": [
+   "Заявка на отпуск",
+   "Leave request"
+  ],
+  "Ish haqini o‘zgartirish": [
+   "Изменить зарплату",
+   "Change salary"
+  ],
+  "Xarajat turi": [
+   "Тип расхода",
+   "Expense type"
+  ],
+  "Bo‘limlar bo‘yicha ish haqi fondi": [
+   "Фонд зарплаты по отделам",
+   "Payroll fund by department"
+  ],
+  "Aktivlar reestri": [
+   "Реестр активов",
+   "Asset register"
+  ],
+  "Asosiy vositalar reestri": [
+   "Реестр основных средств",
+   "Fixed asset register"
+  ],
+  "Aktivni hisobdan chiqarish": [
+   "Списать актив",
+   "Write off asset"
+  ],
+  "Asosiy vositani qabul qilish": [
+   "Принять основное средство",
+   "Accept fixed asset"
+  ],
+  "Boshlang‘ich qiymat": [
+   "Первоначальная стоимость",
+   "Initial cost"
+  ],
+  "Jamg‘arilgan amortizatsiya": [
+   "Накопленная амортизация",
+   "Accumulated depreciation"
+  ],
+  "Oylik amortizatsiya": [
+   "Месячная амортизация",
+   "Monthly depreciation"
+  ],
+  "Mas’ul xodim": [
+   "Ответственный сотрудник",
+   "Responsible employee"
+  ],
+  "Hisoblash va provodka qilish": [
+   "Рассчитать и провести",
+   "Calculate & post"
+  ],
+  "Qoldiq qiymati": [
+   "Остаточная стоимость",
+   "Book value"
+  ],
+  "Aktiv qabul qilish": [
+   "Приём актива",
+   "Accept asset"
+  ],
+  "Hisobdan chiqarish": [
+   "Списание",
+   "Write-off"
+  ],
+  "Jamg‘arilgan": [
+   "Накоплено",
+   "Accumulated"
+  ],
+  "Bankdan darhol": [
+   "Сразу из банка",
+   "Immediately from bank"
+  ],
+  "Loyihalar hisobi": [
+   "Учёт проектов",
+   "Project accounting"
+  ],
+  "Loyihalar rentabelligi": [
+   "Рентабельность проектов",
+   "Project profitability"
+  ],
+  "Tushum vs xarajat tarkibi": [
+   "Выручка vs структура затрат",
+   "Revenue vs cost structure"
+  ],
+  "Tanlangan kompaniyada loyihalar yo‘q": [
+   "У выбранной компании нет проектов",
+   "Selected company has no projects"
+  ],
+  "Tanlangan kompaniyada ishlab chiqarish yo‘q.": [
+   "У выбранной компании нет производства.",
+   "Selected company has no production."
+  ],
+  "Bildirishnomalar markazi": [
+   "Центр уведомлений",
+   "Notification center"
+  ],
+  "Bildirishnoma yo‘q": [
+   "Нет уведомлений",
+   "No notifications"
+  ],
+  "Ogohlantirish qoidalari": [
+   "Правила оповещений",
+   "Alert rules"
+  ],
+  "Chegara": [
+   "Порог",
+   "Threshold"
+  ],
+  "O‘qildi": [
+   "Прочитано",
+   "Read"
+  ],
+  "Yoqish/o‘chirish": [
+   "Вкл/выкл",
+   "On/off"
+  ],
+  "Email va Telegram kanallari ulanmagan — faqat ilova ichida ko‘rsatiladi": [
+   "Email и Telegram не подключены — показывается только в приложении",
+   "Email and Telegram are not connected — shown in-app only"
+  ],
+  "Nima bo‘lyapti?": [
+   "Что происходит?",
+   "What is happening?"
+  ],
+  "Nimaga e’tibor kerak?": [
+   "На что обратить внимание?",
+   "What needs attention?"
+  ],
+  "Bugungi vazifalar": [
+   "Задачи на сегодня",
+   "Today's tasks"
+  ],
+  "So‘nggi provodkalar": [
+   "Последние проводки",
+   "Recent entries"
+  ],
+  "Davrlarni yopish": [
+   "Закрытие периодов",
+   "Close periods"
+  ],
+  "Bank rekonsiliatsiyasi": [
+   "Банковская сверка",
+   "Bank reconciliation"
+  ],
+  "Pul qoldig‘i (bugun)": [
+   "Остаток денег (сегодня)",
+   "Cash balance (today)"
+  ],
+  "Kassa + bank qoldig‘i": [
+   "Остаток кассы + банка",
+   "Cash + bank balance"
+  ],
+  "Pul oqimi va prognoz": [
+   "Денежный поток и прогноз",
+   "Cash flow & forecast"
+  ],
+  "G‘aznachilik va to‘lov kalendari": [
+   "Казначейство и платёжный календарь",
+   "Treasury & payment calendar"
+  ],
+  "Biznes salomatligi": [
+   "Здоровье бизнеса",
+   "Business health"
+  ],
+  "Buxgalteriya navbati": [
+   "Очередь бухгалтерии",
+   "Accounting queue"
+  ],
+  "Moslashtirish": [
+   "Сверка",
+   "Reconcile"
+  ],
+  "Navbat bo‘sh": [
+   "Очередь пуста",
+   "Queue is empty"
+  ],
+  "Markaz": [
+   "Центр",
+   "Center"
+  ],
+  "Moliyaviy dinamika": [
+   "Финансовая динамика",
+   "Financial dynamics"
+  ],
+  "Guruh kompaniyalari": [
+   "Компании группы",
+   "Group companies"
+  ],
+  "Kreditorlik va to‘lovlar": [
+   "Кредиторка и платежи",
+   "Payables & payments"
+  ],
+  "Byudjet nazorati": [
+   "Контроль бюджета",
+   "Budget control"
+  ],
+  "Kutilayotgan kirim": [
+   "Ожидаемый приход",
+   "Expected receipt"
+  ],
+  "Kutilayotgan kirim yo‘q": [
+   "Ожидаемого прихода нет",
+   "No expected receipts"
+  ],
+  "Ombor harakatlari": [
+   "Движения склада",
+   "Stock movements"
+  ],
+  "Jo‘natish navbati": [
+   "Очередь отгрузки",
+   "Shipping queue"
+  ],
+  "Jo‘natish": [
+   "Отгрузка",
+   "Ship"
+  ],
+  "Debitorlik yoshi": [
+   "Возраст дебиторки",
+   "Receivables aging"
+  ],
+  "Top mijozlar": [
+   "Топ клиенты",
+   "Top customers"
+  ],
+  "Ochiq bitimlar": [
+   "Открытые сделки",
+   "Open deals"
+  ],
+  "So‘nggi harakatlar": [
+   "Последние действия",
+   "Recent actions"
+  ],
+  "Mijozlar rentabelligi": [
+   "Рентабельность клиентов",
+   "Customer profitability"
+  ],
+  "Omborlar bandligi": [
+   "Заполненность складов",
+   "Warehouse utilization"
+  ],
+  "Faol ish buyurtmalari": [
+   "Активные производственные заказы",
+   "Active work orders"
+  ],
+  "Xomashyo holati": [
+   "Состояние сырья",
+   "Material status"
+  ],
+  "Zavod ishlab chiqarish grafigi": [
+   "График производства завода",
+   "Factory production schedule"
+  ],
+  "Sotuv paneli": [
+   "Панель продаж",
+   "Sales dashboard"
+  ],
+  "Xarid paneli": [
+   "Панель закупок",
+   "Purchasing dashboard"
+  ],
+  "Ta’minotchilar samaradorligi": [
+   "Эффективность поставщиков",
+   "Supplier performance"
+  ],
+  "Ta’minotchilar samaradorligi (YTD)": [
+   "Эффективность поставщиков (YTD)",
+   "Supplier performance (YTD)"
+  ],
+  "Ish haqi holati": [
+   "Статус зарплаты",
+   "Payroll status"
+  ],
+  "Auditor paneli": [
+   "Панель аудитора",
+   "Auditor dashboard"
+  ],
+  "Nazorat tekshiruvlari": [
+   "Контрольные проверки",
+   "Control checks"
+  ],
+  "Mening vazifalarim": [
+   "Мои задачи",
+   "My tasks"
+  ],
+  "Vazifalar": [
+   "Задачи",
+   "Tasks"
+  ],
+  "Ta’til so‘rash": [
+   "Запросить отпуск",
+   "Request leave"
+  ],
+  "Xodimlar, davomat, ta’tillar va ish haqi": [
+   "Сотрудники, посещаемость, отпуска и зарплата",
+   "Employees, attendance, leave and payroll"
+  ],
+  "So‘rovlar, RFQ, buyurtmalar va ta’minotchilar": [
+   "Заявки, RFQ, заказы и поставщики",
+   "Requests, RFQ, orders and suppliers"
+  ],
+  "Tushum, bitimlar quvuri va mijozlar": [
+   "Выручка, воронка сделок и клиенты",
+   "Revenue, deal funnel and customers"
+  ],
+  "Quvur": [
+   "Воронка",
+   "Funnel"
+  ],
+  "Shaxsiy vazifalar, so‘rovlar va hujjatlar": [
+   "Личные задачи, заявки и документы",
+   "Personal tasks, requests and documents"
+  ],
+  "So‘rov yo‘q": [
+   "Заявок нет",
+   "No requests"
+  ],
+  "Hisoblash": [
+   "Рассчитать",
+   "Calculate"
+  ],
+  "Barcha ish haqi to‘langan ✓": [
+   "Вся зарплата выплачена ✓",
+   "All payroll paid ✓"
+  ],
+  "Faoliyatlar, qo‘ng‘iroqlar va vazifalar": [
+   "Активности, звонки и задачи",
+   "Activities, calls and tasks"
+  ],
+  "Global qidiruv": [
+   "Глобальный поиск",
+   "Global search"
+  ],
+  "Taqdimot valyutasi": [
+   "Валюта представления",
+   "Presentation currency"
+  ],
+  "Yangi bildirishnoma yo‘q": [
+   "Нет новых уведомлений",
+   "No new notifications"
+  ],
+  "Tashkilot turi": [
+   "Тип организации",
+   "Organization type"
+  ],
+  "Xavfsizlik": [
+   "Безопасность",
+   "Security"
+  ],
+  "Obuna va tarif": [
+   "Подписка и тариф",
+   "Subscription & plan"
+  ],
+  "Demo rejimdan chiqish": [
+   "Выйти из демо",
+   "Exit demo"
+  ],
+  "Ma’lumot topilmadi": [
+   "Данные не найдены",
+   "No data found"
+  ],
+  "Menyuni yig‘ish": [
+   "Свернуть меню",
+   "Collapse menu"
+  ],
+  "Yig‘ish": [
+   "Свернуть",
+   "Collapse"
+  ],
+  "Boshlanish": [
+   "Начало",
+   "Start"
+  ],
+  "Asosiy menyu": [
+   "Главное меню",
+   "Main menu"
+  ],
+  "Menyu": [
+   "Меню",
+   "Menu"
+  ],
+  "Mobil menyu": [
+   "Мобильное меню",
+   "Mobile menu"
+  ],
+  "Valyuta": [
+   "Валюта",
+   "Currency"
+  ],
+  "Profil": [
+   "Профиль",
+   "Profile"
+  ],
+  "Demo ma’lumotlarni tiklash": [
+   "Восстановить демо-данные",
+   "Reset demo data"
+  ],
+  "Demo ma’lumotlarni qayta tiklash": [
+   "Сбросить демо-данные",
+   "Reset demo data"
+  ],
+  "Texnik tafsilot": [
+   "Технические детали",
+   "Technical details"
+  ],
+  "Kutilmagan xatolik": [
+   "Неожиданная ошибка",
+   "Unexpected error"
+  ],
+  "Sahifani qayta yuklab ko‘ring. Muammo takrorlansa, bizga xabar bering.": [
+   "Перезагрузите страницу. Если проблема повторится — сообщите нам.",
+   "Reload the page. If it repeats, let us know."
+  ],
+  "Qayta urinish": [
+   "Повторить",
+   "Retry"
+  ],
+  "Tarifda yopiq": [
+   "Закрыто в тарифе",
+   "Locked in plan"
+  ],
+  "Tarif tanlash": [
+   "Выбрать тариф",
+   "Choose plan"
+  ],
+  "Modul bor": [
+   "Модуль есть",
+   "Module included"
+  ],
+  "Modul yo‘q": [
+   "Модуля нет",
+   "Module not included"
+  ],
+  "Bu versiya": [
+   "Эта версия",
+   "This version"
+  ],
+  "Tarjima namunasi": [
+   "Пример перевода",
+   "Translation example"
+  ],
+  "Siz shu roldasiz": [
+   "Вы в этой роли",
+   "You have this role"
+  ],
+  "Shu rol bilan kirish (demo)": [
+   "Войти в этой роли (демо)",
+   "Switch to this role (demo)"
+  ],
+  "Siz kiritgan barcha o‘zgarishlar o‘chiriladi va boshlang‘ich demo holat qayta yaratiladi.": [
+   "Все ваши изменения будут удалены и восстановлено исходное демо-состояние.",
+   "All your changes are removed and the original demo state is restored."
+  ],
+  "Tiklash": [
+   "Восстановить",
+   "Restore"
+  ],
+  "Kim · nima · qachon · qaysi yozuv — o‘zgartirib/o‘chirib bo‘lmaydi (append-only)": [
+   "Кто · что · когда · какая запись — нельзя изменить/удалить (append-only)",
+   "Who · what · when · which record — cannot be edited/deleted (append-only)"
+  ],
+  "Yangi jurnal provodkasi": [
+   "Новая проводка",
+   "New journal entry"
+  ],
+  "Jurnal provodkalari": [
+   "Проводки журнала",
+   "Journal entries"
+  ],
+  "Provodkani storno qilish": [
+   "Сторнировать проводку",
+   "Reverse entry"
+  ],
+  "Xizmat safari xarajatlari": [
+   "Расходы на командировку",
+   "Travel expenses"
+  ],
+  "Debet va kredit teng bo‘lmaguncha saqlab bo‘lmaydi. Yopilgan davrga yozish taqiqlangan.": [
+   "Нельзя сохранить, пока дебет и кредит не равны. Запись в закрытый период запрещена.",
+   "Cannot save until debit equals credit. Posting into a closed period is forbidden."
+  ],
+  "Qator qo‘shish": [
+   "Добавить строку",
+   "Add row"
+  ],
+  "Oxirgi qatorda farqni yopish": [
+   "Закрыть разницу в последней строке",
+   "Balance in the last row"
+  ],
+  "Hisob qo‘shish": [
+   "Добавить счёт",
+   "Add account"
+  ],
+  "Yangi hisob": [
+   "Новый счёт",
+   "New account"
+  ],
+  "Biznes analitikasi": [
+   "Бизнес-аналитика",
+   "Business analytics"
+  ],
+  "Kompaniyalar ulushi": [
+   "Доля компаний",
+   "Company share"
+  ],
+  "Xarajatlar tarkibi": [
+   "Структура расходов",
+   "Expense structure"
+  ],
+  "Mijozlar reytingi": [
+   "Рейтинг клиентов",
+   "Customer ranking"
+  ],
+  "Marja reytingi": [
+   "Рейтинг маржи",
+   "Margin ranking"
+  ],
+  "Filiallar: tushum va sof foyda": [
+   "Филиалы: выручка и чистая прибыль",
+   "Branches: revenue and net profit"
+  ],
+  "Omborlar samaradorligi": [
+   "Эффективность складов",
+   "Warehouse efficiency"
+  ],
+  "Ishlab chiqarish hajmi va brak": [
+   "Объём производства и брак",
+   "Production volume and defects"
+  ],
+  "Oylik mehnat xarajatlari": [
+   "Месячные затраты на труд",
+   "Monthly labor costs"
+  ],
+  "Ta’minotchilar tahlili (YTD)": [
+   "Анализ поставщиков (YTD)",
+   "Supplier analysis (YTD)"
+  ],
+  "Sof foyda dinamikasi": [
+   "Динамика чистой прибыли",
+   "Net profit dynamics"
+  ],
+  "Oylik tushum va yalpi foyda (2026)": [
+   "Месячная выручка и валовая прибыль (2026)",
+   "Monthly revenue and gross profit (2026)"
+  ],
+  "Tushum oylar bo‘yicha": [
+   "Выручка по месяцам",
+   "Revenue by month"
+  ],
+  "Foyda dinamikasi": [
+   "Динамика прибыли",
+   "Profit dynamics"
+  ],
+  "Oylik pul kirimi, chiqimi va qoldiq": [
+   "Месячный приток, отток и остаток",
+   "Monthly inflow, outflow and balance"
+  ],
+  "Mahsulotlar bo‘yicha yalpi foyda": [
+   "Валовая прибыль по товарам",
+   "Gross profit by product"
+  ],
+  "O‘zgarish: joriy vs oldingi davr": [
+   "Изменение: текущий vs прошлый период",
+   "Change: current vs previous period"
+  ],
+  "Tushum va sof foyda": [
+   "Выручка и чистая прибыль",
+   "Revenue and net profit"
+  ],
+  "Oylik tushum va sof foyda grafigi": [
+   "График месячной выручки и чистой прибыли",
+   "Monthly revenue and net profit chart"
+  ],
+  "Demodan chiqish": [
+   "Выйти из демо",
+   "Exit demo"
+  ],
+  "Bepul boshlash": [
+   "Начать бесплатно",
+   "Start for free"
+  ],
+  "Karta talab qilinmaydi": [
+   "Карта не требуется",
+   "No card required"
+  ],
+  "Istalgan vaqtda bekor qilish": [
+   "Отмена в любой момент",
+   "Cancel anytime"
+  ],
+  "Ma’lumot eksporti doim ochiq": [
+   "Экспорт данных всегда доступен",
+   "Data export always available"
+  ],
+  "Eng ommabop": [
+   "Самый популярный",
+   "Most popular"
+  ],
+  "Kelishuv asosida": [
+   "По договорённости",
+   "By agreement"
+  ],
+  "Ko‘p beriladigan savollar": [
+   "Частые вопросы",
+   "FAQ"
+  ],
+  "Bizga yozing": [
+   "Напишите нам",
+   "Write to us"
+  ],
+  "Hisobingiz yo‘qmi?": [
+   "Нет аккаунта?",
+   "No account?"
+  ],
+  "Ro‘yxatdan o‘tish shart emas —": [
+   "Регистрация не нужна —",
+   "No signup required —"
+  ],
+  "Demo ochish": [
+   "Открыть демо",
+   "Open demo"
+  ],
+  "Demo panelni ochish": [
+   "Открыть демо-панель",
+   "Open demo panel"
+  ],
+  "Demo panelda sinab ko‘rish →": [
+   "Попробовать в демо-панели →",
+   "Try in the demo panel →"
+  ],
+  "Narxlarni ko‘rish": [
+   "Смотреть цены",
+   "View pricing"
+  ],
+  "Tariflarni ko‘rish": [
+   "Смотреть тарифы",
+   "View plans"
+  ],
+  "Birinchi oy bepul, keyin o‘zingizga mos tarif": [
+   "Первый месяц бесплатно, затем подходящий тариф",
+   "First month free, then a plan that fits"
+  ],
+  "Har bo‘lim o‘z ishini to‘liq bajaradi": [
+   "Каждый раздел полностью выполняет свою работу",
+   "Every section fully does its job"
+  ],
+  "Ichida nima bor": [
+   "Что внутри",
+   "What's inside"
+  ],
+  "Kompaniyalar nima uchun tanlaydi": [
+   "Почему компании выбирают",
+   "Why companies choose"
+  ],
+  "To‘liq taqqoslash jadvali →": [
+   "Полная таблица сравнения →",
+   "Full comparison table →"
+  ],
+  "O‘zbekiston biznesi uchun AI platforma": [
+   "AI-платформа для бизнеса Узбекистана",
+   "AI platform for Uzbekistan business"
+  ],
+  "Excel, 1C va Telegram orasida yo‘qolgan raqamlar": [
+   "Цифры, теряющиеся между Excel, 1C и Telegram",
+   "Numbers lost between Excel, 1C and Telegram"
+  ],
+  "Konversiya voronkasi": [
+   "Воронка конверсии",
+   "Conversion funnel"
+  ],
+  "Manba bo‘yicha samaradorlik": [
+   "Эффективность по источникам",
+   "Performance by source"
+  ],
+  "Vaznli quvur": [
+   "Взвешенная воронка",
+   "Weighted pipeline"
+  ],
+  "Guruh kompaniyasi": [
+   "Компания группы",
+   "Group company"
+  ],
+  "Har bir bosqichga yetib kelgan bitimlar": [
+   "Сделки, дошедшие до каждого этапа",
+   "Deals reaching each stage"
+  ],
+  "Lidlar, bitimlar quvuri, mijozlar, faoliyatlar va konversiya": [
+   "Лиды, воронка сделок, клиенты, активности и конверсия",
+   "Leads, deal funnel, customers, activities and conversion"
+  ],
+  "Kartalarni sudrab bosqichni o‘zgartiring yoki kartani oching.": [
+   "Перетащите карточку для смены этапа или откройте её.",
+   "Drag a card to change the stage or open it."
+  ],
+  "Buyurtma yaratish": [
+   "Создать заказ",
+   "Create order"
+  ],
+  "Faoliyatlar va eslatmalar": [
+   "Активности и напоминания",
+   "Activities and reminders"
+  ],
+  "Qarz yo‘q ✓": [
+   "Долга нет ✓",
+   "No debt ✓"
+  ],
+  "Tovar zaxiralari": [
+   "Товарные запасы",
+   "Inventory"
+  ],
+  "Yangi o‘tkazma": [
+   "Новое перемещение",
+   "New transfer"
+  ],
+  "Yangi hisob-faktura": [
+   "Новый счёт-фактура",
+   "New invoice"
+  ],
+  "Mijozdan to‘lov qabul qilish": [
+   "Принять платёж от клиента",
+   "Receive customer payment"
+  ],
+  "Ta’minotchiga to‘lov": [
+   "Платёж поставщику",
+   "Pay supplier"
+  ],
+  "Ta’minotchi hisob-fakturasi (xizmat / xarajat)": [
+   "Счёт поставщика (услуга / расход)",
+   "Supplier invoice (service / expense)"
+  ],
+  "Ta’minotchi hisob-fakturasi": [
+   "Счёт поставщика",
+   "Supplier invoice"
+  ],
+  "Ta’minotchi hisobini kiritish": [
+   "Ввести счёт поставщика",
+   "Enter supplier invoice"
+  ],
+  "Qator": [
+   "Строка",
+   "Row"
+  ],
+  "Yaratish va provodka qilish": [
+   "Создать и провести",
+   "Create & post"
+  ],
+  "Saqlash va provodka": [
+   "Сохранить и провести",
+   "Save & post"
+  ],
+  "Ochiq hisob-faktura yo‘q — to‘lov avans sifatida yoziladi.": [
+   "Нет открытых счетов — платёж будет записан как аванс.",
+   "No open invoices — the payment is recorded as an advance."
+  ],
+  "To‘liq ekran": [
+   "Полный экран",
+   "Full screen"
+  ],
+  "Tozalash": [
+   "Очистить",
+   "Clear"
+  ],
+  "Hammasi to‘g‘ri": [
+   "Всё верно",
+   "All correct"
+  ],
+  "Toza": [
+   "Чисто",
+   "Clean"
+  ],
+  "Hammasini o‘qilgan deb belgilash": [
+   "Отметить всё прочитанным",
+   "Mark all read"
+  ],
+  "Ma’lumotlar bilan bog‘langan · qoidaga asoslangan dvigatel": [
+   "Связано с данными · движок на правилах",
+   "Grounded in data · rule-based engine"
+  ],
+  "Fayl brauzerdan tashqariga yuborilmaydi": [
+   "Файл не покидает браузер",
+   "File does not leave the browser"
+  ],
+  "Bosh kitob va sub-kitoblar tahlil qilinmoqda…": [
+   "Анализируются главная книга и субсчета…",
+   "Analyzing general ledger and subledgers…"
+  ],
+  "Bu amal": [
+   "Это действие",
+   "This action"
+  ],
+  "Eslatmani yopish": [
+   "Закрыть напоминание",
+   "Dismiss reminder"
+  ],
+  "Sizning rolingiz bu so‘rovni tasdiqlay olmaydi (vakolatlar ajratilgan).": [
+   "Ваша роль не может утвердить эту заявку (полномочия разделены).",
+   "Your role cannot approve this request (separation of duties)."
+  ],
+  "O‘zgartirish so‘rash": [
+   "Запросить изменения",
+   "Request changes"
+  ],
+  "Tasdiqlash markazida ko‘rish": [
+   "Смотреть в центре утверждений",
+   "View in approvals center"
+  ],
+  "To‘g‘ridan-to‘g‘ri PO": [
+   "Прямой PO",
+   "Direct PO"
+  ],
+  "Ta’minotchilar bazasi va samaradorlik": [
+   "База поставщиков и эффективность",
+   "Supplier base and performance"
+  ],
+  "Kerakli sana": [
+   "Нужная дата",
+   "Required date"
+  ],
+  "Narxlar ixtiyoriy — RFQ orqali ta’minotchilardan olinadi": [
+   "Цены опциональны — запрашиваются через RFQ",
+   "Prices optional — collected via RFQ"
+  ],
+  "RFQsiz — doimiy ta’minotchi bilan": [
+   "Без RFQ — с постоянным поставщиком",
+   "Without RFQ — with a regular supplier"
+  ],
+  "Tovar kirimi yo‘q (xizmat ta’minotchisi)": [
+   "Нет прихода товара (поставщик услуг)",
+   "No goods receipt (service supplier)"
+  ],
+  "Xarid buyurtmalari": [
+   "Заказы на закупку",
+   "Purchase orders"
+  ],
+  "Ochiq so‘rov yo‘q": [
+   "Нет открытых заявок",
+   "No open requests"
+  ],
+  "Jami (QQSsiz)": [
+   "Итого (без НДС)",
+   "Total (excl. VAT)"
+  ],
+  "Buyurtmaga aylantirish": [
+   "Преобразовать в заказ",
+   "Convert to order"
+  ],
+  "Rezerv bo‘shatiladi. Provodkalar yaratilmagan.": [
+   "Резерв освобождается. Проводки не создаются.",
+   "Reserve is released. No entries created."
+  ],
+  "Yil boshidan tushum, marja va qarzdorlik": [
+   "Выручка, маржа и задолженность с начала года",
+   "Revenue, margin and receivables YTD"
+  ],
+  "Yalpi foyda bo‘yicha": [
+   "По валовой прибыли",
+   "By gross profit"
+  ],
+  "O‘rtacha buyurtma (QQSsiz)": [
+   "Средний заказ (без НДС)",
+   "Average order (excl. VAT)"
+  ],
+  "Omborlar": [
+   "Склады",
+   "Warehouses"
+  ],
+  "Ombordan omborga o‘tkazmalar": [
+   "Перемещения между складами",
+   "Warehouse transfers"
+  ],
+  "Ombordan omborga o‘tkazma": [
+   "Перемещение между складами",
+   "Warehouse transfer"
+  ],
+  "So‘nggi kirimlar": [
+   "Последние приходы",
+   "Recent receipts"
+  ],
+  "Qabul qilinishi kutilayotgan": [
+   "Ожидается приёмка",
+   "Awaiting receipt"
+  ],
+  "Farqli pozitsiyalar": [
+   "Расхождения",
+   "Discrepancies"
+  ],
+  "Farq qiymati": [
+   "Стоимость расхождения",
+   "Discrepancy value"
+  ],
+  "Qiymat": [
+   "Стоимость",
+   "Value"
+  ],
+  "Kam": [
+   "Низкий",
+   "Low"
+  ],
+  "Qisman": [
+   "Частично",
+   "Partial"
+  ],
+  "Zaxira bor": [
+   "Запас есть",
+   "In stock"
+  ],
+  "Yetishmaydi": [
+   "Недостаточно",
+   "Insufficient"
+  ],
+  "Buyurtma nuqtasi": [
+   "Точка заказа",
+   "Reorder point"
+  ],
+  "Buyurtma miqdori": [
+   "Количество заказа",
+   "Order quantity"
+  ],
+  "Yo‘lda (kiruvchi)": [
+   "В пути (входящий)",
+   "In transit (incoming)"
+  ],
+  "Tovar xaridi": [
+   "Закупка товара",
+   "Goods purchase"
+  ],
+  "O‘lchov birligi": [
+   "Единица измерения",
+   "Unit"
+  ],
+  "Standart": [
+   "Стандарт",
+   "Standard"
+  ],
+  "Hisoblangan": [
+   "Начислено",
+   "Accrued"
+  ],
+  "Har kuni": [
+   "Ежедневно",
+   "Daily"
+  ],
+  "Excel": [
+   "Excel",
+   "Excel"
+  ],
+  "Hisob-faktura": [
+   "Счёт-фактура",
+   "Invoice"
+  ],
+  "Hisob-fakturalar": [
+   "Счета-фактуры",
+   "Invoices"
+  ],
+  "Hisob-faktura yaratildi va provodka qilindi": [
+   "Счёт создан и проведён",
+   "Invoice created and posted"
+  ],
+  "Muddati o‘tgan qarz bo‘yicha saralangan": [
+   "Сортировка по просроченному долгу",
+   "Sorted by overdue debt"
+  ],
+  "Muddat bo‘yicha": [
+   "По сроку",
+   "By due date"
+  ],
+  "To‘lov sanasi — hisob-faktura muddati.": [
+   "Дата платежа — срок счёта.",
+   "Payment date = invoice due date."
+  ],
+  "Muddati o‘tganlar (qizil) ustuvor.": [
+   "Просроченные (красные) приоритетны.",
+   "Overdue (red) take priority."
+  ],
+  "Kreditorlik — to‘lov jadvali": [
+   "Кредиторка — график платежей",
+   "Payables — payment schedule"
+  ],
+  "Kutilayotgan tushumlar va to‘lovlar": [
+   "Ожидаемые поступления и платежи",
+   "Expected receipts and payments"
+  ],
+  "Mijozlar kesimida": [
+   "По клиентам",
+   "By customer"
+  ],
+  "Bank ko‘chirmasi ↔ tizim operatsiyalari": [
+   "Банковская выписка ↔ операции в системе",
+   "Bank statement ↔ system transactions"
+  ],
+  "Bosh kitob qoldig‘i (5110)": [
+   "Остаток главной книги (5110)",
+   "Ledger balance (5110)"
+  ],
+  "Oshib ketgan moddalar": [
+   "Превышенные статьи",
+   "Overspent items"
+  ],
+  "Qarshi hisob": [
+   "Корр. счёт",
+   "Offset account"
+  ],
+  "Eslatma": [
+   "Напоминание",
+   "Reminder"
+  ],
+  "Chop etish": [
+   "Печать",
+   "Print"
+  ],
+  "Pul": [
+   "Деньги",
+   "Money"
+  ],
+  "Pul oqimlari hisoboti": [
+   "Отчёт о движении денежных средств",
+   "Cash flow statement"
+  ],
+  "Pul oqimlari hisoboti (to‘g‘ridan-to‘g‘ri usul)": [
+   "Отчёт о движении денежных средств (прямой метод)",
+   "Cash flow statement (direct method)"
+  ],
+  "Foyda va zarar hisoboti": [
+   "Отчёт о прибылях и убытках",
+   "Profit & loss statement"
+  ],
+  "Majburiyatlar va kapital": [
+   "Обязательства и капитал",
+   "Liabilities and equity"
+  ],
+  "Yangi tashkilot": [
+   "Новая организация",
+   "New organization"
+  ],
+  "Turini o‘zgartirish": [
+   "Изменить тип",
+   "Change type"
+  ],
+  "Keyinroq to‘ldiraman": [
+   "Заполню позже",
+   "Fill later"
+  ],
+  "Boshqaruv paneliga qaytish": [
+   "Вернуться на панель",
+   "Back to dashboard"
+  ],
+  "Faqat shu turga tegishli savollar. Keyin ham to‘ldirish mumkin.": [
+   "Только вопросы, относящиеся к этому типу. Можно заполнить позже.",
+   "Only questions relevant to this type. You can fill it later."
+  ],
+  "AI CFO’dan so‘rash": [
+   "Спросить у AI CFO",
+   "Ask AI CFO"
+  ],
+  "AI CFO’dan so‘rang": [
+   "Спросите AI CFO",
+   "Ask AI CFO"
+  ],
+  "O‘quvchilar, guruhlar va kontrakt to‘lovlari": [
+   "Учащиеся, группы и оплата контрактов",
+   "Students, groups and tuition payments"
+  ],
+  "O‘quvchilar, kontrakt to‘lovlari va qarzdorlik — real ma’lumotdan": [
+   "Учащиеся, оплата контрактов и долги — на реальных данных",
+   "Students, tuition payments and debts — from real data"
+  ],
+  "Kontrakt tushumi": [
+   "Выручка по контрактам",
+   "Tuition revenue"
+  ],
+  "Eng katta qarzlar": [
+   "Крупнейшие долги",
+   "Largest debts"
+  ],
+  "Guruhlar bandligi": [
+   "Заполненность групп",
+   "Group occupancy"
+  ],
+  "Kontrakt hisobi": [
+   "Учёт контрактов",
+   "Contract accounting"
+  ],
+  "Oylik tushum trendi": [
+   "Тренд месячной выручки",
+   "Monthly revenue trend"
+  ],
+  "Tezkor amallar": [
+   "Быстрые действия",
+   "Quick actions"
+  ],
+  "Qarzdor yo‘q — barcha kontraktlar to‘langan.": [
+   "Должников нет — все контракты оплачены.",
+   "No debtors — all contracts paid."
+  ],
+  "Guruh yaratish": [
+   "Создать группу",
+   "Create group"
+  ],
+  "Hali o‘quvchi kiritilmagan": [
+   "Учащиеся ещё не добавлены",
+   "No students yet"
+  ],
+  "Oylik kontrakt (so‘m)": [
+   "Месячный контракт (сум)",
+   "Monthly contract (UZS)"
+  ],
+  "Shartnoma va to‘lovchi tomon avtomatik yaratiladi": [
+   "Договор и плательщик создаются автоматически",
+   "Contract and payer are created automatically"
+  ],
+  "Oylik hisob-fakturalar — har bir o‘quvchi uchun bitta, takroriy hisob chiqmaydi": [
+   "Месячные счета — один на учащегося, дубли исключены",
+   "Monthly invoices — one per student, no duplicates"
+  ],
+  "Kontrakt bo‘yicha chiqarilgan hisoblar": [
+   "Счета по контрактам",
+   "Contract invoices"
+  ],
+  "Birinchi o‘quvchini qabul qiling — shartnoma va kontrakt avtomatik yaratiladi.": [
+   "Примите первого учащегося — договор и контракт создадутся автоматически.",
+   "Enroll the first student — contract and tuition are created automatically."
+  ],
+  "Barcha kontrakt hisob-fakturalari to‘langan.": [
+   "Все счета по контрактам оплачены.",
+   "All contract invoices are paid."
+  ],
+  "O‘quvchi ismi…": [
+   "Имя учащегося…",
+   "Student name…"
+  ],
+  "Hisob chiqarilmagan": [
+   "Счёт не выставлен",
+   "Not invoiced"
+  ],
+  "Kutilayotgan summa": [
+   "Ожидаемая сумма",
+   "Expected amount"
+  ],
+  "Xarid so‘rovi": [
+   "Заявка на закупку",
+   "Purchase request"
+  ],
+  "Tasdiqlashlar tarixi": [
+   "История утверждений",
+   "Approval history"
+  ],
+  "Hujjatlar tarixi": [
+   "История документов",
+   "Document history"
+  ],
+  "Yangi parolni takrorlang": [
+   "Повторите новый пароль",
+   "Repeat new password"
+  ],
+  "Yangi parol (kamida 10 belgi)": [
+   "Новый пароль (не менее 10 символов)",
+   "New password (min 10 characters)"
+  ],
+  "Quyidagi integratsiyalar uchun": [
+   "Для следующих интеграций",
+   "For the following integrations"
+  ],
+  "Tannarx tarkibi — misol (DEMO)": [
+   "Структура себестоимости — пример (ДЕМО)",
+   "Cost structure — example (DEMO)"
+  ],
+  "Partiyalar va tannarx qatlamlari": [
+   "Партии и слои себестоимости",
+   "Batches and cost layers"
+  ],
+  "Tushum va yalpi foyda": [
+   "Выручка и валовая прибыль",
+   "Revenue and gross profit"
+  ],
+  "Xarajat ulushi, o‘z vaqtida yetkazish, ochiq qarz": [
+   "Доля расходов, доставка в срок, открытый долг",
+   "Cost share, on-time delivery, open debt"
+  ],
+  "Yuborish kanali (email) ulanmagan — jadval sozlamasi saqlanadi": [
+   "Канал отправки (email) не подключён — настройка расписания сохраняется",
+   "Send channel (email) not connected — schedule setting is saved"
+  ],
+  "AI CFO xulosalari": [
+   "Выводы AI CFO",
+   "AI CFO summaries"
+  ],
+  "Balans Factory’ga o‘tish": [
+   "Перейти в Balans Factory",
+   "Switch to Balans Factory"
+  ],
+  "Davomat (30 kun)": [
+   "Посещаемость (30 дней)",
+   "Attendance (30 days)"
+  ],
+  "Eslatmalarni taklif qilish": [
+   "Предложить напоминания",
+   "Propose reminders"
+  ],
+  "Foydali muddat (oy)": [
+   "Срок полезного использования (мес.)",
+   "Useful life (months)"
+  ],
+  "Gantt: ish buyurtmalari": [
+   "Gantt: производственные заказы",
+   "Gantt: work orders"
+  ],
+  "Hisob holati (statement)": [
+   "Статус счёта (statement)",
+   "Account status (statement)"
+  ],
+  "Rejadagi ish buyurtmalari va tavsiyalar bo‘yicha": [
+   "По плановым производственным заказам и рекомендациям",
+   "From planned work orders and recommendations"
+  ],
+  "Amortizatsiya jadvali (keyingi 24 oy)": [
+   "График амортизации (следующие 24 мес.)",
+   "Depreciation schedule (next 24 months)"
+  ],
+  "To‘lov muddati (keyingi oyning kuni)": [
+   "Срок оплаты (день следующего месяца)",
+   "Due date (day of next month)"
+  ],
+  "Yetkazish sanasi bo‘yicha · yetkazish ombordan chiqim va tannarx provodkasini yaratadi": [
+   "По дате поставки · поставка создаёт списание со склада и проводку себестоимости",
+   "By delivery date · delivery posts stock issue and cost entry"
+  ],
+  "Bir xodimga tushum (YTD)": [
+   "Выручка на сотрудника (YTD)",
+   "Revenue per employee (YTD)"
+  ],
+  "Ish haqi + bonus": [
+   "Зарплата + бонус",
+   "Salary + bonus"
+  ],
+  "Buxgalteriya, moliya, sotuv, xarid, ombor, ishlab chiqarish, HR, soliqlar va": [
+   "Бухгалтерия, финансы, продажи, закупки, склад, производство, HR, налоги и",
+   "Accounting, finance, sales, purchasing, warehouse, production, HR, taxes and"
+  ],
+  "Bank API ulanmagan: ko‘chirma demo sifatida yuklangan / CSV import orqali": [
+   "Bank API не подключён: выписка загружена как демо / через импорт CSV",
+   "Bank API not connected: statement loaded as demo / via CSV import"
+  ],
+  "Pul oqimi hisobotida hisoblanmaydi": [
+   "Не учитывается в отчёте о движении денежных средств",
+   "Not included in the cash flow statement"
+  ],
+  "O‘ng-yuqori — eng qimmatli mijozlar": [
+   "Справа сверху — самые ценные клиенты",
+   "Top right — most valuable customers"
+  ],
+  "Tushumga nisbatan": [
+   "К выручке",
+   "Relative to revenue"
+  ],
+  "Ichki o‘tkazmalar chiqarilgan": [
+   "Внутренние переводы исключены",
+   "Internal transfers excluded"
+  ],
+  "Omborlar bo‘yicha": [
+   "По складам",
+   "By warehouse"
+  ],
+  "Tovar xaridi uchun Xarid → PO → Kirim → Hisob yo‘lidan foydalaning": [
+   "Для закупки товара используйте путь Закупки → PO → Приёмка → Счёт",
+   "For goods purchases use Purchasing → PO → Receipt → Invoice"
+  ],
+  "Provodka: Dt 5110/5010 Pul / Kt 4010 Debitorlik (ortiqcha summa → 6310 avans)": [
+   "Проводка: Дт 5110/5010 Деньги / Кт 4010 Дебиторка (излишек → 6310 аванс)",
+   "Entry: Dr 5110/5010 Cash / Cr 4010 Receivables (excess → 6310 advance)"
+  ],
+  "Provodka: Dt 5110/5010 Pul / Kt 6010": [
+   "Проводка: Дт 5110/5010 Деньги / Кт 6010",
+   "Entry: Dr 5110/5010 Cash / Cr 6010"
+  ],
+  "Tovar xaridi uchun Xarid → PO → Kirim": [
+   "Для закупки товара: Закупки → PO → Приёмка",
+   "For goods: Purchasing → PO → Receipt"
+  ],
+  "Xomashyo ombori · rejalashtirilgan ehtiyoj bilan": [
+   "Склад сырья · с плановой потребностью",
+   "Raw material warehouse · with planned requirement"
+  ],
+  "Yopilgan davrga provodka kiritib bo‘lmaydi": [
+   "В закрытый период провести нельзя",
+   "Cannot post into a closed period"
+  ],
+  "Davomat jadvali — oxirgi 14 kun": [
+   "Табель посещаемости — последние 14 дней",
+   "Attendance sheet — last 14 days"
+  ],
+  "Email integratsiyasi ulanmagan — jadval saqlanadi, ammo xat yuborilmaydi": [
+   "Интеграция email не подключена — расписание сохраняется, но письмо не отправляется",
+   "Email integration not connected — schedule is saved but no email is sent"
+  ],
+  "Ishlab chiqarish rejasi (MRP)": [
+   "План производства (MRP)",
+   "Production plan (MRP)"
+  ],
+  "Ishlab chiqarish — Balans Factory": [
+   "Производство — Balans Factory",
+   "Production — Balans Factory"
+  ],
+  "Keyin nima qilish kerak?": [
+   "Что делать дальше?",
+   "What to do next?"
+  ],
+  "Rejali ta’mir — hisoblagich qutisi ishlab chiqarishi sekinlashgan": [
+   "Плановый ремонт — выпуск корпусов счётчиков замедлился",
+   "Scheduled repair — meter box production slowed"
+  ],
+  "Kunlik: reja vs fakt vs brak (dona) · keyingi 7 kun — reja": [
+   "Ежедневно: план vs факт vs брак (шт.) · следующие 7 дней — план",
+   "Daily: plan vs actual vs defects (pcs) · next 7 days — plan"
+  ],
+  "2026 moliyaviy yil davrlari": [
+   "Периоды 2026 финансового года",
+   "2026 fiscal year periods"
+  ],
+  "Batafsil taqqoslash →": [
+   "Подробное сравнение →",
+   "Detailed comparison →"
+  ],
+  "Har oy (1-sana)": [
+   "Каждый месяц (1-е число)",
+   "Every month (1st)"
+  ],
+  "Hisob-faktura chiqarish": [
+   "Выставить счёт",
+   "Issue invoice"
+  ],
+  "Ishlab chiqarildi (yaroqli)": [
+   "Произведено (годных)",
+   "Produced (good)"
+  ],
+  "Izoh (majburiy)…": [
+   "Примечание (обязательно)…",
+   "Note (required)…"
+  ],
+  "Loyiha hisobi Balans Services uchun yuritiladi.": [
+   "Учёт проектов ведётся для Balans Services.",
+   "Project accounting is kept for Balans Services."
+  ],
+  "Ochiq hisob-fakturalar": [
+   "Открытые счета",
+   "Open invoices"
+  ],
+  "PDF, JPG yoki PNG faylni tanlang": [
+   "Выберите файл PDF, JPG или PNG",
+   "Choose a PDF, JPG or PNG file"
+  ],
+  "QC ni tahrirlash": [
+   "Изменить QC",
+   "Edit QC"
+  ],
+  "QQS hisob-kitobi": [
+   "Расчёт НДС",
+   "VAT calculation"
+  ],
+  "Savdo buyurtmasi (ixtiyoriy)": [
+   "Заказ на продажу (необязательно)",
+   "Sales order (optional)"
+  ],
+  "Soliq turlari (sozlanadi)": [
+   "Виды налогов (настраиваются)",
+   "Tax types (configurable)"
+  ],
+  "Sotuv narxi (QQSsiz)": [
+   "Цена продажи (без НДС)",
+   "Selling price (excl. VAT)"
+  ],
+  "Taklif (tasdiq kerak)": [
+   "Предложение (требует утверждения)",
+   "Quote (needs approval)"
+  ],
+  "Tanlangan davr tushumi": [
+   "Выручка за выбранный период",
+   "Revenue for selected period"
+  ],
+  "Tasdiqlangan, yetkazilmagan buyurtmalar": [
+   "Утверждённые, недоставленные заказы",
+   "Approved, undelivered orders"
+  ],
+  "Xarid (YTD, QQSsiz)": [
+   "Закупки (YTD, без НДС)",
+   "Purchasing (YTD, excl. VAT)"
+  ],
+  "Xomashyo xarid so‘rovi": [
+   "Заявка на закупку сырья",
+   "Raw material purchase request"
+  ],
+  "Excel (.xlsx) yoki CSV · fayl brauzerda qayta ishlanadi": [
+   "Excel (.xlsx) или CSV · файл обрабатывается в браузере",
+   "Excel (.xlsx) or CSV · file is processed in the browser"
+  ],
+  "Faqat ko‘rish rejimi · audit izi va nazorat tekshiruvlari": [
+   "Только просмотр · след аудита и контрольные проверки",
+   "View-only · audit trail and control checks"
+  ],
+  "Mijoz, STIR, hisob-faktura №, SKU, xodim, provodka…": [
+   "Клиент, СТИР, счёт-фактура №, SKU, сотрудник, проводка…",
+   "Customer, TIN, invoice no., SKU, employee, entry…"
+  ],
+  "Rollar va ruxsatlar, audit izi, xavfsizlik, integratsiyalar, ogohlantirishlar": [
+   "Роли и права, след аудита, безопасность, интеграции, оповещения",
+   "Roles and permissions, audit trail, security, integrations, alerts"
+  ],
+  "Bank API ulanmagan — qoldiqlar bosh kitobdan. USD hisob demo kursda.": [
+   "Bank API не подключён — остатки из главной книги. Счёт USD по демо-курсу.",
+   "Bank API not connected — balances from the ledger. USD account at demo rate."
+  ],
+  "Demo kurs. CBU API ulanmagan.": [
+   "Демо-курс. API ЦБ не подключён.",
+   "Demo rate. CBU API not connected."
+  ],
+  "Hisob-fakturalar buxgalteriya jurnaliga tushadi (4010 / 9030 / 6411).": [
+   "Счета-фактуры попадают в бухгалтерский журнал (4010 / 9030 / 6411).",
+   "Invoices post to the accounting journal (4010 / 9030 / 6411)."
+  ],
+  "Mijoz hisob holati (Customer statement)": [
+   "Состояние счёта клиента (Customer statement)",
+   "Customer statement"
+  ],
+  "Tanlangan davr · bosing — kompaniyaga o‘tish": [
+   "Выбранный период · нажмите — переход к компании",
+   "Selected period · click — go to company"
+  ],
+  "№, izoh yoki hisob kodi…": [
+   "№, примечание или код счёта…",
+   "No., note or account code…"
+  ],
+  "Davomat → Ish haqi hisoblash → Soliq/ushlanmalar → Tasdiqlash → To‘lov": [
+   "Посещаемость → Расчёт зарплаты → Налоги/удержания → Утверждение → Платёж",
+   "Attendance → Payroll → Taxes/deductions → Approval → Payment"
+  ],
+  "Kirim: Dt 1010/2910 Zaxira / Kt 6090 (hisob kelmagan kirim)": [
+   "Приход: Дт 1010/2910 Запас / Кт 6090 (приход без счёта)",
+   "Receipt: Dr 1010/2910 Inventory / Cr 6090 (receipt without invoice)"
+  ],
+  "Provodka: Dt 9040 Qaytarish/chegirma + Dt 6411 QQS / Kt 4010": [
+   "Проводка: Дт 9040 Возврат/скидка + Дт 6411 НДС / Кт 4010",
+   "Entry: Dr 9040 Return/discount + Dr 6411 VAT / Cr 4010"
+  ],
+  "STIR tekshiruvi: soliq tizimi API ulanmagan — faqat format tekshiriladi": [
+   "Проверка СТИР: API налоговой не подключён — проверяется только формат",
+   "TIN check: tax API not connected — format only"
+  ],
+  "Tayyor mahsulot: qoldiq + jarayonda − buyurtmalar − xavfsizlik zaxirasi": [
+   "Готовая продукция: остаток + в процессе − заказы − страховой запас",
+   "Finished goods: balance + in process − orders − safety stock"
+  ],
+  "30 kun (taxmin)": [
+   "30 дней (оценка)",
+   "30 days (estimate)"
+  ],
+  "60 kun (taxmin)": [
+   "60 дней (оценка)",
+   "60 days (estimate)"
+  ],
+  "90 kun (taxmin)": [
+   "90 дней (оценка)",
+   "90 days (estimate)"
+  ],
+  "AI savol": [
+   "Вопрос к AI",
+   "AI question"
+  ],
+  "BALANS AI · Zavod demo · Boshqaruv paneli": [
+   "BALANS AI · Демо завода · Панель управления",
+   "BALANS AI · Factory demo · Dashboard"
+  ],
+  "BALANS AI — bosh sahifa": [
+   "BALANS AI — главная страница",
+   "BALANS AI — home page"
+  ],
+  "BOM bo‘yicha xomashyo ehtiyoji avtomatik hisoblanadi": [
+   "Потребность в сырье по BOM рассчитывается автоматически",
+   "Material requirement by BOM is calculated automatically"
+  ],
+  "Bandlik (taxminiy)": [
+   "Заполненность (оценка)",
+   "Occupancy (estimated)"
+  ],
+  "Brak / chiqindi": [
+   "Брак / отходы",
+   "Defects / waste"
+  ]
+ },
+ "words": {
+  "yangi": [
+   "новый",
+   "new"
+  ],
+  "jami": [
+   "итого",
+   "total"
+  ],
+  "summa": [
+   "сумма",
+   "amount"
+  ],
+  "sana": [
+   "дата",
+   "date"
+  ],
+  "holat": [
+   "статус",
+   "status"
+  ],
+  "nomi": [
+   "название",
+   "name"
+  ],
+  "turi": [
+   "тип",
+   "type"
+  ],
+  "miqdor": [
+   "количество",
+   "quantity"
+  ],
+  "narx": [
+   "цена",
+   "price"
+  ],
+  "sotuv": [
+   "продажи",
+   "sales"
+  ],
+  "xarid": [
+   "закупки",
+   "purchasing"
+  ],
+  "ombor": [
+   "склад",
+   "warehouse"
+  ],
+  "hisob": [
+   "счёт",
+   "account"
+  ],
+  "qarz": [
+   "долг",
+   "debt"
+  ],
+  "qoldiq": [
+   "остаток",
+   "balance"
+  ],
+  "kirim": [
+   "приход",
+   "receipt"
+  ],
+  "chiqim": [
+   "расход",
+   "issue"
+  ],
+  "filial": [
+   "филиал",
+   "branch"
+  ],
+  "kompaniya": [
+   "компания",
+   "company"
+  ],
+  "mijoz": [
+   "клиент",
+   "customer"
+  ],
+  "mahsulot": [
+   "товар",
+   "product"
+  ],
+  "xodim": [
+   "сотрудник",
+   "employee"
+  ],
+  "loyiha": [
+   "проект",
+   "project"
+  ],
+  "xarajat": [
+   "расход",
+   "expense"
+  ],
+  "daromad": [
+   "доход",
+   "revenue"
+  ],
+  "foyda": [
+   "прибыль",
+   "profit"
+  ],
+  "soliq": [
+   "налог",
+   "tax"
+  ],
+  "byudjet": [
+   "бюджет",
+   "budget"
+  ],
+  "reja": [
+   "план",
+   "plan"
+  ],
+  "fakt": [
+   "факт",
+   "actual"
+  ],
+  "marja": [
+   "маржа",
+   "margin"
+  ],
+  "foiz": [
+   "процент",
+   "percent"
+  ],
+  "davr": [
+   "период",
+   "period"
+  ],
+  "oy": [
+   "месяц",
+   "month"
+  ],
+  "yil": [
+   "год",
+   "year"
+  ],
+  "kun": [
+   "день",
+   "day"
+  ],
+  "hafta": [
+   "неделя",
+   "week"
+  ],
+  "joriy": [
+   "текущий",
+   "current"
+  ],
+  "o‘tgan": [
+   "прошлый",
+   "overdue"
+  ],
+  "keyingi": [
+   "следующий",
+   "next"
+  ],
+  "oldingi": [
+   "предыдущий",
+   "previous"
+  ],
+  "barcha": [
+   "все",
+   "all"
+  ],
+  "asosiy": [
+   "основной",
+   "main"
+  ],
+  "umumiy": [
+   "общий",
+   "general"
+  ],
+  "o‘rtacha": [
+   "средний",
+   "average"
+  ],
+  "maksimal": [
+   "максимальный",
+   "maximum"
+  ],
+  "minimal": [
+   "минимальный",
+   "minimum"
+  ],
+  "qisqa": [
+   "краткий",
+   "short"
+  ],
+  "to‘liq": [
+   "полный",
+   "full"
+  ],
+  "bo‘yicha": [
+   "по",
+   "by"
+  ],
+  "uchun": [
+   "для",
+   "for"
+  ],
+  "bilan": [
+   "с",
+   "with"
+  ],
+  "va": [
+   "и",
+   "and"
+  ],
+  "yoki": [
+   "или",
+   "or"
+  ],
+  "emas": [
+   "не",
+   "not"
+  ],
+  "bor": [
+   "есть",
+   "available"
+  ],
+  "yo‘q": [
+   "нет",
+   "none"
+  ],
+  "soni": [
+   "количество",
+   "count"
+  ],
+  "soniya": [
+   "секунда",
+   "second"
+  ],
+  "qiymat": [
+   "стоимость",
+   "value"
+  ],
+  "foizi": [
+   "процент",
+   "percent"
+  ],
+  "o‘sish": [
+   "рост",
+   "growth"
+  ],
+  "pasayish": [
+   "снижение",
+   "decline"
+  ],
+  "farq": [
+   "разница",
+   "difference"
+  ],
+  "hajm": [
+   "объём",
+   "volume"
+  ],
+  "tannarx": [
+   "себестоимость",
+   "cost"
+  ],
+  "chegirma": [
+   "скидка",
+   "discount"
+  ],
+  "avans": [
+   "аванс",
+   "advance"
+  ],
+  "to‘lov": [
+   "платёж",
+   "payment"
+  ],
+  "hisob-faktura": [
+   "счёт-фактура",
+   "invoice"
+  ],
+  "shartnoma": [
+   "договор",
+   "contract"
+  ],
+  "dalolatnoma": [
+   "акт",
+   "act"
+  ],
+  "yuk": [
+   "груз",
+   "cargo"
+  ],
+  "xat": [
+   "письмо",
+   "letter"
+  ],
+  "qo‘shimcha": [
+   "дополнительный",
+   "additional"
+  ],
+  "ichki": [
+   "внутренний",
+   "internal"
+  ],
+  "tashqi": [
+   "внешний",
+   "external"
+  ],
+  "yopiq": [
+   "закрытый",
+   "closed"
+  ],
+  "ochiq": [
+   "открытый",
+   "open"
+  ],
+  "faol": [
+   "активный",
+   "active"
+  ],
+  "nofaol": [
+   "неактивный",
+   "inactive"
+  ],
+  "tasdiqlangan": [
+   "утверждённый",
+   "approved"
+  ],
+  "rad": [
+   "отказ",
+   "rejection"
+  ],
+  "kutilmoqda": [
+   "ожидается",
+   "pending"
+  ],
+  "bajarilgan": [
+   "выполненный",
+   "completed"
+  ],
+  "bajarilmagan": [
+   "невыполненный",
+   "incomplete"
+  ],
+  "qisman": [
+   "частично",
+   "partially"
+  ],
+  "to‘langan": [
+   "оплаченный",
+   "paid"
+  ],
+  "to‘lanmagan": [
+   "неоплаченный",
+   "unpaid"
+  ],
+  "muddati": [
+   "срок",
+   "due"
+  ],
+  "kelgusi": [
+   "предстоящий",
+   "upcoming"
+  ],
+  "bugungi": [
+   "сегодняшний",
+   "today's"
+  ],
+  "oylik": [
+   "месячный",
+   "monthly"
+  ],
+  "yillik": [
+   "годовой",
+   "annual"
+  ],
+  "kunlik": [
+   "дневной",
+   "daily"
+  ],
+  "mehnat": [
+   "труд",
+   "labor"
+  ],
+  "material": [
+   "материал",
+   "material"
+  ],
+  "xomashyo": [
+   "сырьё",
+   "raw material"
+  ],
+  "mashina": [
+   "станок",
+   "machine"
+  ],
+  "buyurtma": [
+   "заказ",
+   "order"
+  ],
+  "ta’minotchi": [
+   "поставщик",
+   "supplier"
+  ],
+  "kontragent": [
+   "контрагент",
+   "counterparty"
+  ],
+  "omborxona": [
+   "склад",
+   "warehouse"
+  ],
+  "partiya": [
+   "партия",
+   "batch"
+  ],
+  "seriya": [
+   "серия",
+   "serial"
+  ],
+  "zaxira": [
+   "запас",
+   "stock"
+  ],
+  "kam": [
+   "низкий",
+   "low"
+  ],
+  "ko‘p": [
+   "много",
+   "many"
+  ],
+  "oz": [
+   "мало",
+   "few"
+  ],
+  "yaroqli": [
+   "годный",
+   "good"
+  ],
+  "brak": [
+   "брак",
+   "defect"
+  ],
+  "sifat": [
+   "качество",
+   "quality"
+  ],
+  "nazorat": [
+   "контроль",
+   "control"
+  ],
+  "audit": [
+   "аудит",
+   "audit"
+  ],
+  "xato": [
+   "ошибка",
+   "error"
+  ],
+  "xatolar": [
+   "ошибки",
+   "errors"
+  ],
+  "radar": [
+   "радар",
+   "radar"
+  ],
+  "tavsiya": [
+   "рекомендация",
+   "recommendation"
+  ],
+  "tahlil": [
+   "анализ",
+   "analysis"
+  ],
+  "insight": [
+   "инсайт",
+   "insight"
+  ],
+  "prognoz": [
+   "прогноз",
+   "forecast"
+  ],
+  "trend": [
+   "тренд",
+   "trend"
+  ],
+  "ulush": [
+   "доля",
+   "share"
+  ],
+  "tarkib": [
+   "структура",
+   "structure"
+  ],
+  "reyting": [
+   "рейтинг",
+   "ranking"
+  ],
+  "dinamika": [
+   "динамика",
+   "dynamics"
+  ],
+  "hisobot": [
+   "отчёт",
+   "report"
+  ],
+  "hisobotlar": [
+   "отчёты",
+   "reports"
+  ],
+  "grafik": [
+   "график",
+   "chart"
+  ],
+  "jadval": [
+   "таблица",
+   "table"
+  ],
+  "diagramma": [
+   "диаграмма",
+   "diagram"
+  ],
+  "kalendar": [
+   "календарь",
+   "calendar"
+  ],
+  "markaz": [
+   "центр",
+   "center"
+  ],
+  "reyestr": [
+   "реестр",
+   "register"
+  ],
+  "katalog": [
+   "каталог",
+   "catalog"
+  ],
+  "baza": [
+   "база",
+   "base"
+  ],
+  "ma’lumot": [
+   "данные",
+   "data"
+  ],
+  "ma’lumotlar": [
+   "данные",
+   "data"
+  ],
+  "sozlama": [
+   "настройка",
+   "setting"
+  ],
+  "sozlamalar": [
+   "настройки",
+   "settings"
+  ],
+  "profil": [
+   "профиль",
+   "profile"
+  ],
+  "xavfsizlik": [
+   "безопасность",
+   "security"
+  ],
+  "parol": [
+   "пароль",
+   "password"
+  ],
+  "seans": [
+   "сессия",
+   "session"
+  ],
+  "rol": [
+   "роль",
+   "role"
+  ],
+  "huquq": [
+   "право",
+   "permission"
+  ],
+  "foydalanuvchi": [
+   "пользователь",
+   "user"
+  ],
+  "integratsiya": [
+   "интеграция",
+   "integration"
+  ],
+  "demo": [
+   "демо",
+   "demo"
+  ],
+  "rejim": [
+   "режим",
+   "mode"
+  ],
+  "tarif": [
+   "тариф",
+   "plan"
+  ],
+  "obuna": [
+   "подписка",
+   "subscription"
+  ],
+  "sinov": [
+   "пробный",
+   "trial"
+  ],
+  "to‘lov muddati": [
+   "срок оплаты",
+   "due date"
+  ],
+  "karta": [
+   "карта",
+   "card"
+  ],
+  "email": [
+   "email",
+   "email"
+  ],
+  "telefon": [
+   "телефон",
+   "phone"
+  ],
+  "manzil": [
+   "адрес",
+   "address"
+  ],
+  "direktor": [
+   "директор",
+   "director"
+  ],
+  "yuridik": [
+   "юридический",
+   "legal"
+  ],
+  "izoh": [
+   "примечание",
+   "note"
+  ],
+  "sabab": [
+   "причина",
+   "reason"
+  ],
+  "mavzu": [
+   "тема",
+   "subject"
+  ],
+  "tarix": [
+   "история",
+   "history"
+  ],
+  "qadam": [
+   "шаг",
+   "step"
+  ],
+  "bosqich": [
+   "этап",
+   "stage"
+  ],
+  "quvur": [
+   "воронка",
+   "pipeline"
+  ],
+  "lid": [
+   "лид",
+   "lead"
+  ],
+  "bitim": [
+   "сделка",
+   "deal"
+  ],
+  "aloqa": [
+   "контакт",
+   "contact"
+  ],
+  "shaxs": [
+   "лицо",
+   "person"
+  ],
+  "manba": [
+   "источник",
+   "source"
+  ],
+  "konversiya": [
+   "конверсия",
+   "conversion"
+  ],
+  "segment": [
+   "сегмент",
+   "segment"
+  ],
+  "limit": [
+   "лимит",
+   "limit"
+  ],
+  "kredit": [
+   "кредит",
+   "credit"
+  ],
+  "debet": [
+   "дебет",
+   "debit"
+  ],
+  "provodka": [
+   "проводка",
+   "entry"
+  ],
+  "provodkalar": [
+   "проводки",
+   "entries"
+  ],
+  "jurnal": [
+   "журнал",
+   "journal"
+  ],
+  "schyot": [
+   "счёт",
+   "account"
+  ],
+  "bosh kitob": [
+   "главная книга",
+   "general ledger"
+  ],
+  "aylanma": [
+   "оборот",
+   "turnover"
+  ],
+  "aktiv": [
+   "актив",
+   "asset"
+  ],
+  "passiv": [
+   "пассив",
+   "liability"
+  ],
+  "kapital": [
+   "капитал",
+   "equity"
+  ],
+  "amortizatsiya": [
+   "амортизация",
+   "depreciation"
+  ],
+  "vosita": [
+   "средство",
+   "asset"
+  ],
+  "vositalar": [
+   "средства",
+   "assets"
+  ],
+  "muddat": [
+   "срок",
+   "term"
+  ],
+  "usul": [
+   "метод",
+   "method"
+  ],
+  "toifa": [
+   "категория",
+   "category"
+  ],
+  "joylashuv": [
+   "расположение",
+   "location"
+  ],
+  "mas’ul": [
+   "ответственный",
+   "responsible"
+  ],
+  "ta’til": [
+   "отпуск",
+   "leave"
+  ],
+  "ta’tillar": [
+   "отпуска",
+   "leaves"
+  ],
+  "davomat": [
+   "посещаемость",
+   "attendance"
+  ],
+  "lavozim": [
+   "должность",
+   "position"
+  ],
+  "bo‘lim": [
+   "отдел",
+   "department"
+  ],
+  "bo‘limlar": [
+   "отделы",
+   "departments"
+  ],
+  "oklad": [
+   "оклад",
+   "salary"
+  ],
+  "bonus": [
+   "бонус",
+   "bonus"
+  ],
+  "soat": [
+   "час",
+   "hour"
+  ],
+  "dam": [
+   "отдых",
+   "rest"
+  ],
+  "ish": [
+   "работа",
+   "work"
+  ],
+  "haqi": [
+   "зарплата",
+   "salary"
+  ],
+  "qabul": [
+   "приёмка",
+   "receipt"
+  ],
+  "taklif": [
+   "предложение",
+   "quote"
+  ],
+  "tanlash": [
+   "выбор",
+   "select"
+  ],
+  "yetkazish": [
+   "поставка",
+   "delivery"
+  ],
+  "narxlar": [
+   "цены",
+   "prices"
+  ],
+  "ostatka": [
+   "остаток",
+   "balance"
+  ],
+  "davriylik": [
+   "периодичность",
+   "frequency"
+  ],
+  "format": [
+   "формат",
+   "format"
+  ],
+  "kutubxona": [
+   "библиотека",
+   "library"
+  ],
+  "top": [
+   "топ",
+   "top"
+  ],
+  "menejer": [
+   "менеджер",
+   "manager"
+  ],
+  "menejerlar": [
+   "менеджеры",
+   "managers"
+  ],
+  "faoliyat": [
+   "активность",
+   "activity"
+  ],
+  "faoliyatlar": [
+   "активности",
+   "activities"
+  ],
+  "vazifa": [
+   "задача",
+   "task"
+  ],
+  "vazifalar": [
+   "задачи",
+   "tasks"
+  ],
+  "mening": [
+   "мои",
+   "my"
+  ],
+  "buyurtmalar": [
+   "заказы",
+   "orders"
+  ],
+  "ta’minotchilar": [
+   "поставщики",
+   "suppliers"
+  ],
+  "guruh": [
+   "группа",
+   "group"
+  ],
+  "guruhlar": [
+   "группы",
+   "groups"
+  ],
+  "sinf": [
+   "класс",
+   "class"
+  ],
+  "sinflar": [
+   "классы",
+   "classes"
+  ],
+  "o‘quvchi": [
+   "учащийся",
+   "student"
+  ],
+  "o‘quvchilar": [
+   "учащиеся",
+   "students"
+  ],
+  "o‘qituvchi": [
+   "преподаватель",
+   "teacher"
+  ],
+  "xona": [
+   "кабинет",
+   "room"
+  ],
+  "sig‘im": [
+   "вместимость",
+   "capacity"
+  ],
+  "kontrakt": [
+   "контракт",
+   "contract"
+  ],
+  "bandlik": [
+   "заполненность",
+   "occupancy"
+  ],
+  "qarzdor": [
+   "должник",
+   "debtor"
+  ],
+  "ta’lim": [
+   "обучение",
+   "education"
+  ],
+  "markazi": [
+   "центр",
+   "center"
+  ],
+  "qarzdorlik": [
+   "задолженность",
+   "outstanding"
+  ],
+  "yig‘ilgan": [
+   "собрано",
+   "collected"
+  ],
+  "hisoblangan": [
+   "начислено",
+   "accrued"
+  ],
+  "kutilma": [
+   "ожидание",
+   "expectation"
+  ],
+  "kutilayotgan": [
+   "ожидаемый",
+   "expected"
+  ],
+  "oylar": [
+   "месяцы",
+   "months"
+  ],
+  "tushum": [
+   "выручка",
+   "revenue"
+  ],
+  "ulushi": [
+   "доля",
+   "share"
+  ],
+  "o‘zgarish": [
+   "изменение",
+   "change"
+  ],
+  "nisbatan": [
+   "относительно",
+   "relative to"
+  ],
+  "kesimida": [
+   "в разрезе",
+   "by"
+  ],
+  "saralangan": [
+   "отсортированный",
+   "sorted"
+  ],
+  "o‘tkazma": [
+   "перемещение",
+   "transfer"
+  ],
+  "o‘tkazmasi": [
+   "перевод",
+   "transfer"
+  ],
+  "rekonsiliatsiya": [
+   "сверка",
+   "reconciliation"
+  ],
+  "rekonsiliatsiyasi": [
+   "сверка",
+   "reconciliation"
+  ],
+  "moslashtirilgan": [
+   "сверенный",
+   "matched"
+  ],
+  "moslanmagan": [
+   "несверенный",
+   "unmatched"
+  ],
+  "ko‘chirma": [
+   "выписка",
+   "statement"
+  ],
+  "import": [
+   "импорт",
+   "import"
+  ],
+  "eksport": [
+   "экспорт",
+   "export"
+  ],
+  "qator": [
+   "строка",
+   "row"
+  ],
+  "qatorlar": [
+   "строки",
+   "rows"
+  ],
+  "to‘g‘ri": [
+   "верный",
+   "correct"
+  ],
+  "namuna": [
+   "образец",
+   "sample"
+  ],
+  "shablon": [
+   "шаблон",
+   "template"
+  ],
+  "fayl": [
+   "файл",
+   "file"
+  ],
+  "tanlang": [
+   "выберите",
+   "choose"
+  ],
+  "muvaffaqiyatli": [
+   "успешный",
+   "successful"
+  ],
+  "yakunlandi": [
+   "завершено",
+   "completed"
+  ],
+  "tekshirish": [
+   "проверка",
+   "check"
+  ],
+  "tekshirildi": [
+   "проверено",
+   "verified"
+  ],
+  "hisoblash": [
+   "расчёт",
+   "calculation"
+  ],
+  "hozir": [
+   "сейчас",
+   "now"
+  ],
+  "batafsil": [
+   "подробнее",
+   "details"
+  ],
+  "orqaga": [
+   "назад",
+   "back"
+  ],
+  "keyinroq": [
+   "позже",
+   "later"
+  ],
+  "qaytarish": [
+   "возврат",
+   "return"
+  ],
+  "bekor": [
+   "отмена",
+   "cancel"
+  ],
+  "qilish": [
+   "делать",
+   "do"
+  ],
+  "ko‘rish": [
+   "просмотр",
+   "view"
+  ],
+  "ochish": [
+   "открыть",
+   "open"
+  ],
+  "boshqarish": [
+   "управление",
+   "managing"
+  ],
+  "yopish": [
+   "закрыть",
+   "close"
+  ],
+  "yaratish": [
+   "создание",
+   "creating"
+  ],
+  "saqlash": [
+   "сохранение",
+   "saving"
+  ],
+  "tahrirlash": [
+   "редактирование",
+   "editing"
+  ],
+  "qo‘shish": [
+   "добавление",
+   "adding"
+  ],
+  "yuborish": [
+   "отправка",
+   "sending"
+  ],
+  "tasdiqlash": [
+   "утверждение",
+   "approving"
+  ],
+  "rad etish": [
+   "отклонение",
+   "rejecting"
+  ],
+  "o‘chirish": [
+   "удаление",
+   "deleting"
+  ],
+  "qidirish": [
+   "поиск",
+   "searching"
+  ],
+  "chop etish": [
+   "печать",
+   "printing"
+  ],
+  "yuklab olish": [
+   "скачивание",
+   "downloading"
+  ],
+  "imzolash": [
+   "подписание",
+   "signing"
+  ],
+  "arxivlash": [
+   "архивирование",
+   "archiving"
+  ],
+  "to‘lash": [
+   "оплата",
+   "paying"
+  ],
+  "boshlash": [
+   "начало",
+   "starting"
+  ],
+  "tugatish": [
+   "завершение",
+   "finishing"
+  ],
+  "chiqish": [
+   "выход",
+   "exit"
+  ],
+  "kirish": [
+   "вход",
+   "login"
+  ],
+  "tizimga": [
+   "в систему",
+   "to the system"
+  ],
+  "hisobingiz": [
+   "ваш аккаунт",
+   "your account"
+  ],
+  "parolni": [
+   "пароль",
+   "password"
+  ],
+  "o‘zgartirish": [
+   "изменение",
+   "changing"
+  ],
+  "eslab": [
+   "запомнить",
+   "remember"
+  ],
+  "esdan": [
+   "из памяти",
+   "from memory"
+  ],
+  "chiqarish": [
+   "вывод",
+   "output"
+  ],
+  "ro‘yxatdan": [
+   "из списка",
+   "from the list"
+  ],
+  "o‘tish": [
+   "переход",
+   "go"
+  ],
+  "shart": [
+   "условие",
+   "condition"
+  ],
+  "kerak": [
+   "нужно",
+   "needed"
+  ],
+  "mumkin": [
+   "можно",
+   "possible"
+  ],
+  "imkon": [
+   "возможность",
+   "possibility"
+  ],
+  "yoqilgan": [
+   "включено",
+   "enabled"
+  ],
+  "o‘chirilgan": [
+   "выключено",
+   "disabled"
+  ],
+  "ulanmagan": [
+   "не подключено",
+   "not connected"
+  ],
+  "ulash": [
+   "подключить",
+   "connect"
+  ],
+  "ishlaydi": [
+   "работает",
+   "works"
+  ],
+  "qo‘llab-quvvatlanadi": [
+   "поддерживается",
+   "supported"
+  ],
+  "majburiy": [
+   "обязательный",
+   "required"
+  ],
+  "ixtiyoriy": [
+   "необязательный",
+   "optional"
+  ],
+  "kamida": [
+   "минимум",
+   "at least"
+  ],
+  "ko‘pi": [
+   "максимум",
+   "at most"
+  ],
+  "belgi": [
+   "символ",
+   "character"
+  ],
+  "belgilar": [
+   "символы",
+   "characters"
+  ],
+  "vaqtida": [
+   "в срок",
+   "on time"
+  ],
+  "qatlam": [
+   "слой",
+   "layer"
+  ],
+  "misol": [
+   "пример",
+   "example"
+  ],
+  "kanal": [
+   "канал",
+   "channel"
+  ],
+  "saqlanadi": [
+   "сохраняется",
+   "is saved"
+  ],
+  "ishlab": [
+   "производственный",
+   "production"
+  ],
+  "soliqlar": [
+   "налоги",
+   "taxes"
+  ],
+  "rejalashtirilgan": [
+   "запланированный",
+   "planned"
+  ],
+  "tavsiyalar": [
+   "рекомендации",
+   "recommendations"
+  ],
+  "yalpi": [
+   "валовый",
+   "gross"
+  ],
+  "shkaf": [
+   "шкаф",
+   "cabinet"
+  ],
+  "quti": [
+   "коробка",
+   "box"
+  ],
+  "hisoblagich": [
+   "счётчик",
+   "meter"
+  ],
+  "ta’mir": [
+   "ремонт",
+   "repair"
+  ],
+  "sekinlashgan": [
+   "замедлился",
+   "slowed"
+  ],
+  "jadvali": [
+   "график",
+   "schedule"
+  ],
+  "tarkibi": [
+   "структура",
+   "structure"
+  ],
+  "kelishuv": [
+   "договорённость",
+   "agreement"
+  ],
+  "solishtirma": [
+   "сверочный",
+   "reconciliation"
+  ],
+  "boshlang‘ich": [
+   "начальный",
+   "opening"
+  ],
+  "yakuniy": [
+   "конечный",
+   "closing"
+  ],
+  "to‘g‘ridan-to‘g‘ri": [
+   "прямой",
+   "direct"
+  ],
+  "yopilgan": [
+   "закрытый",
+   "closed"
+  ],
+  "taqiqlangan": [
+   "запрещено",
+   "forbidden"
+  ],
+  "teng": [
+   "равно",
+   "equal"
+  ],
+  "bo‘lmaguncha": [
+   "пока не",
+   "until"
+  ],
+  "saqlab": [
+   "сохранить",
+   "save"
+  ],
+  "bo‘lmaydi": [
+   "нельзя",
+   "cannot"
+  ],
+  "qilinmagan": [
+   "не сделано",
+   "not done"
+  ],
+  "qo‘yish": [
+   "размещение",
+   "placement"
+  ],
+  "yozuv": [
+   "запись",
+   "record"
+  ],
+  "yozuvlar": [
+   "записи",
+   "records"
+  ],
+  "kiritilgan": [
+   "внесённый",
+   "entered"
+  ],
+  "o‘chiriladi": [
+   "удаляется",
+   "is deleted"
+  ],
+  "qayta": [
+   "снова",
+   "again"
+  ],
+  "tiklash": [
+   "восстановить",
+   "restore"
+  ],
+  "yaratiladi": [
+   "создаётся",
+   "is created"
+  ],
+  "siz": [
+   "вы",
+   "you"
+  ],
+  "kim": [
+   "кто",
+   "who"
+  ],
+  "nima": [
+   "что",
+   "what"
+  ],
+  "qachon": [
+   "когда",
+   "when"
+  ],
+  "qaysi": [
+   "какой",
+   "which"
+  ],
+  "e’tibor": [
+   "внимание",
+   "attention"
+  ],
+  "bo‘lyapti": [
+   "происходит",
+   "happening"
+  ],
+  "kelgan": [
+   "пришедший",
+   "reached"
+  ],
+  "yetib": [
+   "дойдя",
+   "reaching"
+  ],
+  "sudrab": [
+   "перетащив",
+   "dragging"
+  ],
+  "o‘zgartiring": [
+   "измените",
+   "change"
+  ],
+  "oching": [
+   "откройте",
+   "open"
+  ],
+  "qiling": [
+   "сделайте",
+   "do"
+  ],
+  "qilingan": [
+   "принято",
+   "received"
+  ],
+  "qilinishi": [
+   "приёмка",
+   "receipt"
+  ],
+  "qatori": [
+   "строка",
+   "row"
+  ],
+  "oyiga": [
+   "в месяц",
+   "per month"
+  ],
+  "kuni": [
+   "день",
+   "day"
+  ],
+  "oyning": [
+   "месяца",
+   "month"
+  ],
+  "kanali": [
+   "канал",
+   "channel"
+  ],
+  "sozlamasi": [
+   "настройка",
+   "setting"
+  ],
+  "buxgalteriya": [
+   "бухгалтерия",
+   "accounting"
+  ],
+  "moliya": [
+   "финансы",
+   "finance"
+  ],
+  "ishlab chiqarish": [
+   "производство",
+   "production"
+  ],
+  "yangilash": [
+   "обновление",
+   "upgrade"
+  ],
+  "qoldi": [
+   "осталось",
+   "left"
+  ],
+  "chop": [
+   "печать",
+   "print"
+  ],
+  "etish": [
+   "делать",
+   "do"
+  ],
+  "sanasi": [
+   "дата",
+   "date"
+  ],
+  "hajmi": [
+   "объём",
+   "volume"
+  ],
+  "qiymati": [
+   "стоимость",
+   "value"
+  ],
+  "turlari": [
+   "виды",
+   "types"
+  ],
+  "qoldiqlari": [
+   "остатки",
+   "balances"
+  ],
+  "harakatlari": [
+   "движения",
+   "movements"
+  ],
+  "tarixi": [
+   "история",
+   "history"
+  ],
+  "ro‘yxati": [
+   "список",
+   "list"
+  ],
+  "xodimlar": [
+   "сотрудники",
+   "employees"
+  ],
+  "omborlar": [
+   "склады",
+   "warehouses"
+  ],
+  "mijozlar": [
+   "клиенты",
+   "customers"
+  ],
+  "mahsulotlar": [
+   "товары",
+   "products"
+  ],
+  "to‘lovlar": [
+   "платежи",
+   "payments"
+  ],
+  "solishtirish": [
+   "сравнение",
+   "comparison"
+  ],
+  "taqqoslash": [
+   "сравнение",
+   "comparison"
+  ],
+  "jadvallar": [
+   "таблицы",
+   "tables"
+  ],
+  "grafiklar": [
+   "графики",
+   "charts"
+  ],
+  "diagrammalar": [
+   "диаграммы",
+   "diagrams"
+  ],
+  "bloklar": [
+   "блоки",
+   "blocks"
+  ],
+  "ehtiyoj": [
+   "потребность",
+   "requirement"
+  ],
+  "kiritib": [
+   "внеся",
+   "entering"
+  ],
+  "oxirgi": [
+   "последний",
+   "last"
+  ],
+  "ammo": [
+   "но",
+   "but"
+  ],
+  "keyin": [
+   "затем",
+   "then"
+  ],
+  "rejali": [
+   "плановый",
+   "scheduled"
+  ],
+  "dona": [
+   "штука",
+   "pcs"
+  ],
+  "moliyaviy": [
+   "финансовый",
+   "financial"
+  ],
+  "har": [
+   "каждый",
+   "every"
+  ],
+  "faktura": [
+   "фактура",
+   "invoice"
+  ],
+  "chiqarildi": [
+   "выпущено",
+   "produced"
+  ],
+  "yuritiladi": [
+   "ведётся",
+   "is maintained"
+  ],
+  "qizil": [
+   "красный",
+   "red"
+  ],
+  "ustuvor": [
+   "приоритетный",
+   "priority"
+  ],
+  "savdo": [
+   "торговля",
+   "trade"
+  ],
+  "yaqinlashmoqda": [
+   "приближается",
+   "approaching"
+  ],
+  "sozlanadi": [
+   "настраивается",
+   "configurable"
+  ],
+  "tasdiq": [
+   "утверждение",
+   "approval"
+  ],
+  "tanlangan": [
+   "выбранный",
+   "selected"
+  ],
+  "yetkazilmagan": [
+   "недоставленный",
+   "undelivered"
+  ],
+  "yetarli": [
+   "достаточно",
+   "enough"
+  ],
+  "so‘rovi": [
+   "заявка",
+   "request"
+  ],
+  "ishlanadi": [
+   "обрабатывается",
+   "is processed"
+  ],
+  "faqat": [
+   "только",
+   "only"
+  ],
+  "izi": [
+   "след",
+   "trail"
+  ],
+  "tekshiruvlari": [
+   "проверки",
+   "checks"
+  ],
+  "ruxsatlar": [
+   "права",
+   "permissions"
+  ],
+  "ogohlantirishlar": [
+   "оповещения",
+   "alerts"
+  ],
+  "kursda": [
+   "по курсу",
+   "at rate"
+  ],
+  "kurs": [
+   "курс",
+   "rate"
+  ],
+  "tushadi": [
+   "попадает",
+   "posts"
+  ],
+  "kodi": [
+   "код",
+   "code"
+  ],
+  "bosing": [
+   "нажмите",
+   "click"
+  ],
+  "ushlanmalar": [
+   "удержания",
+   "deductions"
+  ],
+  "kelmagan": [
+   "не поступивший",
+   "not received"
+  ],
+  "tizimi": [
+   "система",
+   "system"
+  ],
+  "tekshiruvi": [
+   "проверка",
+   "check"
+  ],
+  "jarayonda": [
+   "в процессе",
+   "in process"
+  ],
+  "zaxirasi": [
+   "запас",
+   "reserve"
+  ],
+  "taxmin": [
+   "оценка",
+   "estimate"
+  ],
+  "taxminiy": [
+   "оценочный",
+   "estimated"
+  ],
+  "savol": [
+   "вопрос",
+   "question"
+  ],
+  "zavod": [
+   "завод",
+   "factory"
+  ],
+  "bosh": [
+   "главный",
+   "main"
+  ],
+  "sahifa": [
+   "страница",
+   "page"
+  ],
+  "group": [
+   "группа",
+   "group"
+  ],
+  "avtomatik": [
+   "автоматически",
+   "automatically"
+  ],
+  "hisoblanadi": [
+   "рассчитывается",
+   "is calculated"
+  ],
+  "kiritildi": [
+   "внесено",
+   "entered"
+  ],
+  "qurilgan": [
+   "построен",
+   "built"
+  ],
+  "olinadi": [
+   "берётся",
+   "taken"
+  ],
+  "bo‘linadi": [
+   "делится",
+   "divided"
+  ],
+  "ko‘rsatiladi": [
+   "показывается",
+   "shown"
+  ],
+  "belgilanadi": [
+   "устанавливается",
+   "set"
+  ],
+  "hisoblanmaydi": [
+   "не учитывается",
+   "not counted"
+  ],
+  "chiqarilgan": [
+   "исключено",
+   "excluded"
+  ],
+  "to‘lanadi": [
+   "оплачивается",
+   "is paid"
+  ],
+  "beriladi": [
+   "выдаётся",
+   "issued"
+  ],
+  "yuborilmaydi": [
+   "не отправляется",
+   "not sent"
+  ],
+  "ochiladi": [
+   "открывается",
+   "opens"
+  ],
+  "yopiladi": [
+   "закрывается",
+   "closes"
+  ],
+  "yaratilmaydi": [
+   "не создаётся",
+   "not created"
+  ],
+  "bo‘sh": [
+   "пустой",
+   "empty"
+  ],
+  "bo‘shatiladi": [
+   "освобождается",
+   "is released"
+  ],
+  "qolmaydi": [
+   "не остаётся",
+   "left"
+  ],
+  "ketadi": [
+   "уходит",
+   "goes"
+  ],
+  "keladi": [
+   "приходит",
+   "comes"
+  ],
+  "hammasi": [
+   "всё",
+   "everything"
+  ],
+  "hech": [
+   "никакой",
+   "no"
+  ],
+  "narsa": [
+   "вещь",
+   "thing"
+  ],
+  "hali": [
+   "ещё",
+   "yet"
+  ],
+  "endi": [
+   "теперь",
+   "now"
+  ],
+  "albatta": [
+   "обязательно",
+   "definitely"
+  ],
+  "jimgina": [
+   "тихо",
+   "silently"
+  ],
+  "faqatgina": [
+   "только лишь",
+   "only"
+  ],
+  "birlamchi": [
+   "первичный",
+   "primary"
+  ],
+  "ikkilamchi": [
+   "вторичный",
+   "secondary"
+  ],
+  "umuman": [
+   "вообще",
+   "at all"
+  ],
+  "nisbati": [
+   "отношение",
+   "ratio"
+  ],
+  "foizda": [
+   "в процентах",
+   "in percent"
+  ],
+  "kg": [
+   "кг",
+   "kg"
+  ],
+  "litr": [
+   "литр",
+   "liter"
+  ],
+  "metr": [
+   "метр",
+   "meter"
+  ]
+ }
+}
