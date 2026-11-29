@@ -50,7 +50,8 @@ function DocDrawer({ id, onClose }: { id: string; onClose: () => void }) {
         {['signed', 'approved', 'draft', 'rejected'].includes(d.status) && canEd && <Button variant="ghost" icon={<Archive className="h-3.5 w-3.5" />} onClick={() => t('archived', 'Arxivlandi')}>Arxivlash</Button>}
       </>}>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[12.5px]"><span className="text-t3">Turi</span><span>{KL[d.kind]}</span><span className="text-t3">Sana</span><span>{fmtDate(d.date)}</span><span className="text-t3">Kompaniya</span><span>{byId(db.companies, d.companyId)?.name}</span><span className="text-t3">Kontragent</span><span>{byId(db.parties, d.partyId)?.name || '—'}</span>{d.amount ? <><span className="text-t3">Summa</span><span className="num font-semibold">{mf(d.amount)}</span></> : null}</div>
-      {d.fileName && <div className="mt-4 flex items-center gap-3 rounded-xl border border-line p-3"><div className="grid h-10 w-10 place-items-center rounded-lg bg-accent-soft text-accent"><FileText className="h-5 w-5" /></div><div className="min-w-0 flex-1"><p className="truncate text-[13px] font-medium">{d.fileName}</p><p className="text-[11.5px] text-t3">{d.fileSize ? `${Math.round(d.fileSize / 1024)} KB` : ''} · demo fayl (saqlash serveri ulanmagan)</p></div></div>}
+      {d.fileName && <div className="mt-4 flex items-center gap-3 rounded-xl border border-line p-3"><div className="grid h-10 w-10 place-items-center rounded-lg bg-accent-soft text-accent"><FileText className="h-5 w-5" /></div><div className="min-w-0 flex-1"><p className="truncate text-[13px] font-medium">{d.fileName}</p><p className="text-[11.5px] text-t3">{d.fileSize ? `${Math.round(d.fileSize / 1024)} KB` : ''}{d.fileUrl ? ' · serverda saqlangan' : ' · faqat nomi qayd etilgan'}</p></div>
+        {d.fileUrl && <Button size="sm" icon={<Upload className="h-3.5 w-3.5 rotate-180" />} onClick={() => { window.open(`${d.fileUrl}&download=1&name=${encodeURIComponent(d.fileName || 'hujjat')}`, '_blank'); }}>Yuklab olish</Button>}</div>}
       <p className="mb-2 mt-5 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-t3"><History className="h-3.5 w-3.5" />Hujjat tarixi</p>
       <ol className="relative ml-2 space-y-3 border-l border-line pl-4">{d.history.map((h, i) => <li key={i} className="text-[12.5px]"><span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full border-2 border-surface-solid bg-accent" /><p className="text-t1">{h.action}</p><p className="text-[11px] text-t3">{fmtDate(h.date)} · {h.user}</p></li>)}</ol>
     </Drawer>
@@ -58,17 +59,47 @@ function DocDrawer({ id, onClose }: { id: string; onClose: () => void }) {
 }
 
 function DocForm({ onClose }: { onClose: () => void }) {
-  const { db } = useCtx(); const { dispatch, filters } = useApp();
-  const [f, setF] = useState<{ kind: DocRecord['kind']; title: string; companyId: string; partyId: string; amount: number; file?: File }>({ kind: 'contract', title: '', companyId: filters.companyId === 'all' ? 'trd' : filters.companyId, partyId: '', amount: 0 });
+  const { db } = useCtx(); const { dispatch, filters, toast } = useApp();
+  const [busy, setBusy] = useState(false);
+  const [f, setF] = useState<{ kind: DocRecord['kind']; title: string; companyId: string; partyId: string; amount: number; file?: File }>({ kind: 'contract', title: '', companyId: filters.companyId === 'all' ? (db.companies[0]?.id ?? '') : filters.companyId, partyId: '', amount: 0 });
+
+  /** Faylni serverga yuklaydi — muvaffaqiyatli bo'lsa havola metama'lumotlari qaytadi. */
+  async function submit() {
+    setBusy(true);
+    let meta: { fileName?: string; fileSize?: number; fileId?: string; fileUrl?: string } = {};
+    try {
+      if (f.file) {
+        if (f.file.size > 12 * 1024 * 1024) { toast({ kind: 'error', title: 'Fayl juda katta', body: '12 MB dan oshmasligi kerak.' }); setBusy(false); return; }
+        const fd = new FormData();
+        fd.append('file', f.file);
+        const res = await fetch('/api/documents/upload', { method: 'POST', body: fd });
+        const json = (await res.json()) as { error?: string; url?: string; id?: string; fileName?: string; size?: number };
+        if (!res.ok) {
+          // Autentifikatsiya yo'q (demo rejim) yoki tur rad etilgan — yashirmaymiz
+          toast({ kind: 'error', title: 'Fayl yuklanmadi', body: json.error || `HTTP ${res.status}` });
+          setBusy(false); return;
+        }
+        meta = { fileName: json.fileName, fileSize: json.size, fileId: json.id, fileUrl: json.url };
+      }
+      const r = dispatch('doc.create', { kind: f.kind, title: f.title, date: TODAY, companyId: f.companyId, partyId: f.partyId || undefined, amount: f.amount || undefined, status: 'draft', ...meta }, { success: meta.fileId ? 'Hujjat va fayl saqlandi' : 'Hujjat qoralama sifatida yaratildi' });
+      if (r !== undefined) onClose();
+    } catch (e) {
+      toast({ kind: 'error', title: 'Yuklashda xatolik', body: e instanceof Error ? e.message : 'Tarmoq xatosi' });
+    }
+    setBusy(false);
+  }
   return (
-    <Modal open onClose={onClose} size="md" title="Yangi hujjat" icon={<Upload className="h-4 w-4" />} footer={<><Button variant="ghost" onClick={onClose}>Bekor qilish</Button><Button variant="primary" disabled={!f.title} onClick={() => { if (dispatch('doc.create', { kind: f.kind, title: f.title, date: TODAY, companyId: f.companyId, partyId: f.partyId || undefined, amount: f.amount || undefined, status: 'draft', fileName: f.file?.name, fileSize: f.file?.size }, { success: 'Hujjat qoralama sifatida yaratildi' }) !== undefined) onClose(); }}>Yaratish</Button></>}>
+    <Modal open onClose={onClose} size="md" title="Yangi hujjat" icon={<Upload className="h-4 w-4" />} footer={<><Button variant="ghost" onClick={onClose}>Bekor qilish</Button><Button variant="primary" disabled={!f.title || busy} onClick={() => void submit()}>{busy ? 'Yuklanmoqda…' : 'Yaratish'}</Button></>}>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Turi"><Select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as DocRecord['kind'] })}>{Object.entries(KL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
         <Field label="Kompaniya"><Select value={f.companyId} onChange={(e) => setF({ ...f, companyId: e.target.value })}>{db.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
         <Field label="Nomi" required className="sm:col-span-2"><Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder="Masalan: Yetkazib berish shartnomasi 2027" /></Field>
         <Field label="Kontragent"><Select value={f.partyId} onChange={(e) => setF({ ...f, partyId: e.target.value })}><option value="">—</option>{db.parties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>
         <Field label="Summa"><Input type="number" value={f.amount || ''} onChange={(e) => setF({ ...f, amount: +e.target.value })} /></Field>
-        <Field label="Fayl (ixtiyoriy)" className="sm:col-span-2" hint="Fayl nomi va hajmi qayd etiladi; tarkib serverga yuklanmaydi (demo)"><input type="file" className="field !py-1.5 text-[12.5px] file:mr-3 file:rounded-lg file:border-0 file:bg-accent-soft file:px-3 file:py-1 file:text-accent" onChange={(e) => setF({ ...f, file: e.target.files?.[0] })} /></Field>
+        <Field label="Fayl (ixtiyoriy)" className="sm:col-span-2" hint="PDF, Word (docx), Excel (xlsx), JPG, PNG · 12 MB gacha. Fayl serverda saqlanadi va keyin yuklab olinadi.">
+          <input type="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png" className="field !py-1.5 text-[12.5px] file:mr-3 file:rounded-lg file:border-0 file:bg-accent-soft file:px-3 file:py-1 file:text-accent" onChange={(e) => setF({ ...f, file: e.target.files?.[0] })} />
+          {f.file && <span className="mt-1 block text-[11px] text-t3">{f.file.name} · {(f.file.size / 1024).toFixed(0)} KB</span>}
+        </Field>
       </div>
     </Modal>
   );

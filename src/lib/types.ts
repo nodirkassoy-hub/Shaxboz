@@ -253,7 +253,10 @@ export type DocStatus = 'draft' | 'pending' | 'approved' | 'signed' | 'rejected'
 export interface DocRecord {
   id: string; no: string; kind: 'invoice' | 'contract' | 'act' | 'waybill' | 'purchase_order' | 'sales_order' | 'payment' | 'reconciliation';
   title: string; date: string; companyId: string; partyId?: string; amount?: number; status: DocStatus;
-  fileName?: string; fileSize?: number; linkedId?: string; history: { date: string; user: string; action: string }[];
+  fileName?: string; fileSize?: number; linkedId?: string;
+  /** Yuklangan fayl: serverdagi ID va ochish havolasi (bo‘lmasa — faqat nomi) */
+  fileId?: string; fileUrl?: string;
+  history: { date: string; user: string; action: string }[];
 }
 
 export type ApprovalKind = 'purchase_order' | 'expense' | 'payment' | 'invoice' | 'payroll' | 'stock_adjustment' | 'production' | 'journal' | 'ai_action' | 'leave';
