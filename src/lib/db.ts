@@ -27,6 +27,8 @@ export interface DB {
   workOrders: WorkOrder[];
   machines: Machine[];
   employees: Employee[];
+  /** Xato Radar ko‘rib chiqish holatlari: id → status */
+  radarState: Record<string, 'reviewed' | 'resolved' | 'ignored'>;
   /** Ta’lim moduli (maktab / o‘quv markazi) */
   students: Student[];
   groups: StudyGroup[];

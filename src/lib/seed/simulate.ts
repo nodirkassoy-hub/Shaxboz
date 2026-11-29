@@ -20,7 +20,7 @@ export function emptyDb(): DB {
   return {
     version: 3, companies: clone(COMPANIES), branches: clone(BRANCHES), warehouses: clone(WAREHOUSES), parties: clone(PARTIES), products: clone(PRODUCTS),
     stock: {}, moves: [], entries: [], salesOrders: [], invoices: [], bills: [], payments: [], purchaseOrders: [], boms: clone(BOMS), workOrders: [],
-    machines: clone(MACHINES), employees: clone(EMPLOYEES), students: [], groups: [], attendance: [], leaves: [], payrollRuns: [], assets: [], projects: clone(PROJECTS), budgets: [],
+    machines: clone(MACHINES), employees: clone(EMPLOYEES), radarState: {}, students: [], groups: [], attendance: [], leaves: [], payrollRuns: [], assets: [], projects: clone(PROJECTS), budgets: [],
     taxTypes: clone(TAX_TYPES), taxObligations: [], documents: [], approvals: [], bankLines: [], leads: [], activities: [], audit: [], alertRules: clone(ALERT_RULES),
     schedules: [], periods: [], customAccounts: [], sessions: [], logins: [], readAlerts: [], seq: {},
   };

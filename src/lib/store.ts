@@ -12,6 +12,8 @@ import { seedSchoolDemo } from './seed/school';
 import type { Brand } from './demo/types';
 import type { OrgType } from './config/org';
 
+export interface OnboardingState { loaded: boolean; needs: 'type' | 'profile' | null; completed: boolean; orgName?: string }
+
 export interface LoggedAction { type: string; payload: unknown; ctx: Ctx }
 
 export type Toast = { id: number; kind: 'success' | 'error' | 'info'; title: string; body?: string };
@@ -51,7 +53,10 @@ interface Store {
   readOnly: boolean;
   /** Tashkilot turi (serverdan) — menyu va dashboard shunga moslashadi. */
   orgType: OrgType | null;
+  /** Onboarding holati: 'type' — tur tanlanmagan, 'profile' — tur bor lekin profil to‘ldirilmagan, null — tayyor */
+  onboarding: OnboardingState;
   init: () => Promise<void>;
+  setOnboarding: (o: OnboardingState) => void;
   initBrand: (b: Brand) => Promise<void>;
   retry: () => Promise<void>;
   setBrand: (b: Brand) => void;
@@ -113,6 +118,7 @@ export function normalizeDb(db: DB): DB {
   for (const f of ARRAY_FIELDS) if (!Array.isArray(rec[f])) rec[f] = [];
   if (!rec.stock || typeof rec.stock !== 'object') rec.stock = {};
   if (!rec.seq || typeof rec.seq !== 'object') rec.seq = {};
+  if (!rec.radarState || typeof rec.radarState !== 'object') rec.radarState = {};
   return db;
 }
 
@@ -189,6 +195,7 @@ export const useApp = create<Store>((set, get) => ({
   gate: null,
   readOnly: false,
   orgType: null,
+  onboarding: { loaded: false, needs: null, completed: true },
   widgets: Object.fromEntries(Object.entries(DEFAULT_WIDGETS).map(([k, v]) => [k, v.map((id) => ({ id, visible: true }))])),
 
   init: async () => {
@@ -208,9 +215,12 @@ export const useApp = create<Store>((set, get) => ({
       // Tashkilot turini serverdan aniqlaymiz (maktab → o‘quvchilar bazasi)
       try {
         const res = await fetch('/api/billing/organization', { cache: 'no-store' });
-        const o = (await res.json()) as { type?: OrgType | null };
+        const o = (await res.json()) as { type?: OrgType | null; needs?: 'type' | 'profile' | null; org?: { completedAt?: string; data?: Record<string, string> } };
         if (o?.type) { set({ orgType: o.type }); applyOrgType(r.db, o.type); }
         else { applyOrgType(r.db, currentOrgType()); }
+        if (o && 'needs' in (o as object)) {
+          set({ onboarding: { loaded: true, needs: o.needs ?? null, completed: !o.needs, orgName: o.org?.data?.legalName || o.org?.data?.brandName } });
+        }
       } catch { applyOrgType(r.db, currentOrgType()); }
       set({
         status: 'ready', ready: true, db: r.db, log: r.log,
@@ -221,6 +231,8 @@ export const useApp = create<Store>((set, get) => ({
       set(errorState(e));
     }
   },
+
+  setOnboarding: (o) => set({ onboarding: o }),
 
   retry: async () => {
     const brand = get().brand;

@@ -17,6 +17,7 @@ import { TrialBar } from '@/components/billing/TrialBar';
 import { DEMO_ERROR_KEY } from '@/lib/demo/loader';
 import { ErrorBoundary } from './ErrorBoundary';
 import { DemoBar } from './DemoBar';
+import { SetupBanner } from '@/components/dash/SetupBanner';
 
 // Lazy-loaded modules (code-splitting per module)
 const MODULES: Record<ModuleId, React.ComponentType> = {
@@ -138,6 +139,7 @@ export function App() {
         <Topbar />
         <main className="mx-auto max-w-[1600px] px-3 pb-28 pt-4 sm:px-5 md:pb-10 lg:px-7" key={nav.module + (nav.tab || '') + (readOnly ? '-ro' : '')}>
           <TrialBar />
+          <SetupBanner />
           <DemoBar />
           <ErrorBoundary resetKey={nav.module + (nav.tab || '')} lang={lang}>
           <Suspense fallback={<PageSkeleton />}>

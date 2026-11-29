@@ -105,6 +105,8 @@ export const ACTIONS: Record<string, Def> = {
   'session.revoke': { module: 'settings', label: 'Seans tugatildi', run: (db, p) => { db.sessions = db.sessions.filter((s) => s.id !== p.id); }, record: (p) => p.id },
   'company.update': { module: 'settings', label: 'Kompaniya rekvizitlari yangilandi', run: (db, p) => { const co = byId(db.companies, p.id) || fail('Topilmadi'); Object.assign(co, p); }, record: (p, db) => byId(db.companies, p.id)?.name || '' },
   'export.log': { module: 'reports', label: 'Eksport', run: () => null, record: (p) => p.what },
+  // Xato Radar — tekshiruv natijasini belgilash (buxgalteriya yozuvi o‘zgarmaydi)
+  'radar.review': { module: 'ai', label: 'Xato Radar: topilma ko‘rib chiqildi', run: (db, p: { id: string; status: 'reviewed' | 'resolved' | 'ignored' }) => { if (!p?.id) fail('Topilma ID kerak.'); db.radarState[p.id] = p.status; }, record: (p) => `${p.id} → ${p.status}` },
   // Ta’lim (maktab / o‘quv markazi)
   'edu.group.create': { module: 'students', label: 'Guruh yaratildi', run: edu.createGroup, record: (_p, _d, r) => (r as { code: string }).code },
   'edu.student.enroll': { module: 'students', label: 'O‘quvchi qabul qilindi', run: edu.enrollStudent, record: (_p, _d, r) => (r as { name: string }).name },

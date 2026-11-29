@@ -33,7 +33,12 @@ export function mkDom(theme = 'dark') {
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const payload = () => new Response(fs.readFileSync('/home/user/Shaxboz/src/data/demo-factory.json'), { status: 200, headers: { 'content-type': 'application/json' } });
+// Maktab ma’lumoti ham shu bazaga `seedSchoolDemo` orqali qo‘shiladi (store.init).
+const payloadFor = (_orgType: string | null) => new Response(
+  fs.readFileSync('/home/user/Shaxboz/src/data/demo-factory.json'),
+  { status: 200, headers: { 'content-type': 'application/json' } },
+);
+let ORG: string | null = null;
 
 const MODULES = ['dashboard', 'ai', 'approvals', 'accounting', 'finance', 'sales', 'purchasing', 'inventory', 'warehouse', 'manufacturing', 'crm', 'hr', 'taxes', 'documents', 'assets', 'projects', 'reports', 'analytics', 'notifications', 'settings', 'students'];
 const TABS: Record<string, string[]> = {
@@ -46,6 +51,7 @@ const TABS: Record<string, string[]> = {
   hr: ['employees', 'payroll', 'advances', 'leave', 'attendance'],
   taxes: ['types', 'calc', 'deadlines', 'alerts'],
   students: ['students', 'groups', 'billing', 'debtors'],
+  ai: ['chat', 'insights', 'radar', 'automation'],
 };
 
 let passes = 0, failures = 0;
@@ -55,9 +61,9 @@ async function scenario(module: string, tab?: string) {
   const w = mkDom();
   (globalThis as any).fetch = async (u: any) => {
     const url = String(u);
-    if (url.includes('/api/billing/organization')) return new Response(JSON.stringify({ authenticated: false, type: null, needs: 'type' }), { status: 200, headers: { 'content-type': 'application/json' } });
+    if (url.includes('/api/billing/organization')) return new Response(JSON.stringify({ authenticated: true, type: ORG, needs: ORG ? null : 'type', modules: [], fields: [], org: ORG ? { type: ORG, data: {} } : null }), { status: 200, headers: { 'content-type': 'application/json' } });
     if (url.includes('/api/billing/subscription')) return new Response(JSON.stringify({ authenticated: false, today: '2026-09-23' }), { status: 200, headers: { 'content-type': 'application/json' } });
-    return payload();
+    return payloadFor(ORG);
   };
   useApp.setState({ status: 'idle', ready: false, error: null, errorDetail: null, errorCode: null, orgType: null } as any);
   if (loader.__resetCache) loader.__resetCache();
@@ -85,9 +91,12 @@ async function scenario(module: string, tab?: string) {
 }
 
 (async () => {
+  const SCHOOL_MODULES = ['dashboard', 'students', 'finance', 'hr', 'accounting', 'taxes', 'reports', 'ai', 'documents', 'notifications', 'settings'];
+  const mode = process.argv[2] || 'factory';
+  if (mode === 'school') { ORG = 'school'; MODULES.length = 0; MODULES.push(...SCHOOL_MODULES); }
   for (const m of MODULES) {
     await scenario(m);
-    for (const t of TABS[m] || []) await scenario(m, t);
+    for (const t of TABS[m] || []) if (mode !== 'school' || m !== 'ai') await scenario(m, t);
   }
   console.log(`\n${passes} PASS, ${failures} FAIL`);
   process.exit(0);
