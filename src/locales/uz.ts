@@ -11,11 +11,12 @@
 import type { Dict } from './types';
 
 const uz: Dict = {
-  'nav.dashboard': 'Boshqaruv paneli', 'nav.ai': 'AI CFO', 'nav.approvals': 'Tasdiqlashlar', 'nav.accounting': 'Buxgalteriya', 'nav.finance': 'Moliya va g‘aznachilik',
+  'nav.students': 'O‘quvchilar', 'nav.dashboard': 'Boshqaruv paneli', 'nav.ai': 'AI CFO', 'nav.approvals': 'Tasdiqlashlar', 'nav.accounting': 'Buxgalteriya', 'nav.finance': 'Moliya va g‘aznachilik',
   'nav.sales': 'Sotuv', 'nav.purchasing': 'Xarid', 'nav.inventory': 'Tovar zaxiralari', 'nav.warehouse': 'Omborlar', 'nav.manufacturing': 'Ishlab chiqarish',
   'nav.crm': 'CRM', 'nav.hr': 'HR va ish haqi', 'nav.taxes': 'Soliqlar', 'nav.documents': 'Hujjatlar', 'nav.assets': 'Asosiy vositalar', 'nav.projects': 'Loyihalar',
   'nav.reports': 'Hisobotlar', 'nav.analytics': 'Analitika', 'nav.notifications': 'Bildirishnomalar', 'nav.subscription': 'Obuna', 'nav.settings': 'Sozlamalar',
-  'grp.overview': 'Umumiy', 'grp.finance': 'Moliya', 'grp.operations': 'Operatsiyalar', 'grp.people': 'Mijozlar va xodimlar', 'grp.control': 'Nazorat', 'grp.insights': 'Tahlil',
+  'grp.overview': 'Umumiy', 'grp.education': 'Ta’lim',
+    'grp.finance': 'Moliya', 'grp.operations': 'Operatsiyalar', 'grp.people': 'Mijozlar va xodimlar', 'grp.control': 'Nazorat', 'grp.insights': 'Tahlil',
   'top.search': 'Qidirish: mijoz, hisob-faktura, mahsulot, xodim…', 'top.allCompanies': 'Butun guruh', 'top.allBranches': 'Barcha filiallar', 'top.role': 'Rol (demo)',
   'common.demo': 'DEMO MA’LUMOT', 'common.estimate': 'TAXMINIY', 'common.fact': 'FAKT', 'common.recommendation': 'TAVSIYA', 'common.export': 'Eksport', 'common.filter': 'Filtr',
   'common.save': 'Saqlash', 'common.cancel': 'Bekor qilish', 'common.create': 'Yaratish', 'common.close': 'Yopish', 'common.viewAll': 'Barchasi', 'common.search': 'Qidirish',

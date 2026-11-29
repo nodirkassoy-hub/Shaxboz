@@ -11,6 +11,7 @@ import { audit, byId, fail, nextId } from './db';
 import * as op from './ops';
 import type { ModuleId, Party, Product, Employee, AlertRule, TaxType, Lead, CrmActivity, DocRecord } from './types';
 import { addAccount as addAcc } from './ops';
+import * as edu from './ops-edu';
 
 type Handler = (db: DB, p: any, ctx: Ctx) => unknown; // eslint-disable-line @typescript-eslint/no-explicit-any
 interface Def { module: ModuleId; label: string; run: Handler; record?: (p: any, db: DB, result: any) => string } // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -104,6 +105,14 @@ export const ACTIONS: Record<string, Def> = {
   'session.revoke': { module: 'settings', label: 'Seans tugatildi', run: (db, p) => { db.sessions = db.sessions.filter((s) => s.id !== p.id); }, record: (p) => p.id },
   'company.update': { module: 'settings', label: 'Kompaniya rekvizitlari yangilandi', run: (db, p) => { const co = byId(db.companies, p.id) || fail('Topilmadi'); Object.assign(co, p); }, record: (p, db) => byId(db.companies, p.id)?.name || '' },
   'export.log': { module: 'reports', label: 'Eksport', run: () => null, record: (p) => p.what },
+  // Xato Radar — tekshiruv natijasini belgilash (buxgalteriya yozuvi o‘zgarmaydi)
+  'radar.review': { module: 'ai', label: 'Xato Radar: topilma ko‘rib chiqildi', run: (db, p: { id: string; status: 'reviewed' | 'resolved' | 'ignored' }) => { if (!p?.id) fail('Topilma ID kerak.'); db.radarState[p.id] = p.status; }, record: (p) => `${p.id} → ${p.status}` },
+  // Ta’lim (maktab / o‘quv markazi)
+  'edu.group.create': { module: 'students', label: 'Guruh yaratildi', run: edu.createGroup, record: (_p, _d, r) => (r as { code: string }).code },
+  'edu.student.enroll': { module: 'students', label: 'O‘quvchi qabul qilindi', run: edu.enrollStudent, record: (_p, _d, r) => (r as { name: string }).name },
+  'edu.student.update': { module: 'students', label: 'O‘quvchi ma’lumotlari o‘zgartirildi', run: (db, p, _c) => edu.updateStudent(db, p as never), record: (p, db) => byId(db.students, (p as { id: string }).id)?.name || '' },
+  'edu.tuition.bill': { module: 'students', label: 'Kontrakt hisob-fakturalari chiqarildi', run: edu.billTuition, record: (_p, _d, r) => `${(r as { created: number }).created} ta hisob` },
+  'edu.tuition.pay': { module: 'students', label: 'Kontrakt to‘lovi qabul qilindi', run: edu.payTuition, record: (_p, _d, r) => (r as { no: string }).no },
 };
 
 const SILENT = new Set(['alert.read']);

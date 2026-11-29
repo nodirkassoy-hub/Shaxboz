@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 import { can, roleOf } from '@/lib/rbac';
 import { cx, Avatar } from '@/components/ui';
 import { Logo } from './Logo';
-import { NAV } from './nav';
+import { NAV, navForOrg } from './nav';
 import type { ModuleId } from '@/lib/types';
 import { scopeOf, deriveAlerts } from '@/lib/analytics';
 import { canDecide } from '@/lib/rbac';
@@ -26,6 +26,9 @@ export function useBadges() {
 export function Sidebar() {
   const { nav, go, role, sidebarCollapsed: col, toggleSidebar, mobileMenu, setMobileMenu } = useApp();
   const ent = useEntitlements();
+  const orgType = useApp((s) => s.orgType) ?? useBilling((s) => s.orgType)();
+  // Menyu tashkilot turiga moslashadi: maktabda "Ishlab chiqarish" ko‘rinmaydi.
+  const navGroups = useMemo(() => navForOrg(orgType), [orgType]);
   const canUse = (m: ModuleId) => ent.modules === 'all' || ent.modules.includes(m);
   const t = useT();
   const badges = useBadges();
@@ -37,7 +40,7 @@ export function Sidebar() {
         <button onClick={() => setMobileMenu(false)} className="grid h-8 w-8 place-items-center rounded-lg text-t3 hover:bg-surface-2 lg:hidden" aria-label="Yopish"><X className="h-4 w-4" /></button>
       </div>
       <nav className="thin-scroll flex-1 overflow-y-auto px-2.5 py-3" aria-label="Asosiy menyu">
-        {NAV.map((g) => {
+        {navGroups.map((g) => {
           const items = g.items.filter((i) => can(role, i.id));
           if (!items.length) return null;
           return (

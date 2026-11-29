@@ -126,7 +126,7 @@ export function transformDb(src: DB, kind: DemoKind): DB {
     trd.legalName = BRANDS.trade.legal;
     trd.short = 'Savdo';
     trd.kind = 'trading';
-    trd.color = '#6366f1';
+    trd.color = '#e2661a';
     trd.address = 'Toshkent sh., Yunusobod t., Amir Temur ko‘ch., 107B';
     const names: Record<string, string> = { wA: 'Markaziy ombor — Toshkent', wB: 'Ombor — Samarqand', wC: 'Ombor — Buxoro' };
     for (const w of db.warehouses) if (names[w.id]) w.name = names[w.id];

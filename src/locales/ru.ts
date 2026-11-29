@@ -11,11 +11,12 @@
 import type { Dict } from './types';
 
 const ru: Dict = {
-  'nav.dashboard': 'Панель управления', 'nav.ai': 'AI CFO', 'nav.approvals': 'Согласования', 'nav.accounting': 'Бухгалтерия', 'nav.finance': 'Финансы и казначейство',
+  'nav.students': 'Учащиеся', 'nav.dashboard': 'Панель управления', 'nav.ai': 'AI CFO', 'nav.approvals': 'Согласования', 'nav.accounting': 'Бухгалтерия', 'nav.finance': 'Финансы и казначейство',
   'nav.sales': 'Продажи', 'nav.purchasing': 'Закупки', 'nav.inventory': 'Запасы', 'nav.warehouse': 'Склады', 'nav.manufacturing': 'Производство',
   'nav.crm': 'CRM', 'nav.hr': 'Кадры и зарплата', 'nav.taxes': 'Налоги', 'nav.documents': 'Документы', 'nav.assets': 'Основные средства', 'nav.projects': 'Проекты',
   'nav.reports': 'Отчёты', 'nav.analytics': 'Аналитика', 'nav.notifications': 'Уведомления', 'nav.subscription': 'Подписка', 'nav.settings': 'Настройки',
-  'grp.overview': 'Обзор', 'grp.finance': 'Финансы', 'grp.operations': 'Операции', 'grp.people': 'Клиенты и сотрудники', 'grp.control': 'Контроль', 'grp.insights': 'Анализ',
+  'grp.overview': 'Обзор', 'grp.education': 'Обучение',
+    'grp.finance': 'Финансы', 'grp.operations': 'Операции', 'grp.people': 'Клиенты и сотрудники', 'grp.control': 'Контроль', 'grp.insights': 'Анализ',
   'top.search': 'Поиск: клиент, счёт, товар, сотрудник…', 'top.allCompanies': 'Вся группа', 'top.allBranches': 'Все филиалы', 'top.role': 'Роль (демо)',
   'common.demo': 'ДЕМО-ДАННЫЕ', 'common.estimate': 'ОЦЕНКА', 'common.fact': 'ФАКТ', 'common.recommendation': 'РЕКОМЕНДАЦИЯ', 'common.export': 'Экспорт', 'common.filter': 'Фильтр',
   'common.save': 'Сохранить', 'common.cancel': 'Отмена', 'common.create': 'Создать', 'common.close': 'Закрыть', 'common.viewAll': 'Все', 'common.search': 'Поиск',

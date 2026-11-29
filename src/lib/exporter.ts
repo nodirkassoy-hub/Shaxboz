@@ -41,8 +41,8 @@ export function exportPDF(title: string, cols: Column[], rows: Row[], meta: stri
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>body{font:12px/1.45 Inter,Arial,sans-serif;color:#0f172a;margin:32px}h1{font-size:18px;margin:0 0 4px}.meta{color:#64748b;font-size:11px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse}th{background:#eef2ff;text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid #c7d2fe}td{padding:5px 8px;border-bottom:1px solid #e2e8f0}
-td.n{text-align:right;font-variant-numeric:tabular-nums}.brand{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #4f46e5;padding-bottom:8px;margin-bottom:12px}
-.b{font-weight:800;letter-spacing:.04em;color:#4f46e5}.demo{font-size:10px;color:#b45309;border:1px solid #f59e0b;padding:2px 6px;border-radius:4px}@page{size:A4;margin:14mm}</style></head>
+td.n{text-align:right;font-variant-numeric:tabular-nums}.brand{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2661a;padding-bottom:8px;margin-bottom:12px}
+.b{font-weight:800;letter-spacing:.04em;color:#e2661a}.demo{font-size:10px;color:#b45309;border:1px solid #f59e0b;padding:2px 6px;border-radius:4px}@page{size:A4;margin:14mm}</style></head>
 <body><div class="brand"><div class="b">BALANS AI</div><span class="demo">DEMO MA’LUMOT — rasmiy hujjat emas</span></div><h1>${esc(title)}</h1><div class="meta">${meta.map(esc).join(' · ')}</div>
 <table><thead><tr>${cols.map((c) => `<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>
 ${rows.map((r) => `<tr>${cols.map((c) => `<td class="${typeof r[c.key] === 'number' ? 'n' : ''}">${fmt(r[c.key], c)}</td>`).join('')}</tr>`).join('')}

@@ -6,6 +6,8 @@ import { scopeOf, anomalies, duplicateBills, stockRows, arAging, cashForecast } 
 import { insightCards } from '@/lib/ai';
 import { Card, CardHeader, PageHeader, Badge, Button, Modal, Field, Input, Select, cx, Tabs, DemoTag, Money } from '@/components/ui';
 import { Chat, INSIGHT_META } from './Chat';
+import RadarPage from './RadarPage';
+import { ShieldAlert } from 'lucide-react';
 import { ACC, CHART } from '@/lib/core/coa';
 import { fmtDate, TODAY, addDays } from '@/lib/core/dates';
 import { moneyC } from '@/lib/core/money';
@@ -13,7 +15,8 @@ import { byId } from '@/lib/db';
 
 export default function AiPage() {
   const { db, filters, openAi } = useApp();
-  const [tab, setTab] = useState<'chat' | 'insights' | 'automation'>('chat');
+  const initialTab = (useApp.getState().nav.tab as 'chat' | 'insights' | 'automation' | 'radar') || 'chat';
+  const [tab, setTab] = useState<'chat' | 'insights' | 'automation' | 'radar'>(initialTab);
   const s = useMemo(() => scopeOf(db, filters), [db, filters]);
   const cards = useMemo(() => insightCards(db, s, filters.currency, { from: filters.from, to: filters.to }), [db, s, filters]);
   const [prompt, setPrompt] = useState<string | undefined>();
@@ -22,7 +25,7 @@ export default function AiPage() {
     <div>
       <PageHeader title={<span className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white"><Sparkles className="h-5 w-5" /></span>AI CFO</span>}
         subtitle="Kompaniya ma’lumotlarini tushunadigan moliyaviy tahlilchi. Fakt, taxmin va tavsiya har doim ajratiladi."
-        actions={<Tabs value={tab} onChange={setTab} tabs={[{ id: 'chat', label: 'Suhbat' }, { id: 'insights', label: 'Insightlar', count: cards.length }, { id: 'automation', label: 'Avtomatlashtirish' }]} />} />
+        actions={<Tabs value={tab} onChange={setTab} tabs={[{ id: 'chat', label: 'Suhbat' }, { id: 'insights', label: 'Insightlar', count: cards.length }, { id: 'radar', label: 'Xato Radar', icon: <ShieldAlert className="h-3.5 w-3.5" /> }, { id: 'automation', label: 'Avtomatlashtirish' }]} />} />
 
       {tab === 'chat' && (
         <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
@@ -34,6 +37,7 @@ export default function AiPage() {
         </div>
       )}
       {tab === 'insights' && <div className="stagger grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{cards.map((c, i) => <InsightCard key={i} c={c} onAsk={() => openAi(c.prompt)} />)}</div>}
+      {tab === 'radar' && <RadarPage />}
       {tab === 'automation' && <Automation />}
     </div>
   );

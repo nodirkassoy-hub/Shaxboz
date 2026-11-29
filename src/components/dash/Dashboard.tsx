@@ -8,6 +8,7 @@ import { fmtDate, TODAY } from '@/lib/core/dates';
 import { GROUP } from '@/lib/seed/master';
 import * as W from './widgets';
 import { SecondaryDash } from './SecondaryDash';
+import SchoolDashboard from './SchoolDashboard';
 
 const REG: Record<string, { label: string; span?: string; render: () => ReactNode; full?: boolean }> = {
   kpis: { label: 'Asosiy ko‘rsatkichlar (9 KPI)', full: true, render: () => <W.KpiGrid ids={['revenue', 'expenses', 'gross', 'net', 'cash', 'ar', 'ap', 'inventory', 'tax']} /> },
@@ -72,6 +73,9 @@ const QUICK: Record<string, { label: string; icon: typeof Plus; module: string; 
 
 export default function Dashboard() {
   const { role, widgets, setWidgets, filters, db, go } = useApp();
+  // Tashkilot turi menyu va panelni belgilaydi: maktabda — ta’lim paneli.
+  const orgType = useApp((s) => s.orgType);
+  if (orgType === 'school') return <SchoolDashboard />;
   const kind = roleOf(role).home as DashboardKind;
   const [edit, setEdit] = useState(false);
   if (!['owner', 'cfo', 'accountant', 'factory', 'warehouse'].includes(kind)) return <SecondaryDash kind={kind} />;

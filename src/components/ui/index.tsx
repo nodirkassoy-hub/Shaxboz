@@ -1,5 +1,6 @@
 'use client';
 import { forwardRef, useEffect, useRef, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useTr } from '@/lib/i18n/ui';
 import { clsx } from 'clsx';
 import { X, Check, AlertTriangle, Info, ChevronDown, Search, Inbox } from 'lucide-react';
 import { useApp } from '@/lib/store';
@@ -13,13 +14,14 @@ export function Card({ children, className, pad = true, hover, onClick, id }: { 
 }
 
 export function CardHeader({ title, subtitle, icon, actions, className }: { title: ReactNode; subtitle?: ReactNode; icon?: ReactNode; actions?: ReactNode; className?: string }) {
+  const { tr } = useTr();
   return (
     <div className={cx('mb-4 flex items-start justify-between gap-3', className)}>
       <div className="flex min-w-0 items-start gap-2.5">
         {icon && <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">{icon}</div>}
         <div className="min-w-0">
-          <h3 className="truncate text-[14px] font-semibold tracking-[-0.01em] text-t1">{title}</h3>
-          {subtitle && <p className="mt-0.5 text-xs text-t3">{subtitle}</p>}
+          <h3 className="truncate text-[14px] font-semibold tracking-[-0.01em] text-t1">{tr(title)}</h3>
+          {subtitle && <p className="mt-0.5 text-xs text-t3">{tr(subtitle)}</p>}
         </div>
       </div>
       {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
@@ -30,6 +32,7 @@ export function CardHeader({ title, subtitle, icon, actions, className }: { titl
 // ─── Buttons ───────────────────────────────────────────────────
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'soft'; size?: 'xs' | 'sm' | 'md'; icon?: ReactNode; loading?: boolean };
 export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ variant = 'secondary', size = 'sm', icon, loading, className, children, disabled, ...rest }, ref) {
+  const { tr } = useTr();
   const v = {
     primary: 'bg-gradient-to-b from-accent to-[color-mix(in_oklab,var(--accent),black_12%)] text-white shadow-[0_6px_20px_-8px_var(--accent)] hover:brightness-110',
     secondary: 'bg-surface-2 text-t1 border border-line hover:border-line-strong hover:bg-surface-3',
@@ -42,7 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ 
   return (
     <button ref={ref} disabled={disabled || loading} className={cx('inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-all duration-150 active:scale-[.98] disabled:pointer-events-none disabled:opacity-45', v, s, className)} {...rest}>
       {loading ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" /> : icon}
-      {children}
+      {tr(children)}
     </button>
   );
 });
@@ -141,13 +144,14 @@ export function Progress({ value, tone = 'accent', className, height = 6 }: { va
 
 // ─── Tabs ──────────────────────────────────────────────────────
 export function Tabs<T extends string>({ tabs, value, onChange, className }: { tabs: { id: T; label: string; count?: number; icon?: ReactNode }[]; value: T; onChange: (v: T) => void; className?: string }) {
+  const { tr } = useTr();
   return (
     <div className={cx('no-scrollbar -mx-1 flex gap-0.5 overflow-x-auto px-1', className)} role="tablist">
       <div className="inline-flex gap-0.5 rounded-[13px] border border-line bg-surface-2 p-[3px]">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}
             className={cx('inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 text-[12.5px] font-medium transition-all', value === t.id ? 'bg-surface-solid text-t1 shadow-card' : 'text-t2 hover:text-t1')}>
-            {t.icon}{t.label}{t.count !== undefined && <span className={cx('num rounded-md px-1.5 text-[10.5px]', value === t.id ? 'bg-accent-soft text-accent' : 'bg-surface-3 text-t3')}>{t.count}</span>}
+            {t.icon}{tr(t.label)}{t.count !== undefined && <span className={cx('num rounded-md px-1.5 text-[10.5px]', value === t.id ? 'bg-accent-soft text-accent' : 'bg-surface-3 text-t3')}>{t.count}</span>}
           </button>
         ))}
       </div>
@@ -156,20 +160,22 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
 }
 
 export function Segmented<T extends string>({ options, value, onChange, size = 'sm' }: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; size?: 'xs' | 'sm' }) {
+  const { tr } = useTr();
   return (
     <div className="inline-flex rounded-[11px] border border-line bg-surface-2 p-[2px]">
-      {options.map((o) => <button key={o.id} onClick={() => onChange(o.id)} className={cx('rounded-[9px] font-medium transition', size === 'xs' ? 'h-6 px-2 text-[11px]' : 'h-7 px-2.5 text-[12px]', value === o.id ? 'bg-surface-solid text-t1 shadow-card' : 'text-t3 hover:text-t1')}>{o.label}</button>)}
+      {options.map((o) => <button key={o.id} onClick={() => onChange(o.id)} className={cx('rounded-[9px] font-medium transition', size === 'xs' ? 'h-6 px-2 text-[11px]' : 'h-7 px-2.5 text-[12px]', value === o.id ? 'bg-surface-solid text-t1 shadow-card' : 'text-t3 hover:text-t1')}>{tr(o.label)}</button>)}
     </div>
   );
 }
 
 // ─── Form fields ───────────────────────────────────────────────
 export function Field({ label, hint, error, children, className, required }: { label: string; hint?: string; error?: string; children: ReactNode; className?: string; required?: boolean }) {
+  const { tr } = useTr();
   return (
     <label className={cx('block', className)}>
-      <span className="mb-1.5 block text-[12px] font-medium text-t2">{label}{required && <span className="text-neg"> *</span>}</span>
+      <span className="mb-1.5 block text-[12px] font-medium text-t2">{tr(label)}{required && <span className="text-neg"> *</span>}</span>
       {children}
-      {error ? <span className="mt-1 block text-[11.5px] text-neg">{error}</span> : hint ? <span className="mt-1 block text-[11.5px] text-t3">{hint}</span> : null}
+      {error ? <span className="mt-1 block text-[11.5px] text-neg">{tr(error)}</span> : hint ? <span className="mt-1 block text-[11.5px] text-t3">{tr(hint)}</span> : null}
     </label>
   );
 }
@@ -191,6 +197,7 @@ export function SearchInput({ value, onChange, placeholder = 'Qidirish…', clas
 
 // ─── Modal / Drawer ────────────────────────────────────────────
 export function Modal({ open, onClose, title, subtitle, children, footer, size = 'md', icon }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; icon?: ReactNode }) {
+  const { tr } = useTr();
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -205,7 +212,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
       <div className={cx('anim-pop relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[22px] border border-line bg-surface-solid shadow-pop sm:rounded-[20px]', w)}>
         <div className="flex items-start gap-3 border-b border-line px-5 py-4">
           {icon && <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">{icon}</div>}
-          <div className="min-w-0 flex-1"><h2 className="text-[15px] font-semibold text-t1">{title}</h2>{subtitle && <p className="mt-0.5 text-[12.5px] text-t3">{subtitle}</p>}</div>
+          <div className="min-w-0 flex-1"><h2 className="text-[15px] font-semibold text-t1">{tr(title)}</h2>{subtitle && <p className="mt-0.5 text-[12.5px] text-t3">{tr(subtitle)}</p>}</div>
           <IconButton label="Yopish" onClick={onClose} className="-mr-2 -mt-1"><X className="h-4 w-4" /></IconButton>
         </div>
         <div className="thin-scroll flex-1 overflow-y-auto px-5 py-4">{children}</div>
@@ -216,6 +223,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
 }
 
 export function Drawer({ open, onClose, title, subtitle, children, footer, width = 'max-w-xl' }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode; width?: string }) {
+  const { tr } = useTr();
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open, onClose]);
   if (!open) return null;
   return (
@@ -223,7 +231,7 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
       <div className="anim-fade absolute inset-0 bg-black/35" onClick={onClose} />
       <aside className={cx('anim-slide absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-surface-solid shadow-pop', width)}>
         <div className="flex items-start gap-3 border-b border-line px-5 py-4">
-          <div className="min-w-0 flex-1"><h2 className="truncate text-[15px] font-semibold text-t1">{title}</h2>{subtitle && <div className="mt-0.5 text-[12.5px] text-t3">{subtitle}</div>}</div>
+          <div className="min-w-0 flex-1"><h2 className="truncate text-[15px] font-semibold text-t1">{tr(title)}</h2>{subtitle && <div className="mt-0.5 text-[12.5px] text-t3">{tr(subtitle)}</div>}</div>
           <IconButton label="Yopish" onClick={onClose}><X className="h-4 w-4" /></IconButton>
         </div>
         <div className="thin-scroll flex-1 overflow-y-auto px-5 py-4">{children}</div>
@@ -234,9 +242,10 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
 }
 
 export function Confirm({ open, onClose, onConfirm, title, body, confirmLabel = 'Tasdiqlash', tone = 'primary' }: { open: boolean; onClose: () => void; onConfirm: () => void; title: string; body: ReactNode; confirmLabel?: string; tone?: 'primary' | 'danger' }) {
+  const { tr } = useTr();
   return (
     <Modal open={open} onClose={onClose} title={title} size="sm" icon={tone === 'danger' ? <AlertTriangle className="h-4 w-4" /> : <Check className="h-4 w-4" />}
-      footer={<><Button variant="ghost" onClick={onClose}>Bekor qilish</Button><Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel}</Button></>}>
+      footer={<><Button variant="ghost" onClick={onClose}>Bekor qilish</Button><Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={() => { onConfirm(); onClose(); }}>{tr(confirmLabel)}</Button></>}>
       <div className="text-[13.5px] leading-relaxed text-t2">{body}</div>
     </Modal>
   );
@@ -262,11 +271,12 @@ export function Toaster() {
 
 // ─── Empty / skeleton / explain ────────────────────────────────
 export function Empty({ title, body, action, icon }: { title: string; body?: string; action?: ReactNode; icon?: ReactNode }) {
+  const { tr } = useTr();
   return (
     <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
       <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-line bg-surface-2 text-t3">{icon || <Inbox className="h-5 w-5" />}</div>
-      <p className="text-[13.5px] font-semibold text-t1">{title}</p>
-      {body && <p className="mt-1 max-w-sm text-[12.5px] text-t3">{body}</p>}
+      <p className="text-[13.5px] font-semibold text-t1">{tr(title)}</p>
+      {body && <p className="mt-1 max-w-sm text-[12.5px] text-t3">{tr(body)}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -301,11 +311,12 @@ export function MenuItem({ children, onClick, icon, active, danger, hint }: { ch
 }
 
 export function PageHeader({ title, subtitle, actions, crumbs }: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode; crumbs?: string[] }) {
+  const { tr, trAll } = useTr();
   return (
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {crumbs && <div className="mb-1 flex items-center gap-1.5 text-[11.5px] text-t3">{crumbs.map((c, i) => <span key={i} className="flex items-center gap-1.5">{i > 0 && <span>/</span>}{c}</span>)}</div>}
-        <h1 className="text-[20px] font-semibold leading-tight tracking-[-0.025em] text-t1 sm:text-[24px]">{title}</h1>
+        {crumbs && <div className="mb-1 flex items-center gap-1.5 text-[11.5px] text-t3">{(trAll(crumbs) ?? []).map((c, i) => <span key={i} className="flex items-center gap-1.5">{i > 0 && <span>/</span>}{c}</span>)}</div>}
+        <h1 className="text-[20px] font-semibold leading-tight tracking-[-0.025em] text-t1 sm:text-[24px]">{tr(title)}</h1>
         {subtitle && <div className="mt-1 line-clamp-3 text-[12.5px] text-t2 sm:line-clamp-none sm:text-[13px]">{subtitle}</div>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -314,10 +325,11 @@ export function PageHeader({ title, subtitle, actions, crumbs }: { title: ReactN
 }
 
 export function Stat({ label, value, sub, tone, icon, onClick, explain }: { label: ReactNode; value: ReactNode; sub?: ReactNode; tone?: 'pos' | 'neg' | 'warn'; icon?: ReactNode; onClick?: () => void; explain?: [string, string] }) {
+  const { tr } = useTr();
   return (
     <Card hover={!!onClick} onClick={onClick} className="!p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center text-[12px] font-medium text-t3">{label}{explain && <Explain term={explain[0]}>{explain[1]}</Explain>}</span>
+        <span className="flex items-center text-[12px] font-medium text-t3">{tr(label)}{explain && <Explain term={explain[0]}>{explain[1]}</Explain>}</span>
         {icon && <span className="text-t3">{icon}</span>}
       </div>
       <div className={cx('num mt-1.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.02em] sm:text-[20px]', tone === 'pos' ? 'text-pos' : tone === 'neg' ? 'text-neg' : tone === 'warn' ? 'text-warn' : 'text-t1')}>{value}</div>

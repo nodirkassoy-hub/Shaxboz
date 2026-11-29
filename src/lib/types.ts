@@ -18,7 +18,9 @@ export type ModuleId =
   | 'dashboard' | 'ai' | 'approvals' | 'accounting' | 'finance' | 'sales' | 'purchasing'
   | 'inventory' | 'warehouse' | 'manufacturing' | 'crm' | 'hr' | 'taxes'
   | 'documents' | 'assets' | 'projects' | 'reports' | 'analytics' | 'notifications' | 'settings'
-  | 'subscription';
+  | 'subscription'
+  // Ta’lim (maktab / o‘quv markazi) moduli
+  | 'students';
 
 export interface Company {
   id: string;
@@ -181,6 +183,36 @@ export interface Employee {
   phone: string; salaryHistory: { date: string; amount: number; reason: string }[]; costKind: 'admin' | 'production' | 'service' | 'sales';
 }
 
+// ─── Ta’lim (maktab / o‘quv markazi) ──────────────────────────
+export interface Student {
+  id: string; code: string; name: string; companyId: string; branchId: string;
+  /** Mijoz (ota-ona / homiy) — hisob-fakturalar shu tomonga chiqadi. */
+  customerId: string;
+  groupId: string;
+  phone: string;
+  birthDate?: string;
+  enrolled: string;
+  /** Oylik kontrakt summasi (QQS bilan). */
+  tuition: number;
+  /** Qaysi oylar uchun hisob chiqarilgan: `2026-09` ko‘rinishida. */
+  billedMonths: string[];
+  status: 'active' | 'paused' | 'left';
+  guardian?: string;
+  note?: string;
+}
+
+export interface StudyGroup {
+  id: string; code: string; name: string; companyId: string; branchId: string;
+  teacherId?: string;       // Employee.id (o‘qituvchi)
+  room?: string;
+  schedule?: string;        // "Du-Cho-Ju 15:00–16:30"
+  capacity: number;
+  monthlyFee: number;
+  termMonths: number;
+  startDate: string;
+  status: 'active' | 'closed';
+}
+
 export interface AttendanceDay { employeeId: string; date: string; status: 'present' | 'late' | 'absent' | 'leave' | 'remote'; hours: number }
 export interface LeaveRequest { id: string; employeeId: string; from: string; to: string; kind: string; status: 'pending' | 'approved' | 'rejected' }
 
@@ -221,7 +253,10 @@ export type DocStatus = 'draft' | 'pending' | 'approved' | 'signed' | 'rejected'
 export interface DocRecord {
   id: string; no: string; kind: 'invoice' | 'contract' | 'act' | 'waybill' | 'purchase_order' | 'sales_order' | 'payment' | 'reconciliation';
   title: string; date: string; companyId: string; partyId?: string; amount?: number; status: DocStatus;
-  fileName?: string; fileSize?: number; linkedId?: string; history: { date: string; user: string; action: string }[];
+  fileName?: string; fileSize?: number; linkedId?: string;
+  /** Yuklangan fayl: serverdagi ID va ochish havolasi (bo‘lmasa — faqat nomi) */
+  fileId?: string; fileUrl?: string;
+  history: { date: string; user: string; action: string }[];
 }
 
 export type ApprovalKind = 'purchase_order' | 'expense' | 'payment' | 'invoice' | 'payroll' | 'stock_adjustment' | 'production' | 'journal' | 'ai_action' | 'leave';

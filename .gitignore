@@ -7,3 +7,5 @@ next-env.d.ts
 
 # Server-side hisoblar (fayl drayveri) — maxfiy ma’lumot, repoga kirmaydi
 .data/
+.qa/
+qa-lab/
