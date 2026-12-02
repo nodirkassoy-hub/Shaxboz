@@ -67,6 +67,7 @@ export default function AiPage() {
   const [input, setInput] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [status, setStatus] = useState<{ configured: boolean; model?: string; reachable?: boolean; error?: string } | null>(null);
+  const [storage, setStorage] = useState<{ driver: string; ephemeral: boolean; warning: string | null; note?: string | null } | null>(null);
   const history = useRef<{ role: 'user' | 'model'; text: string }[]>([]);
   const busy = useRef(false);
 
@@ -79,6 +80,8 @@ export default function AiPage() {
       .then((j: { gemini?: { configured: boolean; model?: string; reachable?: boolean; error?: string }; left?: number | null; limit?: number | null } | null) => {
         if (!j) return;
         setStatus(j.gemini ?? null);
+        const st = (j as { storage?: { driver: string; ephemeral: boolean; warning: string | null; note?: string | null } }).storage;
+        if (st) setStorage(st);
         if (j.left !== undefined) setLimit({ left: j.left ?? null, limit: j.limit ?? null });
       })
       .catch(() => setStatus(null));
@@ -199,6 +202,13 @@ export default function AiPage() {
           </button>
         </div>
       </div>
+
+      {storage?.warning && storage.ephemeral && (
+        <div className="relative mb-3 flex items-start gap-2 rounded-xl border border-orange-500/30 bg-orange-500/[.08] px-3 py-2 text-[11.5px] leading-snug text-orange-200">
+          <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
+          <span><b className="font-semibold">Saqlash rejimi:</b> {storage.warning}</span>
+        </div>
+      )}
 
       {tab === 'radar' && <div className="relative text-white [--text-1:#fff]"><RadarPage /></div>}
       {tab === 'insights' && <InsightsGrid onPick={(q) => { setTab('voice'); void ask(q); }} />}

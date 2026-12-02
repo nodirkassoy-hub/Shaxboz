@@ -24,6 +24,7 @@ import { loadAccount, rateLimit, clientIp, todayTashkent } from '@/lib/billing/s
 import { store, audit } from '@/lib/billing/persist';
 import { bundledDemo } from '@/data/bundle';
 import { geminiConfigured, geminiGenerate, geminiHealth } from '@/lib/ai/gemini';
+import { storageInfo } from '@/lib/storage';
 import { buildFinanceContext, cfoSystemPrompt, verifyNumbers, pickForIntent, proactiveInsights } from '@/lib/ai/finance-context';
 import type { DB } from '@/lib/db';
 import type { AiAnswer } from '@/lib/ai';
@@ -168,6 +169,7 @@ export async function GET(req: Request) {
       ok: true, used: e.aiUsed, left: e.aiLeft, limit: e.aiQuestions, plan: e.planId, status: e.status,
       engine: geminiConfigured() ? 'gemini' : 'rules',
       gemini: { configured: geminiConfigured(), ...(health || {}) },
+      storage: storageInfo(),
     },
     { headers: { 'cache-control': 'no-store' } },
   );

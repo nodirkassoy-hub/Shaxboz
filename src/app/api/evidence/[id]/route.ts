@@ -8,11 +8,11 @@
 import { NextResponse } from 'next/server';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { DATA_DIR } from '@/lib/storage';
 import { loadAccount } from '@/lib/billing/server';
 
 export const dynamic = 'force-dynamic';
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), '.data');
 const MIME: Record<string, string> = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {

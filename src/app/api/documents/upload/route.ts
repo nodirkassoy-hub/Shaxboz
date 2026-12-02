@@ -20,13 +20,13 @@ import { NextResponse } from 'next/server';
 import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { DATA_DIR } from '@/lib/storage';
 import { loadAccount, rateLimit, clientIp } from '@/lib/billing/server';
 import { audit } from '@/lib/billing/persist';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), '.data');
 const MAX_BYTES = 12 * 1024 * 1024; // 12 MB
 
 /**

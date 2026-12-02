@@ -20,6 +20,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 import type { Account } from './index';
+import { DATA_DIR as SHARED_DATA_DIR, storageInfo } from '@/lib/storage';
 
 export interface AccountStore {
   readonly driver: 'postgres' | 'file';
@@ -58,7 +59,7 @@ const emailKey = (email: string) => createHash('sha256').update(email.trim().toL
 
 // ─── Fayl drayveri ────────────────────────────────────────────
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), '.data');
+const DATA_DIR = SHARED_DATA_DIR;
 const fileOf = (id: string) => path.join(DATA_DIR, 'accounts', `${id.replace(/[^\w-]/g, '')}.json`);
 
 async function atomicWrite(file: string, data: unknown) {
@@ -218,6 +219,9 @@ function pickDriver(): AccountStore {
 }
 
 export const store: AccountStore = pickDriver();
+
+/** Saqlash rejimi diagnostikasi (serverless ogohlantirishi bilan). */
+export { storageInfo };
 
 /** Audit yozuvi — kim, nima qildi, nimani o‘zgartirdi. */
 export async function audit(entry: { accountId?: string; actor?: string; action: string; target?: string; detail?: Record<string, unknown> }) {
