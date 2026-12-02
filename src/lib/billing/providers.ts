@@ -94,9 +94,45 @@ export async function createPayment(method: PaymentMethod, opts: { amount: numbe
       provider: method,
     };
   }
-  // Haqiqiy provayder integratsiyasi shu yerga qo‘shiladi.
-  // Misol: Payme → https://checkout.paycom.uz/<base64(m=...;ac.invoice=...;a=amount;l=uz)>
-  throw new Error(`${method} uchun haqiqiy kalitlar hali ulanmagan.`);
+  // ── HAQIQIY PROVAYDER (kalitlar o‘rnatilgan) ──
+  // To‘lovni faqat webhook tasdiqlaydi (`/api/payments/<provider>`), shuning
+  // uchun bu yerda `pending` + yo‘naltirish havolasi qaytadi. "To‘landi"
+  // degan javob HECH QACHON berilmaydi.
+  const ref = `${method}_${opts.invoiceNo}_${Date.now().toString(36)}`;
+
+  if (method === 'payme') {
+    // Payme checkout: base64("m=<merchant>;ac.order_id=<no>;a=<tiyin>;l=uz;c=<return>")
+    const params = [
+      `m=${env('PAYME_MERCHANT_ID')}`,
+      `ac.order_id=${opts.invoiceNo}`,
+      `a=${Math.round(opts.amount * 100)}`,
+      'l=uz',
+      `c=${env('APP_URL') || ''}`,
+    ].join(';');
+    const url = `https://checkout.paycom.uz/${Buffer.from(params, 'utf8').toString('base64')}`;
+    return { ref, status: 'requires_action', test: false, provider: method, redirectUrl: url };
+  }
+
+  if (method === 'click') {
+    // Click Shop API: https://my.click.uz/services/pay?service_id=..&merchant_id=..&amount=..&transaction_param=<no>
+    const q = new URLSearchParams({
+      service_id: env('CLICK_SERVICE_ID'),
+      merchant_id: env('CLICK_MERCHANT_ID'),
+      amount: String(opts.amount),
+      transaction_param: opts.invoiceNo,
+    });
+    return { ref, status: 'requires_action', test: false, provider: method, redirectUrl: `https://my.click.uz/services/pay?${q.toString()}` };
+  }
+
+  if (method === 'uzum') {
+    // Uzum merchant kabinetidagi to‘lov havolasi `.env` orqali beriladi.
+    const base = env('UZUM_PAY_URL');
+    if (!base) throw new Error('UZUM_PAY_URL o‘rnatilmagan — Uzum to‘lov havolasini .env ga qo‘shing.');
+    const q = new URLSearchParams({ amount: String(opts.amount), order: opts.invoiceNo });
+    return { ref, status: 'requires_action', test: false, provider: method, redirectUrl: `${base}?${q.toString()}` };
+  }
+
+  throw new Error(`${method} uchun to‘lov havolasi aniqlanmagan.`);
 }
 
 /** To‘lov holatini tekshirish (webhook/callback orqali). */

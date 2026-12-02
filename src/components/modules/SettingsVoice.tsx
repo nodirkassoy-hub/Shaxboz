@@ -24,7 +24,7 @@ export function VoiceSection() {
           <RobotFace mood={voice.speaking ? 'speaking' : voice.listening ? 'listening' : 'happy'} size={88} amplitude={voice.level} />
           <div className="min-w-0 flex-1 space-y-1.5 text-[12px]">
             <p className="flex items-center gap-1.5 text-t1"><Volume2 className={cx('h-3.5 w-3.5', voice.engine === 'none' ? 'text-t3' : 'text-pos')} />Ovoz chiqarish: {voice.engine === 'none' ? 'ulanmagan' : 'tayyor'}</p>
-            <p className="flex items-center gap-1.5 text-t1"><Mic className={cx('h-3.5 w-3.5', voice.supported.stt ? 'text-pos' : 'text-t3')} />Mikrofon: {voice.supported.stt ? 'qo‘llanadi' : 'qo‘llanmaydi'}</p>
+            <p className="flex items-center gap-1.5 text-t1"><Mic className={cx('h-3.5 w-3.5', voice.sttEngine !== 'none' ? 'text-pos' : 'text-t3')} />Mikrofon: {voice.sttEngine === 'server' ? 'server orqali (yozib yuboriladi)' : voice.sttEngine === 'browser' ? 'brauzer orqali' : 'qo‘llanmaydi'}</p>
             <p className="text-[11px] leading-snug text-t3">{voice.activeVoice ? `Ovoz: ${voice.activeVoice.name} (${voice.activeVoice.lang})` : 'Ovoz tanlanmagan — til bo‘yicha avtomatik.'}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               <Button size="xs" variant="primary" disabled={voice.engine === 'none'} onClick={() => { setTested(true); void voice.speak('Salom! Men FINEXPERT AI CFO. Moliyaviy savolingizni bering — javobni ovozda aytaman.'); }}>Ovozni sinash</Button>

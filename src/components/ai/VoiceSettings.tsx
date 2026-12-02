@@ -24,7 +24,7 @@ export function VoiceSettings({ open, onClose, voice }: { open: boolean; onClose
               : engine === 'browser'
                 ? 'Ovoz qurilmangizdagi nutq sintezatori orqali chiqadi — internet va API kaliti kerak emas.'
                 : 'Bu qurilmada ovoz chiqarish qo‘llanmaydi. Suhbat matn bilan davom etadi.'}
-            {supported.stt ? ' Mikrofon orqali savol berish mumkin.' : ' Mikrofon bu brauzerda qo‘llanmaydi.'}
+            {supported.serverStt ? ' Mikrofon server orqali ishlaydi.' : supported.stt ? ' Mikrofon orqali savol berish mumkin.' : ' Mikrofon bu brauzerda qo‘llanmaydi.'}
           </p>
           {voiceMissing && activeVoice && (
             <p className="mt-1.5 text-[11px] text-warn">Qurilmada o‘zbekcha ovoz topilmadi — vaqtincha “{activeVoice.lang}” ovozi ishlatiladi.</p>

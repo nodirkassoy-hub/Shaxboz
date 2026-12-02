@@ -13,7 +13,7 @@ export function ExportButton({ name, title, cols, rows, module, size = 'sm', met
   const [fmt, setFmt] = useState<'xls' | 'csv' | 'pdf'>('xls');
   const { role, filters, db, dispatch, toast } = useApp();
   if (!can(role, module, 'export')) return null;
-  const co = filters.companyId === 'all' ? 'BALANS GROUP' : db.companies.find((c) => c.id === filters.companyId)?.name;
+  const co = filters.companyId === 'all' ? 'Barcha kompaniyalar' : db.companies.find((c) => c.id === filters.companyId)?.name;
   const m = [co || '', `Davr: ${fmtDate(filters.from)} – ${fmtDate(filters.to)}`, `Valyuta: ${filters.currency === 'UZS' ? 'so‘m' : filters.currency}`, 'DEMO ma’lumot', ...(meta || [])];
   const run = () => {
     const r = rows();
