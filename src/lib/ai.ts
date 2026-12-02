@@ -328,21 +328,23 @@ const overview: Handler = (_q, c) => {
 function notApplicable(title: string, text: string): AiAnswer { return { title, insight: 'insight', blocks: [{ kind: 'fact', text }], actions: [], sources: [] }; }
 
 const INTENTS: { re: RegExp; h: Handler; id: string }[] = [
-  { id: 'production', re: /tannarx.*(osh|nega|nima uchun|sabab)|ishlab chiqarish tannarx|себестоим|production cost/i, h: productionCost },
-  { id: 'low_margin', re: /marja.*past|past marja|kam marja|низк\w* марж|low margin/i, h: productProfit },
-  { id: 'product', re: /mahsulot.*foyda|foyda.*mahsulot|eng ko.?p foyda|rentabel.*mahsulot|прибыльн\w* товар|most profitable product/i, h: productProfit },
-  { id: 'growth', re: /xarajat.*(osh|ko.?pay|qayerda)|где вырос|расход\w* вырос|expenses? (grow|increase)/i, h: expenseGrowth },
+  { id: 'production', re: /tannarx.*(osh|nega|nima uchun|sabab)|ishlab chiqarish tannarx|завод\w* себестоим|себестоим|production cost/i, h: productionCost },
+  { id: 'low_margin', re: /marja.*(past|kam|yomon)|past marja|kam marja|foydasiz|низк\w* марж|low margin/i, h: productProfit },
+  { id: 'product', re: /(mahsulot|tovar|mollar?)\w*.{0,20}(foyda|marja|daromad)|(foyda|marja)\w*.{0,20}(mahsulot|tovar)|прибыльн\w* товар|most profitable product/i, h: productProfit },
+  // "xarajat qayerda oshdi", "nimaga ko'p sarflayapmiz", "qaysi xarajat eng katta"
+  // O'sish savoli: xarajat + o'sish/joy so'zi (aks holda "eng katta xarajat" ni yutib yuboradi)
+  { id: 'biggest', re: /eng katta xarajat|asosiy xarajat|ko.?p narsaga pul|(xarajat|расход|expense)\w*.{0,30}(eng katta|eng ko.?p|katta|asosiy|крупн|biggest|largest|top)|крупн\w* расход|biggest expense|largest expense/i, h: biggestExpense },
   { id: 'category', re: new RegExp(EXPENSE_CATEGORIES.filter((c) => c.id !== 'cogs').flatMap((c) => c.keywords).map((k) => k.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i'), h: expenseCategory },
-  { id: 'biggest', re: /eng katta xarajat|asosiy xarajat|крупн\w* расход|biggest expense|largest expense/i, h: biggestExpense },
-  { id: 'receivable', re: /mijoz.*(pul|qarz|to.?la)|debitor|qarzdor|pul olish|дебитор|receivable|who owes/i, h: receivables },
-  { id: 'cashflow', re: /cash ?flow|pul oqimi|денежн\w* поток|keyingi \d+ kun|прогноз|forecast/i, h: cashflow },
-  { id: 'stock', re: /ombor.*kam|kam.*(qol|zaxira)|zaxira|остат|stock|склад/i, h: lowStock },
+  { id: 'growth', re: /(xarajat|sarfla|расход|затрат|expense|spending)\w*.{0,25}(osh|ko.?pay|qayerda|nimaga|nega|sabab|вырос|почему|grow|increase|where)|(qayerda|nimaga|nega|почему|where)\w*.{0,25}(xarajat|sarfla|расход|expense)/i, h: expenseGrowth },
+  { id: 'receivable', re: /qarzdor|debitor|qarz\w*\s+(kim|qancha|bor)|kim\w*.{0,20}qarz|(mijoz|xaridor)\w*.{0,25}(qarz|pul|to.?la|bermay|olish)|pul olish|дебитор|receivable|who owes/i, h: receivables },
+  { id: 'cashflow', re: /cash ?flow|pul oqimi|pulimiz yetadi|pul yetadimi|pul tugamaydimi|naqd pul\w*.{0,15}(yet|qol)|денежн\w* поток|хватит ли денег|keyingi \d+ kun|прогноз|forecast/i, h: cashflow },
+  { id: 'stock', re: /ombor|sklad|zaxira|qoldiq|tovar qolmadi|kam qol|остат|stock|склад|склад\w*/i, h: lowStock },
   { id: 'supplier', re: /supplier|ta.?minotchi|поставщик/i, h: supplierCost },
   { id: 'tax', re: /soliq|qqs|налог|ндс|\btax|vat\b/i, h: taxes },
-  { id: 'cash', re: /pul qoldi|kassa|bankda|qancha pul bor|остаток денег|cash balance/i, h: cashNow },
-  { id: 'profit', re: /foyda|прибыл|profit|zarar|убыт/i, h: profit },
-  { id: 'revenue', re: /tushum|sotuv|выручк|продаж|revenue|sales/i, h: revenue },
-  { id: 'overview', re: /holat|umumiy|xulosa|summary|обзор|сводк|nima muhim/i, h: overview },
+  { id: 'cash', re: /(qancha|нечта|сколько)\w*.{0,15}(pul|kassa|hisob)|kassada|bankda|pul qoldi|pulimiz bor|остаток денег|cash balance|how much cash/i, h: cashNow },
+  { id: 'profit', re: /foyda|прибыл|profit|zarar|убыт|daromad qildik|foydadamiz|foydadamizmi/i, h: profit },
+  { id: 'revenue', re: /tushum|sotuv\w*.{0,25}(qanday|ketyapti|o.?s|pasay|ahvol|bor)|savdo\w*.{0,25}(qanday|ketyapti|o.?s|pasay|ahvol)|sotuv|savdo|выручк|продаж|revenue|sales/i, h: revenue },
+  { id: 'overview', re: /holat|umumiy|xulosa|summary|обзор|сводк|nima muhim|qanday ishlayapmiz|ishlar qanday/i, h: overview },
 ];
 
 export function ask(db: DB, s: Scope, cur: Currency, period: { from: string; to: string }, question: string): AiAnswer & { intent: string } {
