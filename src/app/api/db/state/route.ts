@@ -20,6 +20,7 @@
 import { NextResponse } from 'next/server';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { DATA_DIR } from '@/lib/storage';
 import { createHash } from 'node:crypto';
 import { loadAccount, rateLimit, clientIp } from '@/lib/billing/server';
 import { audit } from '@/lib/billing/persist';
@@ -27,7 +28,6 @@ import { ACTIONS } from '@/lib/actions';
 
 export const dynamic = 'force-dynamic';
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), '.data');
 const MAX_ENTRIES = 4000;
 const MAX_LOG_BYTES = 3_000_000;
 const MAX_ENTRY_BYTES = 20_000;

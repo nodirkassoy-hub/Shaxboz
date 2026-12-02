@@ -222,7 +222,47 @@ POST /api/ocr    # multipart file → provayder kerak (aks holda 501 notConfigur
 
 Ajratiladi: `stir`, `invoiceNo`, `contractNo`, `date`, `dueDate`, `amount`, `vat`, `party`. Har bir maydon `{ value, evidence, confidence }` bilan qaytadi — **topilmasa `null`** (tizim taxmin qilmaydi). UI: Hujjatlar → yangi hujjat → "Hujjatdan ma'lumot ajratish".
 
-### AI CFO — javob va ovoz
+### AI CFO (BUXAI) — Gemini + ovozli robot
+
+**Ulash:** `GEMINI_API_KEY` ni `.env.local` ga yozing (bepul kalit:
+https://aistudio.google.com/apikey). Kalit faqat serverda ishlatiladi.
+`.env.example` da barcha o'zgaruvchilar ro'yxati bor.
+
+```bash
+GET  /api/ai/ask?health=1   # Gemini ulanganmi, model, kechikish
+POST /api/ai/ask            # { question, lang, history, companyId, ... }
+# → { answer, intent, engine: 'gemini'|'rules', gemini: {...}, context: { facts, charts, pick, alerts } }
+```
+
+Qanday ishlaydi:
+
+1. Savol → **haqiqiy moliyaviy kontekst** (`buildFinanceContext`): KPI, xarajat
+   kategoriyalari, mahsulot foydasi, debitorlik/kreditorlik, 30 kunlik pul
+   oqimi, anomaliyalar — barchasi tizimdagi provodkalardan.
+2. Gemini **faqat shu raqamlar** asosida javob yozadi (tizim ko'rsatmasi
+   raqam qo'shishni taqiqlaydi).
+3. Javobdagi har bir raqam `verifyNumbers` bilan faktlar ro'yxatiga
+   solishtiriladi. **Begona raqam topilsa javob foydalanuvchiga chiqmaydi** —
+   qoidaga asoslangan javob qaytariladi, sabab UI'da ko'rsatiladi.
+4. `engine` maydoni har doim ochiq: `gemini` yoki `rules`.
+
+Interfeys (`/app` → AI CFO):
+
+- **BUXAI roboti** — 7 holat (idle · listening · thinking · speaking · happy ·
+  warning · success), morfing ko'zlar, ovoz balandligiga mos og'iz va to'lqin.
+  SVG + CSS 3D: telefonda ham silliq, WebGL talab qilinmaydi.
+- **Suhbat pufakchalari yo'q**: faqat robot holati, eshitilgan savol (bitta
+  satr) va javob matni (nazorat uchun, ovoz bilan birga).
+- **Dinamik panellar**: savol turi o'zgarса kartalar/grafiklar/jadval ham
+  o'zgaradi (foyda → tushum/xarajat/sof foyda; xarajat → top-5/ulush;
+  pul oqimi → prognoz/eng past nuqta; mahsulot → marja reytingi).
+- **Ovoz**: mikrofon → matn → server → javob → ovoz. Brauzer Web Speech
+  bo'lmasa server STT (`VOICE_STT_URL`), ovoz uchun server TTS yoki brauzer.
+
+Eski "Suhbat" pufakchali ko'rinish olib tashlandi; `Chat.tsx` dagi dvigatel
+endi `InsightsGrid` va boshqa modullar uchun ishlatiladi.
+
+### AI CFO — javob va ovoz (eski API shartnomasi)
 
 ```bash
 GET  /api/ai/ask   # { used, left, limit, plan, status, engine }

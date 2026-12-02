@@ -21,8 +21,9 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { markPaid, type Account, type BillingInvoice } from '@/lib/billing';
+import { DATA_DIR as SHARED_DATA_DIR } from '@/lib/storage';
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), '.data');
+
 const env = (k: string) => process.env[k] || '';
 
 export type Provider = 'payme' | 'click';
@@ -57,7 +58,7 @@ export interface PaymentTx {
 // ga {accountId} yoziladi. Indeks topilmasa (eski hisob-fakturalar) —
 // `accounts/` papkasi bir marta skanerlanadi.
 
-const DATA_DIR_ = () => process.env.DATA_DIR || path.join(process.cwd(), '.data');
+const DATA_DIR_ = () => SHARED_DATA_DIR;
 const orderPath = (no: string) => path.join(DATA_DIR_(), 'orders', `${no.replace(/[^\w-]/g, '')}.json`);
 
 export async function rememberOrder(accountId: string, invoiceNo: string): Promise<void> {
@@ -85,7 +86,7 @@ export async function lookupOrder(invoiceNo: string): Promise<string | null> {
   return null;
 }
 
-const txPath = (provider: Provider, id: string) => path.join(DATA_DIR, 'payments', provider, `${id.replace(/[^\w-]/g, '')}.json`);
+const txPath = (provider: Provider, id: string) => path.join(SHARED_DATA_DIR, 'payments', provider, `${id.replace(/[^\w-]/g, '')}.json`);
 
 export async function readTx(provider: Provider, id: string): Promise<PaymentTx | null> {
   try { return JSON.parse(await fs.readFile(txPath(provider, id), 'utf8')) as PaymentTx; } catch { return null; }
