@@ -117,6 +117,65 @@ npm run build             # production build
 
 ---
 
+## Deployment (Vercel / serverless)
+
+Ilova Next.js API route'laridan foydalanadi — **statik hosting (GitHub Pages,
+Netlify static) yetarli emas**; Vercel yoki shunga o‘xshash Node muhiti kerak.
+
+```bash
+# 1) Deploydan keyin saytni tekshirish (bitta buyruq, 5 tekshiruv)
+node scripts/verify-deploy.mjs https://sizning-sayt.uz
+
+# 2) To‘liq tekshiruv: Gemini haqiqatan javob beradimi + saqlash doimiymi
+node scripts/verify-deploy.mjs https://sizning-sayt.uz --email siz@hisob.uz --password Parol123
+```
+
+Skript nima uchun kerak: Vercel'da sayt "Protected Deployment" rejimida
+qolsa, hamma `curl` so‘rovi login sahifasiga qaytadi va sayt **mijozlarga
+ko‘rinmaydi** — bu faqat tashqi tekshiruvda bilinadi.
+
+### Environment variables
+
+| Nom | Majburiy | Izoh |
+|---|---|---|
+| `GEMINI_API_KEY` | ✅ | Google AI Studio (bepul tarif) kaliti — **faqat serverda** ishlatiladi |
+| `GEMINI_MODEL` | — | Default `gemini-2.5-flash` |
+| `DATABASE_URL` | ⚠️ tavsiya | Postgres (Neon/Supabase). Bo‘lmasa serverless'da hisoblar vaqtinchalik |
+| `DATA_DIR` | — | Fayllar papkasi (doimiy volume bo‘lsa) |
+| `SESSION_SECRET` | ⚠️ tavsiya | 16+ belgi; bo‘lmasa har deployda sessiyalar buziladi |
+| `VOICE_TTS_*`, `VOICE_STT_*` | — | Ovozli robot (ixtiyoriy) |
+| `PAYME_*`, `CLICK_*` | — | To‘lov protokollari |
+
+To‘liq ro‘yxat: [`.env.example`](.env.example).
+
+### Saqlash rejimi (muhim)
+
+Serverless muhitda ilova papkasi **faqat o‘qish uchun**. Shuning uchun
+`src/lib/storage.ts` yo‘lni muhitga qarab tanlaydi
+(`DATA_DIR` → Vercel'da `/tmp` → aks holda `.data/`).
+
+`GET /api/ai/status` (hisobsiz, kalit qiymatini ko‘rsatmaydi) shunday javob beradi:
+
+```json
+{
+  "ai": { "engine": "gemini", "geminiConfigured": true, "model": "gemini-2.5-flash" },
+  "storage": { "driver": "file", "ephemeral": true, "warning": "Fayl saqlash VAQTINCHALIK…" },
+  "checks": { "aiReady": true, "storageDurable": false }
+}
+```
+
+`storageDurable: false` bo‘lsa: `DATABASE_URL` qo‘shing (Postgres) — aks holda
+har yangi instansiyada hisoblar va hujjatlar yo‘qoladi. AI sahifasida ham
+shu ogohlantirish ko‘rinadi.
+
+### Vercel bo‘yicha 3 qadam
+
+1. **Deployment Protection → Disabled** (Settings) — aks holda sayt login devori ortida qoladi.
+2. **Environment Variables** — `GEMINI_API_KEY` (Production *va* Preview), `SESSION_SECRET`, `DATABASE_URL`.
+3. **Redeploy** — env var qo‘shilgandan keyin eski deploy uni ko‘rmaydi.
+
+---
+
 ## Architecture
 
 ### Stack
