@@ -131,7 +131,7 @@ export function validatePhoto(p: { type: string; size: number; dataUrl: string }
  * Tasdiqlangandan keyin (approvedAt bor) foto QO'SHILMAYDI ham, o'chirilmaydi ham —
  * faqat `amendShipment()` orqali, audit yozuvi bilan.
  */
-export function addLoadingPhotos(db: DB, soId: string, photos: Omit<LoadingPhoto, 'id' | 'hash' | 'uploadedAt' | 'uploadedBy' | 'uploadedByRole'>[], ctx: Ctx) {
+export function addLoadingPhotos(db: DB, soId: string, photos: (Omit<LoadingPhoto, 'id' | 'hash' | 'uploadedAt' | 'uploadedBy' | 'uploadedByRole'> & { sha256?: string })[], ctx: Ctx) {
   const so = byId(db.salesOrders, soId) || fail('Buyurtma topilmadi');
   const st = stageOf(so);
   if (so.shipment?.approvedBy) fail('Dalil yopilgan: mas’ul shaxs tasdiqlagan. O‘zgartirish faqat menejer tuzatishi orqali, audit yozuvi bilan.');
@@ -144,7 +144,7 @@ export function addLoadingPhotos(db: DB, soId: string, photos: Omit<LoadingPhoto
     so.shipment.photos.push({
       ...p,
       id: `ph_${so.id}_${so.shipment.photos.length + 1}_${Date.now().toString(36)}`,
-      hash: hashOf(p.dataUrl),
+      hash: p.sha256 || hashOf(p.dataUrl),
       uploadedAt: ts, uploadedBy: ctx.user, uploadedByRole: ctx.role,
     });
   }

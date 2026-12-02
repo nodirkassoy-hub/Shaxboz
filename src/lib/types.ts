@@ -147,8 +147,17 @@ export interface LoadingPhoto {
   name: string;
   type: string;
   size: number;
-  /** Kichraytirilgan rasm (data URL). Serverda obyekt xotirasiga ko'chiriladi. */
+  /**
+   * Kichraytirilgan rasm (data URL) — FAQAT brauzerda ko'rsatish uchun zaxira.
+   * Serverga yuklangandan keyin `url` ishlatiladi; dataUrl lokal nusxa bo'lib qoladi.
+   */
   dataUrl: string;
+  /** Serverdagi dalil manzili (`/api/evidence/<sha256>`). Bo'lmasa — faqat lokal. */
+  url?: string;
+  /** Server saqlash holati: `stored` — serverda, `local` — faqat brauzerda. */
+  storage?: 'stored' | 'local';
+  /** Saqlashdagi xato matni (foydalanuvchiga ko'rsatiladi, yashirilmaydi). */
+  storageError?: string;
   hash: string;
   uploadedAt: string;
   uploadedBy: string;
