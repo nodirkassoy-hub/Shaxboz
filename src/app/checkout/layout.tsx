@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Tarifni tanlash va to‘lov',
   description: 'Tarifni tanlang va to‘lovni amalga oshiring. Hozircha to‘lov oqimi test rejimida — haqiqiy pul yechilmaydi.',
   robots: { index: false, follow: false },
-  openGraph: { url: '/checkout', title: 'Tarifni tanlash va to‘lov · BALANS AI' },
+  openGraph: { url: '/checkout', title: 'Tarifni tanlash va to‘lov · FINEXPERT' },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

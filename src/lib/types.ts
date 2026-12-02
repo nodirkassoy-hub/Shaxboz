@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// BALANS AI — domain model
+// FINEXPERT — domain model
 // All monetary amounts in the ledger are stored in the functional
 // currency (UZS). Presentation currency conversion happens in the UI.
 // ─────────────────────────────────────────────────────────────
@@ -124,10 +124,65 @@ export interface StockMove {
 export interface DocLine { productId?: string; description: string; qty: number; price: number; discount: number; vat: number }
 
 export type SOStatus = 'quote' | 'confirmed' | 'in_production' | 'delivered' | 'invoiced' | 'paid' | 'cancelled';
+
+/**
+ * Jismoniy jo'natish bosqichi (buyurtma yaratishdan alohida jarayon).
+ * Moliyaviy `status` (hisob-faktura, to'lov) bundan mustaqil yuradi —
+ * shuning uchun ikkita alohida maydon.
+ */
+export type SOStage =
+  | 'draft'      // Qoralama — hali tasdiqlanmagan
+  | 'pending'    // Tasdiqlash kutilmoqda
+  | 'confirmed'  // Buyurtma tasdiqlandi — yig'ishga tayyor
+  | 'preparing'  // Omborda yig'ilmoqda
+  | 'loading'    // Mashinaga yuklanmoqda (foto olinadi)
+  | 'loaded'     // Yuklandi — mas'ul shaxs tasdig'i kutilmoqda
+  | 'dispatched' // Yo'lga chiqdi (ombordan chiqim qilindi)
+  | 'delivered'  // Mijozga topshirildi
+  | 'cancelled';
+
+/** Yuklash dalili — o'zgarmas audit yozuvi. */
+export interface LoadingPhoto {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+  /** Kichraytirilgan rasm (data URL). Serverda obyekt xotirasiga ko'chiriladi. */
+  dataUrl: string;
+  hash: string;
+  uploadedAt: string;
+  uploadedBy: string;
+  uploadedByRole: string;
+  /** Kamera bilan olinganmi yoki fayldan tanlanganmi. */
+  source: 'camera' | 'file';
+}
+
+export interface Shipment {
+  vehiclePlate: string;
+  driverName: string;
+  driverPhone?: string;
+  transport?: string;
+  photos: LoadingPhoto[];
+  /** Yuklash paytida tasdiqlangan miqdorlar (buyurtma qatorlaridan snapshot). */
+  loadedItems: { productId?: string; description: string; qty: number }[];
+  loadedAt?: string;
+  loadedBy?: string;
+  /** Mas'ul shaxs tasdig'i — dalilni yopadi (o'zgarmas). */
+  approvedAt?: string;
+  approvedBy?: string;
+  approverRole?: string;
+  approvalNote?: string;
+  /** Faqat vakolatli menejer tuzatishi mumkin — har biri audit yozuvi. */
+  amendments?: { at: string; by: string; role: string; note: string; photoCountBefore: number }[];
+}
+
 export interface SalesOrder {
   id: string; no: string; date: string; deliveryDate: string; companyId: string; branchId: string; warehouseId: string;
   customerId: string; lines: DocLine[]; status: SOStatus; invoiceId?: string; workOrderIds?: string[];
   dealId?: string; createdBy: string; channel: 'wholesale' | 'retail' | 'project';
+  stage?: SOStage; shipment?: Shipment;
+  stageHistory?: { at: string; stage: SOStage; by: string; role: string; note?: string }[];
+  cancelledAt?: string; cancelReason?: string;
 }
 
 export type InvoiceStatus = 'draft' | 'open' | 'partial' | 'paid' | 'overdue' | 'void';

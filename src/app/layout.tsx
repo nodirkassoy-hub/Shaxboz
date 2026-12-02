@@ -5,15 +5,15 @@ import { SITE_URL } from '@/lib/config/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'BALANS AI — Biznesni boshqarish tizimi: buxgalteriya, savdo, ombor va AI CFO',
-    template: '%s · BALANS AI',
+    default: 'FINEXPERT — Biznesni boshqarish tizimi: buxgalteriya, savdo, ombor va AI CFO',
+    template: '%s · FINEXPERT',
   },
   description:
-    'BALANS AI — O‘zbekiston bizneslari uchun AI bilan boshqariladigan yagona tizim: buxgalteriya, moliya, sotuv, xarid, ombor, ishlab chiqarish, HR, soliqlar va AI CFO. 30 kun bepul, bank kartasi talab qilinmaydi.',
-  applicationName: 'BALANS AI',
+    'FINEXPERT — O‘zbekiston bizneslari uchun AI bilan boshqariladigan yagona tizim: buxgalteriya, moliya, sotuv, xarid, ombor, ishlab chiqarish, HR, soliqlar va AI CFO. 30 kun bepul, bank kartasi talab qilinmaydi.',
+  applicationName: 'FINEXPERT',
   keywords: ['buxgalteriya', 'ERP', 'AI CFO', 'O‘zbekiston', 'soliqlar', 'QQS', 'ombor', 'ishlab chiqarish', 'biznes boshqaruv', 'moliyaviy tahlil'],
-  authors: [{ name: 'BALANS AI' }],
-  creator: 'BALANS AI',
+  authors: [{ name: 'FINEXPERT' }],
+  creator: 'FINEXPERT',
   icons: {
     icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/favicon.svg', type: 'image/svg+xml' }],
     shortcut: '/favicon.ico',
@@ -23,16 +23,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'uz_UZ',
-    siteName: 'BALANS AI',
-    title: 'BALANS AI — butun biznes bitta tizimda',
+    siteName: 'FINEXPERT',
+    title: 'FINEXPERT — butun biznes bitta tizimda',
     description:
       'Buxgalteriya, moliya, sotuv, xarid, ombor, ishlab chiqarish, HR, soliqlar va AI CFO bitta platformada. 30 kun bepul sinov.',
     url: '/',
-    images: [{ url: '/og.svg', width: 1200, height: 630, alt: 'BALANS AI — DATA → AI TAHLIL → QAROR → HARAKAT' }],
+    images: [{ url: '/og.svg', width: 1200, height: 630, alt: 'FINEXPERT — DATA → AI TAHLIL → QAROR → HARAKAT' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BALANS AI — butun biznes bitta tizimda',
+    title: 'FINEXPERT — butun biznes bitta tizimda',
     description: 'Buxgalteriya, savdo, ombor, ishlab chiqarish va AI CFO bitta tizimda. 30 kun bepul.',
     images: ['/og.svg'],
   },
@@ -53,7 +53,7 @@ export const viewport: Viewport = {
  * Mavzuni birinchi bo‘yashdan oldin qo‘llaydi (miltillash yo‘q).
  * Tizim shrifti ishlatiladi — tashqi font so‘rovi yo‘q, birinchi ko‘rinish tez.
  */
-const THEME_BOOT = `try{var p=JSON.parse(localStorage.getItem('balans.pref.v4')||'{}');var d=p.theme!=='light';document.documentElement.classList.toggle('dark',d);if(p.lang)document.documentElement.lang=p.lang}catch(e){document.documentElement.classList.add('dark')}`;
+const THEME_BOOT = `try{var p=JSON.parse(localStorage.getItem('finexpert.pref.v5')||'{}');var d=p.theme!=='light';document.documentElement.classList.toggle('dark',d);if(p.lang)document.documentElement.lang=p.lang}catch(e){document.documentElement.classList.add('dark')}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

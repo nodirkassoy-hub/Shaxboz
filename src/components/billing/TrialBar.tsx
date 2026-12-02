@@ -4,10 +4,9 @@ import { useEffect, useState } from 'react';
 import { Sparkles, AlertTriangle, X, ArrowRight, Clock } from 'lucide-react';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
 import { trialReminder } from '@/lib/billing';
-import { DemoBar } from '@/components/shell/DemoBar';
 import { cx } from '@/components/ui';
 
-const DISMISS_KEY = 'balans.trialDismiss';
+const DISMISS_KEY = 'finexpert.trialDismiss';
 
 /**
  * Panel tepasidagi holat chizig‘i:
@@ -22,6 +21,11 @@ export function TrialBar() {
   const [dismissed, setDismissed] = useState<string | null>(null);
   useEffect(() => { try { setDismissed(localStorage.getItem(DISMISS_KEY)); } catch { /* ignore */ } }, []);
   if (!ready || !account) return null;
+  // Ichki sahifalarda bitta toza sarlavha: faqat e'tibor talab qiladigan holatda chiziq chiqadi.
+  // "Tarifni tanlash" doimiy reklamasi yo'q — obuna Sozlamalar → Obuna bo'limida.
+  const needsAttention = ent.status === 'readonly' || ent.status === 'cancelled'
+    || (ent.status === 'trial' && ent.trialDaysLeft <= 3);
+  if (!needsAttention) return null;
 
   const reminder = trialReminder(ent);
   const key = `${ent.status}-${ent.trialDaysLeft}-${ent.graceLeft}`;
@@ -32,7 +36,6 @@ export function TrialBar() {
 
   return (
     <div className="mb-4 space-y-2">
-      <DemoBar />
       <div className={cx('flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border px-3 py-2 text-[12.5px]',
         tone === 'danger' ? 'border-neg/25 bg-neg/8 text-neg' : tone === 'warn' ? 'border-warn/25 bg-warn/8 text-warn' : tone === 'pos' ? 'border-pos/20 bg-pos/8 text-pos' : 'border-accent/20 bg-accent-soft text-accent')}>
         {tone === 'danger' ? <AlertTriangle className="h-4 w-4 shrink-0" /> : ent.status === 'active' ? <Sparkles className="h-4 w-4 shrink-0" /> : <Clock className="h-4 w-4 shrink-0" />}

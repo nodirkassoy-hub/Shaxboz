@@ -38,7 +38,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 <h1>Hisob-faktura ${inv.no}</h1>
 <p class="muted">Sana: ${inv.date} · To‘lov muddati: ${inv.dueDate} · Holat: ${inv.status === 'paid' ? 'TO‘LANGAN' : 'KUTILMOQDA'}</p>
 <p><b>To‘lovchi:</b> ${acc.company.name}${acc.company.stir ? ` · STIR ${acc.company.stir}` : ''}<br>
-<b>Qabul qiluvchi:</b> BALANS AI · hisob-faktura, oferta asosida</p>
+<b>Qabul qiluvchi:</b> FINEXPERT · hisob-faktura, oferta asosida</p>
 <table>
  <thead><tr><th>№</th><th>Tavsif</th><th class="r">Miqdor</th><th class="r">Summa</th></tr></thead>
  <tbody>

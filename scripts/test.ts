@@ -16,7 +16,7 @@ import { balanceSheet, pnl, trialBalance } from '../src/lib/core/ledger';
 import { simulate } from '../src/lib/seed/simulate';
 import { TODAY } from '../src/lib/core/dates';
 import { accountState, entitlements, createAccount, createInvoice, PAYMENT_METHODS } from '../src/lib/billing';
-import { TRIAL_DAYS, GRACE_DAYS, PLANS, priceOf, splitVat, VAT_RATE } from '../src/lib/config/pricing';
+import { TRIAL_DAYS, GRACE_DAYS, PLANS, priceOf, splitVat, VAT_RATE, listMonthly, DISCOUNT_PERCENT, discountActive, discounted } from '../src/lib/config/pricing';
 import { todayTashkent, daysBetween, encodeSession, decodeSessionId, rateLimit, __resetRateLimits, nowTashkent } from '../src/lib/billing/server';
 import { hashPassword, checkPassword } from '../src/lib/billing/persist';
 import { emailError, phoneError, passwordError, sanitize, validateSignup, escapeHtml } from '../src/lib/validation';
@@ -80,8 +80,9 @@ section('Pul hisobi (floating point)');
   // 0.1 + 0.2 muammosi pul formatlashda ko‘rinmasin
   eq('money(12345678) formatlash', money(12345678).replace(/\u00a0/g, ' '), `12 345 678 so\u2018m`);
   ok('moneyC qisqa format', /mln|M|ming/.test(moneyC(12_450_000)) || moneyC(12_450_000).length > 0, moneyC(12_450_000));
-  // Butun tiyinda hisoblash: 199000 * 12 oy = 2388000
-  eq('Yillik narx butun', priceOf(PLANS.find((p) => p.id === 'start')!, 'annual'), 199_000 * 10);
+  // Aksiya: −70%. Asosiy narx (199 000) saqlanadi, chegirmali narx 59 700.
+  eq('Yillik narx butun (chegirma bilan)', priceOf(PLANS.find((p) => p.id === 'start')!, 'annual'), 59_700 * 10);
+  eq('Chegirmasiz oylik narx saqlanadi', listMonthly(PLANS.find((p) => p.id === 'start')!), 199_000);
   const { net, vat } = splitVat(499_000);
   eq('QQS ajratish: net + vat = summa', net + vat, 499_000);
   near('QQS 12% formulasi', (net * VAT_RATE) / 100, vat, 1);
@@ -109,7 +110,7 @@ section('Obuna va sinov');
 
   // To‘lov → faol
   const inv = createInvoice(acc, 'biznes', 'annual', 'payme', '2026-01-15');
-  eq('Hisob-faktura summasi (yillik)', inv.amount, 499_000 * 10);
+  eq('Hisob-faktura summasi (yillik, chegirma bilan)', inv.amount, 149_700 * 10);
   ok('Hisob-faktura QQS bilan', inv.vat > 0 && inv.net + inv.vat === inv.amount);
   ok('Test rejimi belgisi', inv.test === true);
   acc.invoices.push(inv);
@@ -133,11 +134,17 @@ section('Obuna va sinov');
   eq('Obuna muddati o‘tdi → o‘qish', accountState(expired, '2026-06-01').readOnly, true);
 
   // Tarif narxlari
-  eq('START narxi', priceOf(PLANS.find((p) => p.id === 'start')!, 'monthly'), 199_000);
-  eq('BIZNES narxi', priceOf(PLANS.find((p) => p.id === 'biznes')!, 'monthly'), 499_000);
-  eq('ISHLAB narxi', priceOf(PLANS.find((p) => p.id === 'ishlab')!, 'monthly'), 999_000);
+  eq('START narxi (−70%)', priceOf(PLANS.find((p) => p.id === 'start')!, 'monthly'), 59_700);
+  eq('BIZNES narxi (−70%)', priceOf(PLANS.find((p) => p.id === 'biznes')!, 'monthly'), 149_700);
+  eq('ISHLAB narxi (−70%)', priceOf(PLANS.find((p) => p.id === 'ishlab')!, 'monthly'), 299_700);
+  eq('START asosiy narxi', listMonthly(PLANS.find((p) => p.id === 'start')!), 199_000);
+  eq('BIZNES asosiy narxi', listMonthly(PLANS.find((p) => p.id === 'biznes')!), 499_000);
+  eq('ISHLAB asosiy narxi', listMonthly(PLANS.find((p) => p.id === 'ishlab')!), 999_000);
+  ok('70% chegirma faol', DISCOUNT_PERCENT === 70 && discountActive());
   eq('KORPORATIV narxi (kelishuv)', priceOf(PLANS.find((p) => p.id === 'korporativ')!, 'monthly'), null);
   eq('4 ta tarif', PLANS.length, 4);
+  eq('chegirma 100 so‘mga yaxlitlanadi', discounted(333_333), 100_000);
+  eq('kelishuv tarifida chegirma yo‘q', discounted(null), null);
   eq('4 ta to‘lov usuli', PAYMENT_METHODS.length, 4);
 }
 

@@ -108,7 +108,7 @@ function HeroDashboard({ stats }: { stats: LandingStats }) {
     <div className="ring-glow overflow-hidden rounded-[24px] border border-line bg-surface-solid">
       <div className="flex items-center gap-2 border-b border-line px-3 py-2.5 sm:px-4">
         <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-neg/60" /><i className="h-2.5 w-2.5 rounded-full bg-warn/60" /><i className="h-2.5 w-2.5 rounded-full bg-pos/60" /></span>
-        <span className="ml-2 truncate text-[11.5px] font-medium text-t3">BALANS AI · Zavod demo · Boshqaruv paneli</span>
+        <span className="ml-2 truncate text-[11.5px] font-medium text-t3">FINEXPERT · Zavod demo · Boshqaruv paneli</span>
         <span className="ml-auto hidden items-center gap-1 rounded-md bg-pos/10 px-1.5 py-0.5 text-[10px] font-semibold text-pos sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-pos" /> LIVE DEMO</span>
       </div>
       <div className="grid gap-3 p-3 sm:p-4 lg:grid-cols-[1.35fr_1fr]">

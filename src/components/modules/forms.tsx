@@ -13,13 +13,21 @@ import type { DocLine } from '@/lib/types';
 
 export function useCompanyPick() {
   const { db, filters } = useApp();
-  const [companyId, setCompanyId] = useState(filters.companyId === 'all' ? 'trd' : filters.companyId);
-  const co = byId(db.companies, companyId)!;
-  const [branchId, setBranchId] = useState(filters.branchId !== 'all' && co.branchIds.includes(filters.branchId) ? filters.branchId : co.branchIds[0]);
+  // Filtr "barcha kompaniya" bo'lsa — mavjud birinchi kompaniya bilan boshlaymiz.
+  // (Ilgari 'trd' qat'iy yozilgan edi: zavod to'plamida bunday kompaniya yo'q va
+  //  forma ochilganda sahifa yiqilardi.)
+  const first = filters.companyId !== 'all' && byId(db.companies, filters.companyId)
+    ? filters.companyId
+    : db.companies[0]?.id || '';
+  const [companyId, setCompanyId] = useState(first);
+  const co = byId(db.companies, companyId) || db.companies[0];
+  const [branchId, setBranchId] = useState(
+    filters.branchId !== 'all' && co?.branchIds.includes(filters.branchId) ? filters.branchId : co?.branchIds[0] || '',
+  );
   const pick = (
     <>
-      <Field label="Kompaniya"><Select value={companyId} onChange={(e) => { setCompanyId(e.target.value); setBranchId(byId(db.companies, e.target.value)!.branchIds[0]); }}>{db.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
-      <Field label="Filial"><Select value={branchId} onChange={(e) => setBranchId(e.target.value)}>{co.branchIds.map((b) => <option key={b} value={b}>{byId(db.branches, b)?.name}</option>)}</Select></Field>
+      <Field label="Kompaniya"><Select value={companyId} onChange={(e) => { setCompanyId(e.target.value); setBranchId(byId(db.companies, e.target.value)?.branchIds[0] || ''); }}>{db.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
+      <Field label="Filial"><Select value={branchId} onChange={(e) => setBranchId(e.target.value)}>{(co?.branchIds || []).map((b) => <option key={b} value={b}>{byId(db.branches, b)?.name}</option>)}</Select></Field>
     </>
   );
   return { companyId, branchId, pick, co };

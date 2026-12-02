@@ -9,6 +9,7 @@
 import type { DB, Ctx } from './db';
 import { audit, byId, fail, nextId } from './db';
 import * as op from './ops';
+import * as ship from './shipment';
 import type { ModuleId, Party, Product, Employee, AlertRule, TaxType, Lead, CrmActivity, DocRecord } from './types';
 import { addAccount as addAcc } from './ops';
 import * as edu from './ops-edu';
@@ -25,6 +26,16 @@ export const ACTIONS: Record<string, Def> = {
   'so.cancel': { module: 'sales', label: 'Buyurtma bekor qilindi', run: (db, p, c) => op.cancelSalesOrder(db, p.id, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
   'so.deliver': { module: 'warehouse', label: 'Tovar yetkazildi (ombordan chiqim)', run: (db, p, c) => op.deliverSalesOrder(db, p.id, c.date, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
   'so.invoice': { module: 'finance', label: 'Buyurtma bo‘yicha hisob-faktura', run: (db, p, c) => op.invoiceSalesOrder(db, p.id, c.date, c), record: (_p, _d, r) => noLabel(r) },
+  // ── Yuklash / jo'natish dalili (jismoniy jarayon) ──
+  'ship.info': { module: 'sales', label: 'Transport ma’lumoti kiritildi', run: (db, p, c) => ship.setShipmentInfo(db, p.id, p.info, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.photo': { module: 'sales', label: 'Yuklash fotosi yuklandi', run: (db, p, c) => ship.addLoadingPhotos(db, p.id, p.photos, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.loaded': { module: 'sales', label: 'Yuklangan tovarlar qayd etildi', run: (db, p, c) => ship.snapshotLoadedItems(db, p.id, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.approve': { module: 'sales', label: 'Yuklash dalili tasdiqlandi', run: (db, p, c) => ship.approveShipment(db, p.id, p.note, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.amend': { module: 'sales', label: 'Yuklash dalili tuzatildi', run: (db, p, c) => ship.amendShipment(db, p.id, p.note, p.patch || {}, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.stage': { module: 'sales', label: 'Jo‘natish bosqichi o‘zgardi', run: (db, p, c) => ship.setStage(db, p.id, p.stage, c, p.note), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.dispatch': { module: 'warehouse', label: 'Jo‘natildi (ombordan chiqim)', run: (db, p, c) => ship.dispatchShipment(db, p.id, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.deliver': { module: 'sales', label: 'Mijozga topshirildi', run: (db, p, c) => ship.deliverShipment(db, p.id, c, p.note), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
+  'ship.cancel': { module: 'sales', label: 'Jo‘natish bekor qilindi', run: (db, p, c) => ship.cancelShipment(db, p.id, p.reason, c), record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
   'so.produce': { module: 'manufacturing', label: 'Buyurtma uchun ishlab chiqarish rejalashtirildi', run: (db, p, c) => { const so = byId(db.salesOrders, p.id) || fail('Topilmadi'); return so.lines.filter((l) => l.productId && byId(db.products, l.productId)?.kind === 'finished').map((l) => op.createWorkOrder(db, { productId: l.productId!, qty: l.qty, plannedStart: c.date, plannedEnd: p.end, soId: so.id, companyId: so.companyId, branchId: so.branchId }, c)); }, record: (p, db) => byId(db.salesOrders, p.id)?.no || '' },
   // AR
   'inv.create': { module: 'finance', label: 'Hisob-faktura yaratildi', run: op.createInvoice, record: (_p, _d, r) => noLabel(r) },

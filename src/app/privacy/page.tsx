@@ -5,7 +5,7 @@ import { DATA_RETENTION_DAYS } from '@/lib/config/pricing';
 
 export const metadata: Metadata = {
   title: 'Maxfiylik siyosati',
-  description: 'BALANS AI qanday ma’lumot yig‘adi, qanday saqlaydi va himoya qiladi.',
+  description: 'FINEXPERT qanday ma’lumot yig‘adi, qanday saqlaydi va himoya qiladi.',
 };
 
 const SECTIONS = [
@@ -49,7 +49,7 @@ const SECTIONS = [
     'Sessiya va sozlamalar (til, mavzu, filtrlar) uchun brauzerning lokal saqlash (localStorage) ishlatiladi.',
     'Tahliliy cookie fayllar hozirgi versiyada ishlatilmaydi.',
   ] },
-  { t: '9. Aloqa', p: ['Maxfiylik bo‘yicha savollar: privacy@balans-ai.uz. Javob muddati — 5 ish kuni.'] },
+  { t: '9. Aloqa', p: ['Maxfiylik bo‘yicha savollar: privacy@finexpert.uz. Javob muddati — 5 ish kuni.'] },
 ];
 
 export default function PrivacyPage() {

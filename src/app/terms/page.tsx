@@ -5,12 +5,12 @@ import { VAT_RATE, TRIAL_DAYS, DATA_RETENTION_DAYS, GRACE_DAYS, PLANS } from '@/
 
 export const metadata: Metadata = {
   title: 'Foydalanish shartlari (oferta)',
-  description: 'BALANS AI xizmatidan foydalanish shartlari: sinov davri, to‘lov, obuna, ma’lumotlar va javobgarlik.',
+  description: 'FINEXPERT xizmatidan foydalanish shartlari: sinov davri, to‘lov, obuna, ma’lumotlar va javobgarlik.',
 };
 
 const SECTIONS = [
   { t: '1. Umumiy qoidalar', p: [
-    'Ushbu shartlar (keyingi o‘rinlarda — “Shartlar”) “BALANS AI” MChJ (keyingi o‘rinlarda — “Xizmat ko‘rsatuvchi”) tomonidan taqdim etiladigan BALANS AI dasturiy ta’minot xizmatidan (SaaS) foydalanish tartibini belgilaydi.',
+    'Ushbu shartlar (keyingi o‘rinlarda — “Shartlar”) “FINEXPERT” MChJ (keyingi o‘rinlarda — “Xizmat ko‘rsatuvchi”) tomonidan taqdim etiladigan FINEXPERT dasturiy ta’minot xizmatidan (SaaS) foydalanish tartibini belgilaydi.',
     'Xizmatdan foydalanishni boshlash (ro‘yxatdan o‘tish yoki demo panelni ochish) bilan Foydalanuvchi ushbu Shartlarga to‘liq rozilik bildirgan hisoblanadi.',
     'Shartlar o‘zbek tilida tuzilgan. Tarjimalar faqat ma’lumot uchun; ziddiyat bo‘lsa, o‘zbek tilidagi matn ustuvor.',
   ] },
@@ -78,7 +78,7 @@ export default function TermsPage() {
           ))}
         </div>
         <div className="mt-8 rounded-2xl border border-line bg-surface-2 p-4 text-[12.5px] leading-relaxed text-t2">
-          Savollar bo‘yicha: <Link href="/contact" className="font-semibold text-accent hover:underline">Aloqa sahifasi</Link> yoki legal@balans-ai.uz.
+          Savollar bo‘yicha: <Link href="/contact" className="font-semibold text-accent hover:underline">Aloqa sahifasi</Link> yoki legal@finexpert.uz.
           Maxfiylik masalalari: <Link href="/privacy" className="font-semibold text-accent hover:underline">Maxfiylik siyosati</Link>.
         </div>
       </main>

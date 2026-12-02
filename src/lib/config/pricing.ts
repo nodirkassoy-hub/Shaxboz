@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- * BALANS AI — NARXLAR KONFIGURATSIYASI
+ * FINEXPERT — NARXLAR KONFIGURATSIYASI
  * Barcha narxlar shu faylda. Narxni o'zgartirish uchun faqat
  * shu yerni tahrirlang — sayt, to'lov va hisob sahifasi
  * avtomatik yangilanadi.
@@ -9,6 +9,35 @@
  * ─────────────────────────────────────────────────────────────
  */
 import type { ModuleId } from '@/lib/types';
+
+/**
+ * AKSIYA — 70% chegirma
+ *
+ * Narxlar **asosiy (eski)** narx sifatida saqlanadi; chegirma foizi va
+ * tugash sanasi shu yerda boshqariladi. Admin panelidan (`/admin`) yoki
+ * `DISCOUNT_PERCENT` env orqali o'zgartirish mumkin. Chegirma tugasa —
+ * `discountActive()` avtomatik `false` qaytaradi va sayt asosiy narxni
+ * ko'rsatadi (soxta hisoblagich yo'q).
+ */
+export const DISCOUNT_PERCENT = clampPct(Number(process.env.NEXT_PUBLIC_DISCOUNT_PERCENT ?? 70));
+/** Aksiya tugash sanasi (YYYY-MM-DD). Bo'sh bo'lsa — muddatsiz. */
+export const DISCOUNT_ENDS_AT = process.env.NEXT_PUBLIC_DISCOUNT_ENDS_AT ?? '2027-03-31';
+
+function clampPct(n: number) { return Number.isFinite(n) ? Math.min(90, Math.max(0, Math.round(n))) : 0; }
+
+/** Chegirma hozir amal qiladimi? */
+export function discountActive(today = new Date()): boolean {
+  if (DISCOUNT_PERCENT <= 0) return false;
+  if (!DISCOUNT_ENDS_AT) return true;
+  return today.toISOString().slice(0, 10) <= DISCOUNT_ENDS_AT;
+}
+
+/** Asosiy narxdan chegirmali narx (yuz so'mga yaxlitlanadi). */
+export function discounted(monthly: number | null): number | null {
+  if (monthly === null) return null;
+  if (!discountActive()) return monthly;
+  return Math.round((monthly * (100 - DISCOUNT_PERCENT)) / 100 / 100) * 100;
+}
 
 /** QQS stavkasi, % (O'zbekiston: 12%). Sozlamalardan holat o'zgartiriladi. */
 export const VAT_RATE = 12;
@@ -147,16 +176,20 @@ export const planOf = (id: PlanId): Plan => PLANS.find((p) => p.id === id) ?? PL
 export const annualPrice = (monthly: number) => monthly * (12 - ANNUAL_FREE_MONTHS);
 /** Yillik tejash summasi. */
 export const annualSaving = (monthly: number) => monthly * ANNUAL_FREE_MONTHS;
-/** Narx — tanlangan tsikl bo'yicha (QQS bilan). */
+/** Narx — tanlangan tsikl bo'yicha (QQS bilan). Chegirma qo'llanadi. */
 export const priceOf = (plan: Plan, cycle: Cycle) => {
   if (plan.monthly === null) return null;
-  return cycle === 'annual' ? annualPrice(plan.monthly) : plan.monthly;
+  const base = discounted(plan.monthly) as number;
+  return cycle === 'annual' ? annualPrice(base) : base;
 };
 /** 1 oyga to'g'ri keladigan narx (yillikda). */
 export const effectiveMonthly = (plan: Plan, cycle: Cycle) => {
   if (plan.monthly === null) return null;
-  return cycle === 'annual' ? Math.round(annualPrice(plan.monthly) / 12) : plan.monthly;
+  const base = discounted(plan.monthly) as number;
+  return cycle === 'annual' ? Math.round(annualPrice(base) / 12) : base;
 };
+/** Chegirmasiz 1 oylik narx (chizib tashlangan narx uchun). */
+export const listMonthly = (plan: Plan): number | null => plan.monthly;
 
 /** QQSni narxdan ajratish (narx QQS bilan). */
 export function splitVat(gross: number) {

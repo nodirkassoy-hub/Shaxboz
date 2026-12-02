@@ -7,7 +7,7 @@ import { BRANDS } from '@/lib/demo/transform';
 import { useT } from '@/lib/i18n';
 import { cx } from '@/components/ui';
 
-const KEY = 'balans.demobar.hidden';
+const KEY = 'finexpert.demobar.hidden';
 
 /**
  * Demo rejim paneli.

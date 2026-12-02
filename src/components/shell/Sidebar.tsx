@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { ChevronsLeft, ChevronsRight, X, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/store';
 import { useT } from '@/lib/i18n';
+import { DemoSwitcher } from './DemoSwitcher';
 import { can, roleOf } from '@/lib/rbac';
 import { cx, Avatar } from '@/components/ui';
 import { Logo } from './Logo';
@@ -87,6 +88,8 @@ export function Sidebar() {
           <button onClick={() => go('ai')} className="mt-2.5 flex w-full items-center gap-2 rounded-xl bg-gradient-to-r from-accent/15 to-accent-2/10 px-2.5 py-2 text-left text-[12px] font-medium text-accent hover:from-accent/25">
             <Sparkles className="h-3.5 w-3.5" /> AI CFO’dan so‘rang
           </button>
+          {/* Demo to‘plam almashtirgichi — yagona joy (yuqoridagi bannerlarsiz) */}
+          <DemoSwitcher />
         </div>
       )}
       <button onClick={toggleSidebar} className="hidden h-11 items-center justify-center gap-2 border-t border-line text-[12px] text-t3 hover:text-t1 lg:flex" aria-label="Menyuni yig‘ish">

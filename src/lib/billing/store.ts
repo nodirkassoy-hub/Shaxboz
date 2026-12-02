@@ -80,7 +80,7 @@ function save(acc: Account | null) {
 /** Demo hisob: sinov 9 kun oldin boshlangan (21 kun qoldi) — panelda hisoblagich ko‘rinadi. */
 function demoAccount(): Account {
   const acc = createAccount({
-    company: '“ELEKTRO QURILMA” MChJ', name: 'Gulnora Abdullayeva', phone: '+998 90 123 45 67', email: 'demo@balans.uz', stir: '310 227 904', today: TODAY,
+    company: '“ELEKTRO QURILMA” MChJ', name: 'Gulnora Abdullayeva', phone: '+998 90 123 45 67', email: 'demo@finexpert.uz', stir: '310 227 904', today: TODAY,
   });
   acc.createdAt = shift(TODAY, -9);
   acc.trialEndsAt = shift(TODAY, 21);
@@ -88,7 +88,7 @@ function demoAccount(): Account {
   acc.subscription.periodEnd = acc.trialEndsAt;
   acc.onboarded = true;
   acc.team = [
-    { id: 'u1', name: 'Gulnora Abdullayeva', email: 'demo@balans.uz', role: 'Moliya direktori', status: 'active' },
+    { id: 'u1', name: 'Gulnora Abdullayeva', email: 'demo@finexpert.uz', role: 'Moliya direktori', status: 'active' },
     { id: 'u2', name: 'Aziza Karimova', email: 'aziza@elektroqurilma.uz', role: 'Bosh buxgalter', status: 'active' },
     { id: 'u3', name: 'Alisher Qodirov', email: 'alisher@elektroqurilma.uz', role: 'Ombor mudiri', status: 'active' },
     { id: 'u4', name: 'Dilshod Usmonov', email: 'dilshod@elektroqurilma.uz', role: 'Sotuv menejeri', status: 'active' },

@@ -8,7 +8,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
-  'https://balans-ai.uz'
+  'https://finexpert.uz'
 ).replace(/\/+$/, '');
 
 /** Indekslanmaydigan (autentifikatsiya talab qiladigan yoki o‘tish sahifalari) yo‘llar. */

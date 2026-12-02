@@ -188,7 +188,7 @@ function Checkout() {
               {method === 'bank' && (
                 <div className="mt-3 rounded-2xl border border-line bg-surface-2 p-3 text-[11.5px] leading-relaxed text-t2">
                   <b className="text-t1">Bank o‘tkazmasi uchun rekvizitlar:</b><br />
-                  Qabul qiluvchi: BALANS AI MChJ · STIR 309 999 888 · MFO 00873 · X/r 2020 8000 1234 5678 9001<br />
+                  Qabul qiluvchi: FINEXPERT MChJ · STIR 309 999 888 · MFO 00873 · X/r 2020 8000 1234 5678 9001<br />
                   To‘lov maqsadi: {invoice.no} — {plan.name} tarifi. To‘lov tushgach tarif avtomatik faollashadi (test rejimida darhol).
                 </div>
               )}
