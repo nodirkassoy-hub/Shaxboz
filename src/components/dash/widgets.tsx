@@ -116,7 +116,7 @@ export function CommandCenter() {
             <p className="text-[13px] leading-relaxed text-t1">{rec.text}</p>
             <div className="mt-3 flex flex-wrap gap-1.5"><Button size="xs" variant="primary" onClick={() => openAi(rec.prompt)}>Tahlilni ko‘rish</Button><Button size="xs" onClick={() => go('finance', 'ar')}>Debitorlik</Button>{approvals.length > 0 && <Button size="xs" onClick={() => go('approvals')}>Tasdiqlash ({approvals.length})</Button>}</div>
           </div>
-          <p className="mt-2 text-[10.5px] text-t3">Kontekst: {filters.companyId === 'all' ? 'BALANS GROUP' : byId(db.companies, filters.companyId)?.name}</p>
+          <p className="mt-2 text-[10.5px] text-t3">Kontekst: {filters.companyId === 'all' ? 'Barcha kompaniyalar' : byId(db.companies, filters.companyId)?.name}</p>
         </div>
       </div>
     </Card>

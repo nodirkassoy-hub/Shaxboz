@@ -23,11 +23,20 @@ export interface MessagingAdapter { send(to: string, template: string, vars: Rec
 export interface LLMAdapter { complete(system: string, messages: { role: 'user' | 'assistant'; content: string }[], tools: unknown[]): Promise<string> }
 export interface FxAdapter { rates(date: string): Promise<Rates> }
 
-export const INTEGRATIONS: IntegrationInfo[] = [
+/**
+ * `payments` holati serverdagi kalitlarga bog‘liq: kalit bo‘lsa "connected",
+ * bo‘lmasa "not_connected". Boshqa adapterlar hali yozilmagan.
+ */
+const paymentsLive = (): boolean => {
+  const e = (k: string) => (typeof process !== 'undefined' ? process.env[k] : undefined) || '';
+  return Boolean(e('PAYME_MERCHANT_ID') && e('PAYME_KEY')) || Boolean(e('CLICK_SERVICE_ID') && e('CLICK_SECRET_KEY'));
+};
+
+const BASE: IntegrationInfo[] = [
   { id: 'bank', name: 'Bank API (Kapitalbank, Xalq banki, Ipoteka bank…)', category: 'bank', status: 'not_connected', description: 'Hisob ko‘chirmalarini avtomatik yuklash va to‘lov topshiriqlari', contract: 'BankAdapter', notes: 'Hozircha ko‘chirma CSV/Excel orqali import qilinadi (Moliya → Bank rekonsiliatsiyasi).' },
   { id: 'einvoice', name: 'Elektron hisob-faktura operatori (Didox, Faktura.uz, Soliq ERI)', category: 'einvoice', status: 'not_connected', description: 'Hisob-faktura, dalolatnoma va shartnomalarni ERI bilan yuborish/qabul qilish', contract: 'EInvoiceAdapter', notes: 'Hujjatlardagi “Imzolash” — faqat ichki holat, haqiqiy ERI imzosi emas.' },
   { id: 'tax', name: 'Soliq qo‘mitasi (my.soliq.uz) hisobotlari', category: 'tax', status: 'not_connected', description: 'Soliq hisobotlarini topshirish, STIR tekshirish', contract: 'TaxAdapter', notes: 'Soliq summalari tizimdagi sozlanadigan stavkalar asosida hisoblanadi; qonunchilikka muvofiqlik tasdiqlanmagan.' },
-  { id: 'payments', name: 'To‘lov tizimlari (Payme, Click, Uzum)', category: 'payments', status: 'not_connected', description: 'Hisob-faktura uchun to‘lov havolasi va avtomatik kirim', contract: 'PaymentAdapter', notes: 'To‘lovlar qo‘lda kiritiladi.' },
+  { id: 'payments', name: 'To‘lov tizimlari (Payme, Click)', category: 'payments', status: 'not_connected', description: 'Hisob-faktura uchun to‘lov havolasi va avtomatik kirim', contract: 'PaymentAdapter', notes: 'Payme JSON-RPC (/api/payments/payme) va Click prepare/complete (/api/payments/click) protokollari tayyor. Kalitlar (PAYME_KEY, CLICK_SECRET_KEY) o‘rnatilmaguncha endpointlar 503 qaytaradi va to‘lovlar qo‘lda kiritiladi.' },
   { id: 'telegram', name: 'Telegram bot', category: 'messaging', status: 'not_connected', description: 'Ogohlantirishlar va tasdiqlash so‘rovlari Telegramga', contract: 'MessagingAdapter', notes: 'Kanal sozlamasi saqlanadi, ammo xabar yuborilmaydi.' },
   { id: 'email', name: 'Email (SMTP / transactional)', category: 'messaging', status: 'not_connected', description: 'To‘lov eslatmalari, hisobot jo‘natish', contract: 'MessagingAdapter', notes: 'Eslatmalar “navbatga qo‘yildi” holatida qoladi — yuborilmaydi.' },
   { id: 'llm', name: 'AI model API (LLM)', category: 'ai', status: 'not_connected', description: 'Erkin matnli savollarga tabiiy javob', contract: 'LLMAdapter', notes: 'AI CFO hozir brauzerda ishlaydigan qoidaga asoslangan tahlil dvigateli: javoblar faqat tizimdagi DEMO ma’lumotlardan hisoblanadi.' },
@@ -35,3 +44,10 @@ export const INTEGRATIONS: IntegrationInfo[] = [
   { id: 'excel', name: 'Excel / CSV import-eksport', category: 'files', status: 'connected', description: 'Brauzer ichida: import ustaxonasi, CSV/XLS eksport, PDF (chop etish)', contract: '—', notes: 'Serversiz ishlaydi.' },
   { id: 'erp', name: '1C / boshqa ERP sinxronizatsiyasi', category: 'erp', status: 'not_connected', description: 'Ma’lumotnomalar va provodkalarni almashish', contract: 'REST / OData (reja)', notes: 'actions.ts dagi har bir amal kelajakdagi API endpointga mos keladi.' },
 ];
+
+/** Ro‘yxat — `payments` holati kalitlar bor-yo‘qligiga qarab aniqlanadi. */
+export const INTEGRATIONS: IntegrationInfo[] = BASE.map((i) =>
+  i.id === 'payments' && paymentsLive()
+    ? { ...i, status: 'connected', notes: 'Payme/Click webhook kalitlari o‘rnatilgan — to‘lov havolasi va avtomatik kirim ishlaydi.' }
+    : i,
+);

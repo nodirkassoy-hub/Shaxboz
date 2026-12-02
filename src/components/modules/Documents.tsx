@@ -10,6 +10,7 @@ import { DataTable } from '@/components/ui/DataTable';
 import { ExportButton } from '@/components/ui/Export';
 import { can } from '@/lib/rbac';
 import type { DocRecord } from '@/lib/types';
+import { OcrPanel } from './OcrPanel';
 
 const KL: Record<DocRecord['kind'], string> = { invoice: 'Hisob-faktura', contract: 'Shartnoma', act: 'Dalolatnoma (akt)', waybill: 'Yuk xati', purchase_order: 'Xarid buyurtmasi', sales_order: 'Savdo buyurtmasi', payment: 'To‘lov hujjati', reconciliation: 'Solishtirma dalolatnoma' };
 
@@ -96,6 +97,13 @@ function DocForm({ onClose }: { onClose: () => void }) {
         <Field label="Nomi" required className="sm:col-span-2"><Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder="Masalan: Yetkazib berish shartnomasi 2027" /></Field>
         <Field label="Kontragent"><Select value={f.partyId} onChange={(e) => setF({ ...f, partyId: e.target.value })}><option value="">—</option>{db.parties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>
         <Field label="Summa"><Input type="number" value={f.amount || ''} onChange={(e) => setF({ ...f, amount: +e.target.value })} /></Field>
+        <div className="sm:col-span-2"><OcrPanel onTitle={(t, kind) => setF((x) => ({ ...x, title: x.title || t, kind: (kind as DocRecord['kind']) || x.kind }))}
+          onApply={(v) => setF((x) => ({
+            ...x,
+            title: x.title || [v.party, v.invoiceNo || v.contractNo].filter(Boolean).join(' · ') || x.title,
+            partyId: v.party ? (db.parties.find((pp) => v.party && pp.name.toLowerCase().includes(v.party.toLowerCase().slice(0, 12)))?.id || x.partyId) : x.partyId,
+            amount: v.amount ?? x.amount,
+          }))} /></div>
         <Field label="Fayl (ixtiyoriy)" className="sm:col-span-2" hint="PDF, Word (docx), Excel (xlsx), JPG, PNG · 12 MB gacha. Fayl serverda saqlanadi va keyin yuklab olinadi.">
           <input type="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png" className="field !py-1.5 text-[12.5px] file:mr-3 file:rounded-lg file:border-0 file:bg-accent-soft file:px-3 file:py-1 file:text-accent" onChange={(e) => setF({ ...f, file: e.target.files?.[0] })} />
           {f.file && <span className="mt-1 block text-[11px] text-t3">{f.file.name} · {(f.file.size / 1024).toFixed(0)} KB</span>}

@@ -122,16 +122,16 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
           <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-line bg-surface-2 px-4 py-3">
             <p className="text-[13.5px] font-semibold text-t1">{t('ai.greeting')}</p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-t2">{roleOf(role).persona.split(' ')[0]}, men kompaniyangizning buxgalteriya va operatsion ma’lumotlari asosida javob beraman. Har bir javobda <b className="text-pos">FAKT</b>, <b className="text-sky-500">TAXMIN</b> va <b className="text-accent">TAVSIYA</b> ajratib ko‘rsatiladi.</p>
-            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-t3"><Database className="h-3 w-3" /> Kontekst: {filters.companyId === 'all' ? 'BALANS GROUP (konsolidatsiya)' : db.companies.find((c) => c.id === filters.companyId)?.name} · {filters.currency}</p>
+            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-t3"><Database className="h-3 w-3" /> Kontekst: {filters.companyId === 'all' ? 'Barcha kompaniyalar (konsolidatsiya)' : db.companies.find((c) => c.id === filters.companyId)?.name} · {filters.currency}</p>
           </div>
         </div>
         {msgs.length === 0 && (
           <div className="pl-[68px]">
             <div className="flex flex-wrap items-center gap-2">
-              <button onClick={() => { setIntroAnswered(true); askByVoice(); }} disabled={!voice.supported.stt}
+              <button onClick={() => { setIntroAnswered(true); askByVoice(); }} disabled={voice.sttEngine === 'none'}
                 className={cx('relative inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[12.5px] font-medium transition',
                   voice.listening ? 'bg-pos/15 text-pos mic-live' : 'bg-accent text-white hover:brightness-110',
-                  !voice.supported.stt && 'cursor-not-allowed opacity-50')}>
+                  voice.sttEngine === 'none' && 'cursor-not-allowed opacity-50')}>
                 {voice.listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 {voice.listening ? 'Tinglashni to‘xtatish' : 'Ovoz bilan gaplashish'}
               </button>
@@ -143,7 +143,7 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
                 <Settings2 className="h-4 w-4" /> Ovoz sozlamalari
               </button>
             </div>
-            {!voice.supported.stt && (
+            {voice.sttEngine === 'none' && (
               <p className="mt-1.5 text-[10.5px] text-t3">Bu brauzerda mikrofon orqali nutqni aniqlash yo‘q (Chrome yoki Edge tavsiya etiladi) — savolni matn bilan yozing.</p>
             )}
           </div>
@@ -189,12 +189,12 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
           <Sparkles className="h-4 w-4 shrink-0 text-accent" />
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={ent.aiLeft === 0 ? 'Bu oy uchun savol limiti tugadi — tarifni yangilang' : t('ai.placeholder')} className="h-9 min-w-0 flex-1 bg-transparent text-[13.5px] text-t1 outline-none placeholder:text-t3" aria-label="AI savol" />
           {/* Mikrofon — ovoz bilan savol */}
-          <button type="button" onClick={askByVoice} disabled={!voice.supported.stt || thinking}
-            title={voice.supported.stt ? 'Ovoz bilan savol berish' : 'Bu brauzerda mikrofon qo‘llanmaydi'}
+          <button type="button" onClick={askByVoice} disabled={voice.sttEngine === 'none' || thinking}
+            title={voice.sttEngine === 'server' ? 'Ovoz bilan savol berish (server orqali)' : voice.sttEngine === 'browser' ? 'Ovoz bilan savol berish' : 'Mikrofon qo‘llanmaydi — matn bilan yozing'}
             aria-label={voice.listening ? 'Tinglashni to‘xtatish' : 'Ovoz bilan savol berish'}
             className={cx('relative grid h-9 w-9 shrink-0 place-items-center rounded-xl transition',
               voice.listening ? 'bg-pos text-white mic-live' : 'bg-surface-3 text-t2 hover:text-t1',
-              (!voice.supported.stt || thinking) && 'cursor-not-allowed opacity-40')}>
+              (voice.sttEngine === 'none' || thinking) && 'cursor-not-allowed opacity-40')}>
             {voice.listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
           </button>
           {/* Oxirgi javobni qayta eshitish */}

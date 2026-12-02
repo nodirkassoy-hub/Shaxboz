@@ -59,7 +59,9 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: string, prefer?:
 
 export function useVoice() {
   const [settings, setSettings] = useState<VoiceSettings>(DEFAULT_SETTINGS);
-  const [supported, setSupported] = useState({ tts: false, stt: false, server: false });
+  // stt     — brauzerda nutqni aniqlash bor
+  // serverStt — serverda nutq xizmati sozlangan (mikrofon yozib yuboriladi)
+  const [supported, setSupported] = useState({ tts: false, stt: false, server: false, serverStt: false, serverTts: false });
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [speaking, setSpeaking] = useState(false);
   const [listening, setListening] = useState(false);
@@ -88,7 +90,7 @@ export function useVoice() {
     fetch('/api/voice/status', { cache: 'no-store' })
       .then((r) => r.json())
       .then((j: { tts?: boolean; stt?: boolean; voices?: { id: string; name: string }[] }) => {
-        setSupported((s) => ({ ...s, server: !!j.tts || !!j.stt }));
+        setSupported((s) => ({ ...s, server: !!j.tts || !!j.stt, serverTts: !!j.tts, serverStt: !!j.stt }));
         if (j.voices?.length) setServerVoices(j.voices);
       })
       .catch(() => { /* server yo‘q — brauzer ovozi qoladi */ });
@@ -100,7 +102,9 @@ export function useVoice() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
   }, []);
 
-  const engine: VoiceEngine = supported.server ? 'server' : supported.tts ? 'browser' : 'none';
+  const engine: VoiceEngine = supported.serverTts ? 'server' : supported.tts ? 'browser' : 'none';
+  /** Mikrofon qatlami: server STT bo'lsa undan, aks holda brauzerdan. */
+  const sttEngine: 'server' | 'browser' | 'none' = supported.serverStt ? 'server' : supported.stt ? 'browser' : 'none';
 
   /** Ovoz balandligini taqlid qiluvchi yengil tebranish (animatsiya uchun). */
   const startLevelLoop = useCallback((base = 0.55) => {
@@ -116,6 +120,32 @@ export function useVoice() {
     if (levelTimer.current) { clearInterval(levelTimer.current); levelTimer.current = null; }
     setLevel(0);
   }, []);
+
+  /** Haqiqiy mikrofon balandligini o'lchash (AudioContext analyser). */
+  const monitorLevel = useCallback((stream: MediaStream) => {
+    const w = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
+    const AC = w.AudioContext || w.webkitAudioContext;
+    stopLevelLoop();
+    if (!AC) { startLevelLoop(0.4); return; }
+    try {
+      const ctx = new AC();
+      const src = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      src.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      levelTimer.current = window.setInterval(() => {
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+        const rms = Math.sqrt(sum / data.length);
+        setLevel(Math.min(1, Math.max(0.05, rms * 6)));
+      }, 80);
+      // Tozalash: stream to'xtaganda kontekstni yopamiz
+      stream.getAudioTracks()[0]?.addEventListener('ended', () => { void ctx.close(); stopLevelLoop(); });
+    } catch { startLevelLoop(0.4); }
+  }, [startLevelLoop, stopLevelLoop]);
+
 
   /** Ovozni to‘xtatish (barge-in yoki "to‘xtat" tugmasi). */
   const stop = useCallback(() => {
@@ -185,8 +215,64 @@ export function useVoice() {
     setSpeaking(false); stopLevelLoop();
   }, [settings, supported.server, voices, startLevelLoop, stop, stopLevelLoop]);
 
-  /** Mikrofonni tinglashni boshlash. `onResult` — yakuniy matn. */
-  const listen = useCallback((onResult: (text: string) => void, opts: { interim?: boolean } = {}) => {
+  /**
+   * SERVER ORQALI TINGLASH (MediaRecorder → /api/voice/stt)
+   *
+   * Brauzerda Web Speech bo'lmasa (Safari, Firefox, ba'zi Androidlar) yoki
+   * serverda aniqroq model bo'lsa shu yo'l ishlatiladi. Ovoz yoziladi,
+   * qo'yib yuborilganda serverga yuboriladi va matn qaytadi.
+   */
+  const listenServer = useCallback((onResult: (text: string) => void) => {
+    const w = window as unknown as { MediaRecorder?: typeof MediaRecorder; AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
+    const MR = w.MediaRecorder;
+    if (!navigator.mediaDevices?.getUserMedia || !MR) {
+      setError('Bu brauzerda mikrofon yozuvi qo‘llanmaydi. Chrome yoki Edge’dan foydalaning.');
+      return;
+    }
+    setError(null);
+    if (settings.bargeIn) stop();
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      const mime = MR.isTypeSupported?.('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+        : MR.isTypeSupported?.('audio/webm') ? 'audio/webm'
+        : MR.isTypeSupported?.('audio/mp4') ? 'audio/mp4' : '';
+      const rec = mime ? new MR(stream, { mimeType: mime }) : new MR(stream);
+      const chunks: BlobPart[] = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setListening(false); stopLevelLoop();
+        const blob = new Blob(chunks, { type: mime || 'audio/webm' });
+        if (blob.size < 1200) { setError('Ovoz juda qisqa — mikrofonni yaqinroq tutib qayta urinib ko‘ring.'); return; }
+        const fd = new FormData();
+        fd.append('file', new File([blob], 'speech.webm', { type: blob.type }));
+        fd.append('lang', settings.lang.slice(0, 2));
+        setTranscript('');
+        fetch('/api/voice/stt', { method: 'POST', body: fd })
+          .then(async (r) => ({ ok: r.ok, j: (await r.json().catch(() => ({}))) as { text?: string; error?: string } }))
+          .then(({ ok, j }) => {
+            if (!ok || !j.text) { setError(j.error || 'Nutq aniqlanmadi — matn bilan yozib ko‘ring.'); return; }
+            setTranscript(j.text);
+            onResult(j.text);
+          })
+          .catch(() => setError('Nutqni yuborishda tarmoq xatosi.'));
+      };
+      rec.start();
+      setListening(true);
+      monitorLevel(stream);
+      recRef.current = { stop: () => rec.stop(), abort: () => { try { rec.stop(); } catch { /* ignore */ } } };
+    }).catch((e: DOMException) => {
+      setListening(false);
+      const map: Record<string, string> = {
+        NotAllowedError: 'Mikrofon ruxsati berilmagan. Brauzer manzil qatoridagi mikrofon belgisidan ruxsat bering.',
+        NotFoundError: 'Mikrofon topilmadi — qurilmaga ulanganini tekshiring.',
+        NotReadableError: 'Mikrofon band (boshqa dastur ishlatayotgan bo‘lishi mumkin).',
+      };
+      setError(map[e?.name] ?? 'Mikrofonni ishga tushirib bo‘lmadi.');
+    });
+  }, [settings.bargeIn, settings.lang, stop, stopLevelLoop, monitorLevel]);
+
+  /** Mikrofonni tinglashni boshlash (brauzer Web Speech). `onResult` — yakuniy matn. */
+  const listenBrowser = useCallback((onResult: (text: string) => void, opts: { interim?: boolean } = {}) => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRecognition; webkitSpeechRecognition?: new () => SpeechRecognition };
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Ctor) {
@@ -228,17 +314,24 @@ export function useVoice() {
     }
   }, [settings.bargeIn, settings.lang, stop]);
 
+  /** Mikrofonni tinglashni boshlash — server STT bo'lsa server, aks holda brauzer. */
+  const listen = useCallback((onResult: (text: string) => void, opts: { interim?: boolean } = {}) => {
+    if (supported.serverStt) { listenServer(onResult); return; }
+    listenBrowser(onResult, opts);
+  }, [supported.serverStt, listenServer, listenBrowser]);
+
   const stopListening = useCallback(() => {
     recRef.current?.stop();
     setListening(false);
-  }, []);
+    stopLevelLoop();
+  }, [stopLevelLoop]);
 
   const activeVoice = useMemo(() => pickVoice(voices, settings.lang, settings.voiceURI), [voices, settings.lang, settings.voiceURI]);
   /** Tanlangan til uchun qurilmada ovoz yo‘qmi — UI’da ogohlantirish uchun. */
   const voiceMissing = supported.tts && !!activeVoice && !activeVoice.lang.toLowerCase().startsWith(settings.lang.slice(0, 2));
 
   return {
-    settings, setSettings: persist, supported, engine, voices, serverVoices, activeVoice, voiceMissing,
+    settings, setSettings: persist, supported, engine, sttEngine, voices, serverVoices, activeVoice, voiceMissing,
     speaking, listening, transcript, error, level,
     speak, stop, listen, stopListening, resetError: () => setError(null),
   };

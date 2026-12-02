@@ -1,10 +1,10 @@
-# BALANS AI — AI-powered Business Management Platform
+# FINEXPERT — AI-powered Business Management Platform
 
 **"BUTUN BIZNESNI BITTA TIZIMDA BOSHQARING."**
 
-A complete, premium, production-ready accounting + ERP + AI business management web application built with Next.js, React, Tailwind CSS, and Zustand.
+A production-shaped accounting + ERP + AI business management platform for Uzbek businesses, built with Next.js 16, React 19, Tailwind CSS 4 and Zustand.
 
-> ⚠️ **DEMO APPLICATION.** No backend or external integrations are connected. All data is for the fictional company BALANS GROUP. The app is not certified for legal/tax compliance. All AI outputs are informational only.
+> ⚠️ **HOLAT (status).** Demo ma'lumotlar saqlanadi, lekin quyidagilar **haqiqatan ishlaydi**: hisob yaratish/parol (server, scrypt), hisob-faktura va obuna, dalil fayllar saqlash (sha256, tenant izolyatsiyasi), hujjatdan maydon ajratish (OCR), ovoz (TTS/STT proksi) va Payme/Click webhook protokollari. Tashqi kalitlar `.env` da bo'lmasa, o'sha endpointlar **503 `notConfigured`** qaytaradi — soxta muvaffaqiyat ko'rsatilmaydi. Yuridik/soliq muvofiqligi sertifikatlanmagan; AI javoblari faqat ma'lumot uchun.
 
 ---
 
@@ -61,7 +61,7 @@ Full factory workflow: Sales Order → Production Planning → Work Order → Ra
 
 ### 🏢 Multi-Company / Multi-Branch
 
-- **BALANS GROUP** (consolidated view)
+- **Demo guruh** (konsolidatsiyalangan ko'rinish)
   - Balans Trading LLC (trading — Tashkent, Samarkand, Bukhara branches)
   - Balans Factory (manufacturing — Chirchiq factory)
   - Balans Services (services — Tashkent)
@@ -107,9 +107,12 @@ npm start            # http://localhost:3000
 ### Verification
 
 ```bash
-npx tsx scripts/verify.ts    # Accounting integrity check
-npx tsx scripts/verify2.ts   # Extended verification
-npx tsx scripts/verify3.ts   # Additional checks
+npx tsc --noEmit          # type check (0 xato)
+npx tsx scripts/test.ts   # 94 unit test (billing, ledger, shipment, validatsiya)
+./qa-lab/run.sh mods.tsx  # UI harnesslari: mods(66) settings(23) final(15)
+                          # banners(30) salesui(30) ship(30) evidence(9)
+                          # ocr(28) payments(27)
+npm run build             # production build
 ```
 
 ---
@@ -143,6 +146,11 @@ npx tsx scripts/verify3.ts   # Additional checks
 | `src/lib/rbac.ts` | Role-based access control matrix |
 | `src/lib/seed/simulate.ts` | Deterministic demo simulation (Jan 1 → today, 703 lines) |
 | `src/lib/seed/master.ts` | Demo master data — companies, products, employees, machines, BOMs |
+| `src/lib/billing/` | `index.ts` (obuna/faktura qoidalari), `server.ts` (sessiya, rate limit), `persist.ts` (postgres/file drayver, audit), `providers.ts` (to'lov adapterlari) |
+| `src/lib/payments.ts` | Payme JSON-RPC + Click callback protokoli, tranzaksiya saqlash, order indeksi |
+| `src/lib/ocr.ts` | Hujjatdan maydon ajratish: summa/sana/STIR/raqam/kontragent — har bir qiymat manba satri bilan |
+| `src/lib/evidence.ts` | Dalil foto yuklash (server, sha256, lokal fallback) |
+| `src/lib/voice.ts` | Ovoz: server TTS → brauzer fallback; mikrofon: server STT → brauzer Web Speech |
 
 ### Accounting Integrity
 
@@ -154,24 +162,81 @@ npx tsx scripts/verify3.ts   # Additional checks
 
 ---
 
-## Integration Points (Not Connected)
+## Integration Points
 
-The app has clear adapter contracts for future integration:
+Har bir adapter `.env` orqali ulanadi; kalit bo'lmasa UI'da holat **"ulanmagan"** deb turadi va endpoint 503 qaytaradi.
 
 | Integration | Status |
 |---|---|
-| Bank API | Adapter defined, not connected |
-| E-invoicing (Didox, Faktura.uz) | Adapter defined, not connected |
-| Tax system (Soliq qo'mitasi) | Adapter defined, not connected |
-| Payment providers | Adapter defined, not connected |
-| Telegram / Email | Adapter defined, not connected |
-| LLM (GPT/Claude) | Adapter defined, not connected |
-| FX rates (CBU API) | Adapter defined, not connected |
-| Excel import/export | UI ready, file parsing available |
+| Payme (JSON-RPC) | **Protokol tayyor** — `/api/payments/payme`, `PAYME_MERCHANT_ID` + `PAYME_KEY` |
+| Click (prepare/complete) | **Protokol tayyor** — `/api/payments/click`, `CLICK_SERVICE_ID` + `CLICK_SECRET_KEY` |
+| Dalil fayllar (evidence) | **Ishlaydi** — `/api/evidence/upload`, `DATA_DIR/evidence/<account>/` |
+| OCR (matn/PDF/rasm) | **Matn rejimi ishlaydi**; rasm uchun `OCR_URL` + `OCR_API_KEY` |
+| Ovoz (TTS/STT) | **Proksi tayyor** — `VOICE_TTS_URL`, `VOICE_STT_URL`, `VOICE_API_KEY` |
+| Bank API | Adapter aniqlangan, ulanmagan |
+| E-invoicing (Didox, Faktura.uz) | Adapter aniqlangan, ulanmagan |
+| Tax system (Soliq qo'mitasi) | Adapter aniqlangan, ulanmagan |
+| Uzum Pay | `UZUM_PAY_URL` berilganda havola yaratiladi |
+| Telegram / Email | Adapter aniqlangan, ulanmagan |
+| LLM (GPT/Claude) | Adapter aniqlangan, ulanmagan |
+| FX rates (CBU API) | Demo kurslar |
+| Excel / CSV import-eksport | **Ishlaydi** (brauzerda) |
+
+### To'lov protokoli (Payme / Click)
+
+```bash
+# Payme webhook (merchant kabinetida shu URL ko'rsatiladi)
+POST /api/payments/payme
+Authorization: Basic base64("Paycom:<PAYME_KEY>")
+{"jsonrpc":"2.0","id":1,"method":"CheckPerformTransaction",
+ "params":{"amount":420000000,"account":{"order_id":"INV-2026-0007"}}}
+# Metodlar: CheckPerformTransaction, CreateTransaction, PerformTransaction,
+#           CancelTransaction, CheckTransaction, GetStatement
+
+# Click callback
+POST /api/payments/click   # action=0 (prepare) / action=1 (complete), md5 imzo
+```
+
+- Summa Payme'da **tiyin**da (`so'm × 100`), Click'da so'mda.
+- `order_id` / `merchant_trans_id` — hisob-faktura raqami (`INV-YYYY-NNNN`).
+- `PerformTransaction` / `complete` muvaffaqiyatli bo'lsa obuna faollashadi; keyingi `CancelTransaction` obunani **to'lovdan oldingi holatga qaytaradi**.
+- Takroriy so'rovlar idempotent: tranzaksiya `DATA_DIR/payments/<provider>/` da saqlanadi.
+- Kalitlar o'rnatilgan bo'lsa hisob-faktura `test:false` bo'ladi va "Test to'lovni tasdiqlash" tugmasi ishlamaydi (409) — faqat webhook tasdiqlaydi.
+
+### Dalil (evidence) API
+
+```bash
+POST /api/evidence/upload        # multipart: file + optional caption
+GET  /api/evidence/<id>          # faqat shu hisob (boshqa tenant → 404)
+```
+
+Javob: `{ id, url, sha256, bytes, mime, storage: 'stored' }`. Fayl turi **magic bytes** bilan tekshiriladi (PDF-as-JPG → 415), yo'l traversali rad etiladi (400), takroriy yuklash `deduped:true` qaytaradi. Diskda: `DATA_DIR/evidence/<accountId>/<sha256>.<ext>`; `DATA_DIR` doimiy volume bo'lishi tavsiya etiladi (Vercel'da S3/R2 kerak).
+
+### OCR — hujjatdan ma'lumot ajratish
+
+```bash
+GET  /api/ocr    # { provider, textExtraction: true, imageExtraction: false, note }
+POST /api/ocr    # JSON { text } → matndan ajratish
+POST /api/ocr    # multipart file → provayder kerak (aks holda 501 notConfigured)
+```
+
+Ajratiladi: `stir`, `invoiceNo`, `contractNo`, `date`, `dueDate`, `amount`, `vat`, `party`. Har bir maydon `{ value, evidence, confidence }` bilan qaytadi — **topilmasa `null`** (tizim taxmin qilmaydi). UI: Hujjatlar → yangi hujjat → "Hujjatdan ma'lumot ajratish".
+
+### Ovoz (TTS / STT)
+
+```bash
+GET  /api/voice/status   # { tts, stt, voices[] }
+POST /api/voice/tts      # { text, voice?, speed? } → audio
+POST /api/voice/stt      # multipart audio → { text }
+```
+
+Env: `VOICE_TTS_URL`, `VOICE_STT_URL`, `VOICE_API_KEY`, `VOICE_TTS_VOICE(S)`, `VOICE_TTS_MODEL`, `VOICE_STT_MODEL`. Server yo'q bo'lsa brauzerning o'z ovozi ishlatiladi; mikrofon uchun server STT → brauzer Web Speech tartibida.
 
 ---
 
 ## Demo Data
+
+> Demo kompaniyalar **uydirma**; haqiqiy hisob yaratilganda uning ma'lumotlari `DATA_DIR` da alohida saqlanadi.
 
 The simulation generates realistic business data from January 1, 2026 to today:
 

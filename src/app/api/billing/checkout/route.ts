@@ -3,7 +3,8 @@ import { createInvoice, type PaymentMethod } from '@/lib/billing';
 import { planOf } from '@/lib/config/pricing';
 import { loadAccount, todayTashkent, rateLimit, clientIp } from '@/lib/billing/server';
 import { store, audit } from '@/lib/billing/persist';
-import { createPayment } from '@/lib/billing/providers';
+import { createPayment, isLive } from '@/lib/billing/providers';
+import { rememberOrder } from '@/lib/payments';
 import { validateCheckout } from '@/lib/validation';
 import type { Account } from '@/lib/billing';
 import type { Cycle, PlanId } from '@/lib/config/pricing';
@@ -45,9 +46,13 @@ export async function POST(req: Request) {
   }
 
   const today = todayTashkent();
-  const inv = createInvoice(acc, planId, cycle, method, today, true);
+  // Provayder kalitlari o‘rnatilgan bo‘lsa, hisob-faktura HAQIQIY (test=false):
+  // uni faqat webhook tasdiqlay oladi, "test to‘lov" tugmasi ishlamaydi.
+  const inv = createInvoice(acc, planId, cycle, method, today, !isLive(method));
   acc.invoices.unshift(inv);
   await store.put(acc);
+  // To‘lov webhook'i faqat hisob-faktura raqamini biladi → indeks yozamiz.
+  await rememberOrder(acc.id, inv.no).catch(() => { /* indekssiz ham webhook skaner orqali topadi */ });
   await audit({ accountId: acc.id, actor: acc.user.email, action: 'invoice.create', target: inv.no, detail: { planId, cycle, method, amount: inv.amount } });
   const intent = await createPayment(method, { amount: inv.amount, invoiceNo: inv.no, planName: planOf(planId).name });
 

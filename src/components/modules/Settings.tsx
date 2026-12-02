@@ -44,7 +44,7 @@ function General() {
       </Card>
       <Card><CardHeader title="Demo ma’lumotlar" icon={<RotateCcw className="h-4 w-4" />} />
         <div className="space-y-2 text-[12.5px] text-t2">
-          <p>Bu versiya <b className="text-t1">DEMO rejimida</b> ishlaydi: backend/ma’lumotlar bazasi ulanmagan. BALANS GROUP ma’lumotlari 01.01.2026 dan bugungacha haqiqiy provodka qoidalari bilan simulyatsiya qilingan (deterministik).</p>
+          <p>Demo kompaniya ma’lumotlari (serverdagi hisobingiz alohida saqlanadi). Showcase ma’lumotlari 01.01.2026 dan bugungacha haqiqiy provodka qoidalari bilan simulyatsiya qilingan (deterministik).</p>
           <p>Siz kiritgan amallar ({log.length} ta) brauzeringizda (localStorage) amallar jurnali sifatida saqlanadi va sahifa qayta yuklanganda qayta bajariladi.</p>
           <div className="grid grid-cols-3 gap-2 pt-1 text-center">{[['Provodkalar', db.entries.length], ['Hujjatlar', db.invoices.length + db.bills.length + db.salesOrders.length + db.purchaseOrders.length], ['Audit yozuvlari', db.audit.length]].map(([l, v]) => <div key={l as string} className="rounded-xl bg-surface-2 p-2.5"><p className="num text-[16px] font-semibold text-t1">{(v as number).toLocaleString('ru-RU')}</p><p className="text-[11px] text-t3">{l as string}</p></div>)}</div>
           <Button variant="danger" icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => setConf(true)}>Demo ma’lumotlarni qayta tiklash</Button>
