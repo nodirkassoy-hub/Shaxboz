@@ -15,7 +15,7 @@ import { useMemo, useState } from 'react';
 import { CreditCard, Check, ArrowRight, FileText, Trash2, ShieldCheck, Percent, CalendarClock, AlertTriangle, Loader2 } from 'lucide-react';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
 import { PAYMENT_METHODS } from '@/lib/billing';
-import { PLANS, planOf, priceOf, DISCOUNT_PERCENT, DISCOUNT_ENDS_AT, discountActive, listMonthly, splitVat, VAT_RATE } from '@/lib/config/pricing';
+import { PLANS, planOf, priceOf, annualPrice, DISCOUNT_PERCENT, DISCOUNT_ENDS_AT, discountActive, listMonthly, splitVat, VAT_RATE } from '@/lib/config/pricing';
 import { fmtDate } from '@/lib/core/dates';
 import { Card, CardHeader, Button, Badge, Modal, cx, Segmented } from '@/components/ui';
 
@@ -31,16 +31,32 @@ export function SubscriptionSettings() {
   const [changePlan, setChangePlan] = useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [paying, setPaying] = useState<string | null>(null);
+  const [payError, setPayError] = useState<string | null>(null);
 
-  if (!account) return null;
+  // Hisob hali yuklanmagan / demo rejimda yo'q — bo'sh oyna o'rniga tushunarli holat
+  if (!account) {
+    return (
+      <Card>
+        <CardHeader title="Joriy obuna" subtitle="To‘lov hisobi yuklanmadi" icon={<CreditCard className="h-4 w-4" />} />
+        <div className="rounded-xl border border-dashed border-line py-8 text-center">
+          <FileText className="mx-auto h-6 w-6 text-t3" />
+          <p className="mt-1.5 text-[12.5px] font-medium text-t1">To‘lov hisobi topilmadi</p>
+          <p className="text-[11.5px] text-t3">Demo rejimda obuna sinov davrida. Hisob yaratish uchun ro‘yxatdan o‘ting yoki demo ma’lumotlarni tiklang.</p>
+          <Link href="/signup" className="mt-3 inline-flex h-9 items-center rounded-xl bg-accent px-3.5 text-[12.5px] font-semibold text-white">Bepul boshlash</Link>
+        </div>
+      </Card>
+    );
+  }
   const plan = planOf(account.subscription.planId);
   const statusMap = { trial: 'Sinov davri', active: 'Faol', readonly: 'O‘qish rejimi', cancelled: 'Bekor qilingan' } as const;
   const pendingInvoices = account.invoices.filter((i) => i.status === 'pending');
   const paidInvoices = account.invoices.filter((i) => i.status === 'paid');
 
-  const doPay = async (id: string) => {
+  const doPay = (id: string) => {
     setPaying(id);
-    try { await pay(id); } finally { setPaying(null); }
+    const r = pay(id);
+    setPaying(null);
+    if (!r.ok) setPayError(r.error || 'To‘lov tasdiqlanmadi — provayder javobini tekshiring.');
   };
 
   return (
@@ -78,12 +94,13 @@ export function SubscriptionSettings() {
                 <span className="text-t2">{planOf(i.planId).name} · {i.cycle === 'annual' ? '12 oy' : '1 oy'}</span>
                 <span className="num font-semibold text-t1">{nf(i.amount)} so‘m</span>
                 <span className="text-[11.5px] text-t3">{PAYMENT_METHODS.find((m) => m.id === i.method)?.name}</span>
-                <Button size="xs" variant="primary" className="ml-auto" onClick={() => void doPay(i.id)} disabled={paying === i.id} icon={paying === i.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}>
+                <Button size="xs" variant="primary" className="ml-auto" onClick={() => doPay(i.id)} disabled={paying === i.id} icon={paying === i.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}>
                   {paying === i.id ? 'Tasdiqlanmoqda…' : 'To‘lovni tasdiqlash'}
                 </Button>
               </div>
             ))}
-            <p className="text-[11px] text-t3">“To‘lovni tasdiqlash” tugmasi provayderning haqiqiy javobini kutadi. Javob kelmasa holat “kutilmoqda” bo‘lib qoladi — obuna oldindan faollashtirilmaydi.</p>
+            {payError && <p className="flex items-center gap-1.5 rounded-lg bg-neg/10 px-2 py-1.5 text-[11.5px] text-neg"><AlertTriangle className="h-3.5 w-3.5" />{payError}</p>}
+            <p className="text-[11px] text-t3">“To‘lovni tasdiqlash” tugmasi provayderning haqiqiy javobini kutadi. Javob kelmasa holat “kutilmoqda” bo‘lib qoladi — obuna oldindan faollashtirilmaydi. Demo rejimda to‘lov <b className="text-t2">TEST</b> belgisi bilan qayd etiladi.</p>
           </div>
         </Card>
       )}
@@ -105,7 +122,9 @@ export function SubscriptionSettings() {
                   <>
                     <div className="mt-1 flex items-baseline gap-1.5">
                       <p className="num text-[17px] font-bold text-t1">{nf(price)}</p>
-                      {discountActive() && list !== null && <p className="num text-[11px] text-t3 line-through">{nf(priceOf({ ...p, monthly: list }, cycle)!)}</p>}
+                      {discountActive() && list !== null && (
+                        <p className="num text-[11px] text-t3 line-through">{nf(cycle === 'annual' ? annualPrice(list) : list)}</p>
+                      )}
                     </div>
                     <p className="text-[10.5px] text-t3">so‘m / {cycle === 'annual' ? 'yil' : 'oy'} · QQS ichida</p>
                   </>

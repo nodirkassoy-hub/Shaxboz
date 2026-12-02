@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ShieldCheck, Users, History, KeyRound, Plug, Building2, Monitor, LogIn, Check, X, Minus, Globe, Palette, RotateCcw, Lock, Smartphone, CreditCard } from 'lucide-react';
+import { ShieldCheck, Users, History, KeyRound, Plug, Building2, Monitor, LogIn, Check, X, Minus, Globe, Palette, RotateCcw, Lock, Smartphone, CreditCard, Volume2 } from 'lucide-react';
 import { useApp } from '@/lib/store';
 import { useCtx } from '@/components/dash/hooks';
 import { ROLES, PERMISSIONS, MODULE_IDS, PERM_LABELS, roleOf } from '@/lib/rbac';
@@ -12,9 +12,11 @@ import { DataTable } from '@/components/ui/DataTable';
 import { ExportButton } from '@/components/ui/Export';
 import { AlertRules } from './Notifications';
 import { SubscriptionSettings } from './SettingsBilling';
+import { OrganizationSettings } from './SettingsOrg';
+import { VoiceSection } from './SettingsVoice';
 import type { Perm, ModuleId, Lang } from '@/lib/types';
 
-type Tab = 'general' | 'billing' | 'roles' | 'audit' | 'security' | 'integrations' | 'alerts';
+type Tab = 'general' | 'org' | 'billing' | 'voice' | 'roles' | 'audit' | 'security' | 'integrations' | 'alerts';
 
 export default function Settings() {
   const nav = useApp((s) => s.nav);
@@ -22,8 +24,8 @@ export default function Settings() {
   return (
     <div>
       <PageHeader title="Sozlamalar" crumbs={['Nazorat']} subtitle="Kompaniya, obuna va tariflar, rollar, xavfsizlik, integratsiyalar, audit jurnali" />
-      <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[{ id: 'general', label: 'Umumiy', icon: <Palette className="h-3.5 w-3.5" /> }, { id: 'billing', label: 'Obuna va tariflar', icon: <CreditCard className="h-3.5 w-3.5" /> }, { id: 'roles', label: 'Rollar va ruxsatlar', icon: <Users className="h-3.5 w-3.5" /> }, { id: 'audit', label: 'Audit jurnali', icon: <History className="h-3.5 w-3.5" /> }, { id: 'security', label: 'Xavfsizlik', icon: <ShieldCheck className="h-3.5 w-3.5" /> }, { id: 'integrations', label: 'Integratsiyalar', icon: <Plug className="h-3.5 w-3.5" /> }, { id: 'alerts', label: 'Ogohlantirishlar' }]} />
-      {tab === 'general' && <General />}{tab === 'billing' && <SubscriptionSettings />}{tab === 'roles' && <Roles />}{tab === 'audit' && <Audit />}{tab === 'security' && <Security />}{tab === 'integrations' && <Integrations />}{tab === 'alerts' && <div className="max-w-2xl"><AlertRules edit /></div>}
+      <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[{ id: 'general', label: 'Umumiy', icon: <Palette className="h-3.5 w-3.5" /> }, { id: 'org', label: 'Tashkilot', icon: <Building2 className="h-3.5 w-3.5" /> }, { id: 'billing', label: 'Obuna va tariflar', icon: <CreditCard className="h-3.5 w-3.5" /> }, { id: 'voice', label: 'AI CFO ovozi', icon: <Volume2 className="h-3.5 w-3.5" /> }, { id: 'roles', label: 'Rollar va ruxsatlar', icon: <Users className="h-3.5 w-3.5" /> }, { id: 'audit', label: 'Audit jurnali', icon: <History className="h-3.5 w-3.5" /> }, { id: 'security', label: 'Xavfsizlik', icon: <ShieldCheck className="h-3.5 w-3.5" /> }, { id: 'integrations', label: 'Integratsiyalar', icon: <Plug className="h-3.5 w-3.5" /> }, { id: 'alerts', label: 'Ogohlantirishlar' }]} />
+      {tab === 'general' && <General />}{tab === 'billing' && <SubscriptionSettings />}{tab === 'org' && <OrganizationSettings />}{tab === 'voice' && <VoiceSection />}{tab === 'roles' && <Roles />}{tab === 'audit' && <Audit />}{tab === 'security' && <Security />}{tab === 'integrations' && <Integrations />}{tab === 'alerts' && <div className="max-w-2xl"><AlertRules edit /></div>}
     </div>
   );
 }
