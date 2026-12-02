@@ -222,6 +222,27 @@ POST /api/ocr    # multipart file → provayder kerak (aks holda 501 notConfigur
 
 Ajratiladi: `stir`, `invoiceNo`, `contractNo`, `date`, `dueDate`, `amount`, `vat`, `party`. Har bir maydon `{ value, evidence, confidence }` bilan qaytadi — **topilmasa `null`** (tizim taxmin qilmaydi). UI: Hujjatlar → yangi hujjat → "Hujjatdan ma'lumot ajratish".
 
+### AI CFO — javob va ovoz
+
+```bash
+GET  /api/ai/ask   # { used, left, limit, plan, status, engine }
+POST /api/ai/ask   # { question, brand, companyId, branchId, from, to, currency } → { answer, intent, left }
+```
+
+- Javob **serverda** hisoblanadi; savol limiti serverdagi hisobdan olinadi
+  (`consumeAiQuestion`) — brauzerdagi hisobni tozalash bilan chetlab bo'lmaydi.
+- Limit tugasa **HTTP 402** va ochiq xabar; javob o'ylab topilmaydi.
+- `engine: 'rules'` — qoidaga asoslangan tahlil dvigateli. Erkin matnli LLM
+  (`LLM_URL`) ulanmaguncha shu ishlaydi va bu javobda ochiq ko'rsatiladi.
+- Intent'lar **nutqiy gaplarga** mos: «naqd pul yetadimi?», «kim bizga qarzdor?»,
+  «qanday xarajatlar eng katta?», «sotuvlar qanday ketyapti?» — bularning
+  barchasi to'g'ri tahlilga bog'lanadi.
+- Javob shakli serverda normallashtiriladi (`insight`, `block.kind`) — noma'lum
+  qiymat butun chatni yiqitmaydi.
+
+Ovozli zanjir: mikrofon → matn → `/api/ai/ask` → javob → TTS (`answerToSpeech`
+javobni tabiiy gapga aylantiradi; jadval o'qilmaydi, «jadval ekranda» deyiladi).
+
 ### Ovoz (TTS / STT)
 
 ```bash

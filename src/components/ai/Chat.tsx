@@ -13,7 +13,7 @@ import { VoiceSettings } from './VoiceSettings';
 import { useVoice } from '@/lib/voice';
 import { answerToSpeech, moodForAnswer } from '@/lib/ai-speech';
 
-type Msg = { id: number; role: 'user' | 'ai'; text?: string; answer?: AiAnswer & { intent: string } };
+type Msg = { id: number; role: 'user' | 'ai'; text?: string; answer?: AiAnswer & { intent?: string } };
 
 export const INSIGHT_META = {
   insight: { icon: Lightbulb, label: '💡 Insight', tone: 'text-amber-500 bg-amber-500/10 border-amber-500/20' },
@@ -29,7 +29,7 @@ let seq = 1;
 const STORE_KEY = 'finexpert.ai.history';
 
 export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPrompt?: string }) {
-  const { db, filters, go, closeAi, dispatch, role } = useApp();
+  const { db, filters, go, closeAi, dispatch, role, brand } = useApp();
   const t = useT();
   const [msgs, setMsgs] = useState<Msg[]>(() => { try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } });
   const [input, setInput] = useState('');
@@ -59,6 +59,18 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
           : lastAnswer ? moodForAnswer(lastAnswer) : 'waiting';
 
   useEffect(() => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(msgs.slice(-30))); } catch { /* ignore */ } endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, thinking]);
+  /** Server javob bermaganda (limit/tarmoq) — yolg‘on tahlil o‘rniga ochiq xabar. */
+  const offlineAnswer = (question: string, error?: string): AiAnswer => ({
+    title: error ? 'So‘rov bajarilmadi' : 'Server javobi kutilmadi',
+    insight: 'insight',
+    blocks: [
+      { kind: 'fact', text: error || 'AI CFO serveriga ulanib bo‘lmadi. Savolingiz saqlanmadi — qayta urinib ko‘ring.' },
+      { kind: 'recommendation', text: 'Savol matni: “' + question.slice(0, 120) + '”. Hisobingiz holatini Hisob → Tarif bo‘limida ko‘rishingiz mumkin.' },
+    ],
+    actions: [],
+    sources: [],
+  } as AiAnswer);
+
   const send = (q: string) => {
     const text = q.trim(); if (!text || thinking) return;
     // Tarif cheklovi: AI CFO savollar limiti (backendda ham tekshiriladi)
@@ -69,8 +81,7 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
       return;
     }
     setMsgs((m) => [...m, { id: seq++, role: 'user', text }]); setInput(''); setThinking(true);
-    setTimeout(() => {
-      const a = ask(db, s, filters.currency, { from: filters.from, to: filters.to }, text);
+    const finish = (a: AiAnswer) => {
       const id = seq++;
       setMsgs((m) => [...m, { id, role: 'ai', answer: a }]);
       setThinking(false);
@@ -79,7 +90,30 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
         setSpeakingId(id);
         void voice.speak(answerToSpeech(a)).finally(() => setSpeakingId(null));
       }
-    }, 450 + Math.random() * 450);
+    };
+    void (async () => {
+      try {
+        const r = await fetch('/api/ai/ask', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ question: text, brand, companyId: filters.companyId, branchId: filters.branchId, from: filters.from, to: filters.to, currency: filters.currency }),
+        });
+        if (r.ok) {
+          const j = (await r.json()) as { answer?: AiAnswer; left?: number | null };
+          if (j.answer) { finish(j.answer); return; }
+        } else if (r.status === 402 || r.status === 429) {
+          // Server kvotasi tugadi — mijozdagi hisobni ham yangilaymiz
+          const j = (await r.json().catch(() => ({}))) as { error?: string };
+          finish(offlineAnswer(text, j.error));
+          return;
+        }
+        // Sessiya yo‘q (demo ko‘rinish) — brauzerdagi dvigatel ishlaydi.
+        await new Promise((res) => setTimeout(res, 250 + Math.random() * 200));
+        finish(ask(db, s, filters.currency, { from: filters.from, to: filters.to }, text));
+      } catch {
+        // Tarmoq yo‘q — lokal dvigatel
+        finish(ask(db, s, filters.currency, { from: filters.from, to: filters.to }, text));
+      }
+    })();
   };
   useEffect(() => { if (initialPrompt && !sent.current) { sent.current = true; send(initialPrompt); } }, [initialPrompt]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -229,7 +263,8 @@ function AnswerView({ a, onAction, compact, robotMood, level = 0, onReplay, spea
   a: AiAnswer; onAction: (x: AiAction) => void; compact?: boolean;
   robotMood?: RobotMood; level?: number; onReplay?: () => void; speaking?: boolean; onStop?: () => void;
 }) {
-  const meta = INSIGHT_META[a.insight];
+  // Serverdan noma'lum `insight` kelsa ham chat yiqilmasin — zaxira meta.
+  const meta = INSIGHT_META[a.insight] ?? INSIGHT_META.analysis;
   return (
     <div className="anim-rise flex gap-3">
       <RobotFace mood={robotMood ?? moodForAnswer(a)} size={32} amplitude={level} idle={false} />
@@ -252,8 +287,8 @@ function AnswerView({ a, onAction, compact, robotMood, level = 0, onReplay, spea
         )}
         <div className="mt-3 space-y-2">
           {a.blocks.map((b, i) => (
-            <div key={i} className={cx('rounded-xl border-l-[3px] border px-3 py-2', KIND[b.kind].cls)}>
-              <Badge tone={KIND[b.kind].badge} className="mb-1">{KIND[b.kind].label}</Badge>
+            <div key={i} className={cx('rounded-xl border-l-[3px] border px-3 py-2', (KIND[b.kind] ?? KIND.fact).cls)}>
+              <Badge tone={(KIND[b.kind] ?? KIND.fact).badge} className="mb-1">{(KIND[b.kind] ?? KIND.fact).label}</Badge>
               <p className="text-[12.8px] leading-relaxed text-t1">{b.text}</p>
             </div>
           ))}

@@ -342,7 +342,7 @@ export function cleanForSpeech(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/\|[^|\n]*\|/g, ' ')
-    .replace(/[*_#>~`]/g, '')
+    .replace(/[*_#>~`|]/g, '')
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
     .replace(/\s*[—–]\s*/g, ', ')
     .replace(/\s+/g, ' ')
