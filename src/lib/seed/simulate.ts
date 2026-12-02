@@ -717,12 +717,12 @@ function postSimulation(db: DB, R: ReturnType<typeof makeRng>) {
     { id: 'lg1', at: `${t}T09:40:12`, user: USERS.cfo, ip: '185.139.137.12', device: 'Chrome · macOS', result: 'success' },
     { id: 'lg2', at: `${t}T08:55:31`, user: USERS.acc, ip: '185.139.137.44', device: 'Chrome · Windows', result: 'success' },
     { id: 'lg3', at: `${t}T08:51:07`, user: USERS.acc, ip: '185.139.137.44', device: 'Chrome · Windows', result: '2fa' },
-    { id: 'lg4', at: '2026-09-22T23:14:50', user: 'noma’lum (admin@balans.uz)', ip: '91.203.44.19', device: 'curl/8.4', result: 'failed' },
-    { id: 'lg5', at: '2026-09-22T23:14:41', user: 'noma’lum (admin@balans.uz)', ip: '91.203.44.19', device: 'curl/8.4', result: 'failed' },
+    { id: 'lg4', at: '2026-09-22T23:14:50', user: 'noma’lum (admin@finexpert.uz)', ip: '91.203.44.19', device: 'curl/8.4', result: 'failed' },
+    { id: 'lg5', at: '2026-09-22T23:14:41', user: 'noma’lum (admin@finexpert.uz)', ip: '91.203.44.19', device: 'curl/8.4', result: 'failed' },
     { id: 'lg6', at: '2026-09-22T17:02:10', user: 'Jasur Rahimov', ip: '95.214.10.8', device: 'Firefox · Linux', result: 'success' },
     { id: 'lg7', at: '2026-09-22T09:12:33', user: 'Dilshod Usmonov', ip: '84.54.72.19', device: 'Safari · iPhone', result: 'success' },
   ];
-  db.schedules = [{ id: 'sc1', reportId: 'pnl', frequency: 'monthly', format: 'pdf', recipients: 'rustam@balans.uz, gulnora@balans.uz', createdAt: '2026-03-02' }, { id: 'sc2', reportId: 'ar_aging', frequency: 'weekly', format: 'xls', recipients: 'aziza@balans.uz', createdAt: '2026-05-11' }];
+  db.schedules = [{ id: 'sc1', reportId: 'pnl', frequency: 'monthly', format: 'pdf', recipients: 'rustam@finexpert.uz, gulnora@finexpert.uz', createdAt: '2026-03-02' }, { id: 'sc2', reportId: 'ar_aging', frequency: 'weekly', format: 'xls', recipients: 'aziza@finexpert.uz', createdAt: '2026-05-11' }];
 
   // ── Audit trail samples (most recent)
   const au = (at: string, user: string, role: Ctx['role'], action: string, module: DB['audit'][number]['module'], record: string, detail?: string) => db.audit.push({ id: nextId(db, 'au'), at, user, role, action, module, record, detail });

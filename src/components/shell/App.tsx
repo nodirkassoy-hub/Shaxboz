@@ -16,8 +16,9 @@ import { UpgradeGate } from '@/components/billing/UpgradeGate';
 import { TrialBar } from '@/components/billing/TrialBar';
 import { DEMO_ERROR_KEY } from '@/lib/demo/loader';
 import { ErrorBoundary } from './ErrorBoundary';
-import { DemoBar } from './DemoBar';
+
 import { SetupBanner } from '@/components/dash/SetupBanner';
+import { RobotFace } from '@/components/ai/RobotFace';
 
 // Lazy-loaded modules (code-splitting per module)
 const MODULES: Record<ModuleId, React.ComponentType> = {
@@ -63,7 +64,7 @@ function Boot({ slow }: { slow: boolean }) {
     <div className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-sm text-center">
         <div className="mx-auto anim-pop"><LogoMark size={52} /></div>
-        <div className="mt-4 text-[15px] font-semibold text-t1">BALANS AI</div>
+        <div className="mt-4 text-[15px] font-semibold text-t1">FINEXPERT</div>
         <div className="mt-1 text-[12.5px] text-t3">{slow ? 'Demo ma’lumotlar yuklanmoqda…' : 'Ish stoli tayyorlanmoqda…'}</div>
         <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-surface-3"><div className="skeleton h-full w-2/3" /></div>
         <div className="mt-6 space-y-2 opacity-60">
@@ -140,7 +141,6 @@ export function App() {
         <main className="mx-auto max-w-[1600px] px-3 pb-28 pt-4 sm:px-5 md:pb-10 lg:px-7" key={nav.module + (nav.tab || '') + (readOnly ? '-ro' : '')}>
           <TrialBar />
           <SetupBanner />
-          <DemoBar />
           <ErrorBoundary resetKey={nav.module + (nav.tab || '')} lang={lang}>
           <Suspense fallback={<PageSkeleton />}>
             {!roleAllowed ? (
@@ -158,8 +158,13 @@ export function App() {
       <GlobalSearch />
       {aiOpen && <Suspense fallback={null}><AiDrawer /></Suspense>}
       {!aiOpen && nav.module !== 'ai' && can(role, 'ai') && (
-        <button onClick={() => openAi()} className="anim-pop fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-2xl bg-gradient-to-br from-accent to-accent-2 py-3 pl-3.5 pr-4 text-[13px] font-semibold text-white shadow-[0_14px_40px_-10px_var(--accent)] transition hover:scale-[1.03] md:flex" aria-label="AI CFO">
-          <span className="relative grid h-7 w-7 place-items-center rounded-xl bg-white/15"><Sparkles className="h-4 w-4" /><span className="live-dot absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-300" /></span>AI CFO
+        <button onClick={() => openAi()} className="anim-pop fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-2xl border border-line bg-surface-solid py-2 pl-2 pr-4 text-[13px] font-semibold text-t1 shadow-pop transition hover:scale-[1.03] hover:border-accent/40 md:flex" aria-label="AI CFO — ovozli yordamchi">
+          <RobotFace mood="happy" size={34} />
+          <span className="flex flex-col items-start leading-tight">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-t3">Ovozli yordamchi</span>
+            <span className="text-[13px] font-semibold text-t1">AI CFO</span>
+          </span>
+          <span className="live-dot ml-0.5 h-2 w-2 rounded-full bg-pos" />
         </button>
       )}
       <UpgradeGate.Modal />

@@ -2,7 +2,7 @@ import { LandingPage } from '@/components/landing/LandingPage';
 import { landingStats } from '@/lib/marketing/stats';
 
 export const metadata = {
-  title: 'BALANS AI — buxgalteriya, savdo, ombor va AI CFO bitta tizimda',
+  title: 'FINEXPERT — buxgalteriya, savdo, ombor va AI CFO bitta tizimda',
   description:
     'O‘zbekiston bizneslari uchun AI bilan boshqariladigan yagona tizim: buxgalteriya, moliya, sotuv, xarid, ombor, ishlab chiqarish, HR, soliqlar va AI CFO. 30 kun bepul, bank kartasi talab qilinmaydi.',
   alternates: { canonical: '/' },

@@ -84,9 +84,9 @@ interface Store {
   closeGate: () => void;
 }
 
-const LS_LOG = 'balans.log.v4';
-const LS_REV = 'balans.rev.v1';
-const LS_PENDING = 'balans.pending.v1';
+const LS_LOG = 'finexpert.log.v5';
+const LS_REV = 'finexpert.rev.v1';
+const LS_PENDING = 'finexpert.pending.v1';
 
 /** Server bilan sinxronlash holati (UI'da ko‘rsatiladi). */
 export type SyncState = 'local' | 'saving' | 'saved' | 'offline' | 'conflict';
@@ -94,7 +94,7 @@ let syncState: SyncState = 'local';
 let syncRev = 0;
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
 let seenTypes = new Set<string>();
-const LS_PREF = 'balans.pref.v4';
+const LS_PREF = 'finexpert.pref.v5';
 
 /** Replay qilingan amallar uchun baza nusxasi (JSON klon — toza va tez). */
 /** Xatoni yagona joyda state'ga yozish (kod + xabar + diagnostika). */

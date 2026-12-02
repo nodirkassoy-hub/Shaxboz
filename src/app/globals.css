@@ -193,3 +193,38 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none } }
 .ring-glow { box-shadow: 0 0 0 1px var(--border), 0 30px 80px -40px color-mix(in oklab, var(--accent) 60%, transparent); }
+
+/* ─────────────────────────────────────────────────────────────
+   AI CFO ROBOT — emotsiya animatsiyalari
+   Har bir holat uchun silliq, yengil harakat (transform/opacity).
+   `prefers-reduced-motion` da barchasi o‘chadi (yuqoridagi qoida).
+   ───────────────────────────────────────────────────────────── */
+@keyframes robot-breathe { 0%, 100% { transform: translateY(0) scale(1) } 50% { transform: translateY(-1.5%) scale(1.012) } }
+@keyframes robot-listen { 0%, 100% { transform: rotate(-1.2deg) } 50% { transform: rotate(1.2deg) } }
+@keyframes robot-talk { 0%, 100% { transform: translateY(0) } 25% { transform: translateY(-1.8%) } 75% { transform: translateY(1%) } }
+@keyframes robot-think { 0%, 100% { transform: rotate(0) } 30% { transform: rotate(-4deg) } 70% { transform: rotate(3deg) } }
+@keyframes robot-explain { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.035) } }
+@keyframes robot-pop { 0% { transform: scale(.94) } 55% { transform: scale(1.05) } 100% { transform: scale(1) } }
+@keyframes robot-worry { 0%, 100% { transform: translateX(0) } 25% { transform: translateX(-1.2%) } 75% { transform: translateX(1.2%) } }
+@keyframes robot-celebrate { 0%, 100% { transform: translateY(0) rotate(-1.5deg) } 50% { transform: translateY(-3%) rotate(1.5deg) } }
+@keyframes robot-idle { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-1%) } }
+@keyframes robot-error { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-2%) } 40% { transform: translateX(2%) } 60% { transform: translateX(-1.4%) } 80% { transform: translateX(1%) } }
+@keyframes eq-bar { 0%, 100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); opacity: .75 } 50% { transform: translateY(-28%); opacity: 1 } }
+@keyframes twinkle { 0%, 100% { transform: scale(.85) rotate(0); opacity: .6 } 50% { transform: scale(1.15) rotate(18deg); opacity: 1 } }
+@keyframes mic-ring { 0% { transform: scale(.9); opacity: .55 } 70% { transform: scale(1.5); opacity: 0 } 100% { transform: scale(1.5); opacity: 0 } }
+
+.anim-breathe { animation: robot-breathe 4.2s ease-in-out infinite; }
+.anim-listen { animation: robot-listen 2.6s ease-in-out infinite; }
+.anim-talk { animation: robot-talk .55s ease-in-out infinite; }
+.anim-think { animation: robot-think 3.4s ease-in-out infinite; }
+.anim-explain { animation: robot-explain 1.8s ease-in-out infinite; }
+.anim-robot-pop { animation: robot-pop .5s cubic-bezier(.2,.8,.2,1) both; }
+.anim-worry { animation: robot-worry 2.2s ease-in-out infinite; }
+.anim-celebrate { animation: robot-celebrate 1.1s ease-in-out infinite; }
+.anim-idle { animation: robot-idle 5s ease-in-out infinite; }
+.anim-error { animation: robot-error .9s ease-in-out 2; }
+.anim-eq { animation: eq-bar .9s ease-in-out infinite; transform-origin: bottom; }
+.anim-float { animation: float-y 3s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+.mic-live::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid currentColor; animation: mic-ring 1.6s ease-out infinite; }

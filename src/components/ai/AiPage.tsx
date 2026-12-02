@@ -6,6 +6,7 @@ import { scopeOf, anomalies, duplicateBills, stockRows, arAging, cashForecast } 
 import { insightCards } from '@/lib/ai';
 import { Card, CardHeader, PageHeader, Badge, Button, Modal, Field, Input, Select, cx, Tabs, DemoTag, Money } from '@/components/ui';
 import { Chat, INSIGHT_META } from './Chat';
+import { RobotFace, RobotBadge } from './RobotFace';
 import RadarPage from './RadarPage';
 import { ShieldAlert } from 'lucide-react';
 import { ACC, CHART } from '@/lib/core/coa';
@@ -23,7 +24,7 @@ export default function AiPage() {
 
   return (
     <div>
-      <PageHeader title={<span className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white"><Sparkles className="h-5 w-5" /></span>AI CFO</span>}
+      <PageHeader title={<span className="flex items-center gap-2.5"><span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-surface-solid"><RobotFace mood={tab === 'chat' ? 'happy' : 'explaining'} size={38} /></span><span>AI CFO<RobotBadge /></span></span>}
         subtitle="Kompaniya ma’lumotlarini tushunadigan moliyaviy tahlilchi. Fakt, taxmin va tavsiya har doim ajratiladi."
         actions={<Tabs value={tab} onChange={setTab} tabs={[{ id: 'chat', label: 'Suhbat' }, { id: 'insights', label: 'Insightlar', count: cards.length }, { id: 'radar', label: 'Xato Radar', icon: <ShieldAlert className="h-3.5 w-3.5" /> }, { id: 'automation', label: 'Avtomatlashtirish' }]} />} />
 

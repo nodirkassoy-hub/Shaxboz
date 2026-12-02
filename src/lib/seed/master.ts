@@ -111,7 +111,7 @@ export const BOMS: Bom[] = [
 
 // ─── Employees
 const E = (id: string, code: string, name: string, companyId: string, branchId: string, department: string, position: string, salary: number, hired: string, costKind: Employee['costKind'], extra: Partial<Employee> = {}): Employee => ({
-  id, code, name, email: name.split(' ')[0].toLowerCase().replace(/[‘’']/g, '') + '@balans.uz', pinfl: `3${(parseInt(id.replace(/\D/g, '')) * 7919 + 12345678901).toString().slice(0, 13)}`,
+  id, code, name, email: name.split(' ')[0].toLowerCase().replace(/[‘’']/g, '') + '@finexpert.uz', pinfl: `3${(parseInt(id.replace(/\D/g, '')) * 7919 + 12345678901).toString().slice(0, 13)}`,
   companyId, branchId, department, position, salary, hired, status: 'active', phone: `+998 9${(parseInt(id.replace(/\D/g, '')) % 9) + 0} ${100 + parseInt(id.replace(/\D/g, '')) * 13} ${10 + (parseInt(id.replace(/\D/g, '')) * 7) % 89} ${10 + (parseInt(id.replace(/\D/g, '')) * 3) % 89}`,
   salaryHistory: [{ date: hired, amount: Math.round(salary * 0.8 / 100000) * 100000, reason: 'Ishga qabul' }, { date: '2026-01-01', amount: salary, reason: 'Yillik indeksatsiya' }], costKind, ...extra,
 });

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, Check, Minus, Sparkles, Users, Building2, ChevronDown, ShieldCheck, CreditCard, Landmark, Wallet } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/marketing/SiteChrome';
-import { PLANS, COMPARISON, FAQ as FAQS, VAT_RATE, TRIAL_DAYS, EXTRA_USER_PRICE, annualSaving, effectiveMonthly, priceOf, ANNUAL_FREE_MONTHS, splitVat, type Cycle } from '@/lib/config/pricing';
+import { PLANS, COMPARISON, FAQ as FAQS, VAT_RATE, TRIAL_DAYS, EXTRA_USER_PRICE, annualSaving, effectiveMonthly, priceOf, ANNUAL_FREE_MONTHS, splitVat, type Cycle, DISCOUNT_PERCENT, DISCOUNT_ENDS_AT, discountActive, listMonthly } from '@/lib/config/pricing';
 import { cx } from '@/components/ui';
 
 export default function PricingPage() {
@@ -18,6 +18,13 @@ export default function PricingPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-accent">Narxlar</p>
             <h1 className="mt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em] text-t1 sm:text-[42px]">Shaffof narxlar, yashirin to‘lovlarsiz</h1>
+            {discountActive() && (
+              <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-accent/40 bg-accent-soft px-4 py-2.5">
+                <span className="rounded-lg bg-accent px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">−{DISCOUNT_PERCENT}%</span>
+                <span className="text-[13px] font-semibold text-t1">Barcha tariflarga {DISCOUNT_PERCENT}% chegirma</span>
+                <span className="text-[12px] text-t2">· {DISCOUNT_ENDS_AT ? `${new Date(DISCOUNT_ENDS_AT).toLocaleDateString('ru-RU')} gacha` : 'muddat cheklanmagan'} · keyin asosiy narx</span>
+              </div>
+            )}
             <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-t2">
               Birinchi oy bepul ({TRIAL_DAYS} kun). Narxlar {VAT_RATE}% QQS bilan. Yillik to‘lovda {ANNUAL_FREE_MONTHS} oy bepul. Qo‘shimcha foydalanuvchi — {EXTRA_USER_PRICE.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m/oy.
             </p>
@@ -50,8 +57,16 @@ export default function PricingPage() {
                       <p className="text-[21px] font-extrabold text-t1">Kelishuv asosida</p>
                     ) : (
                       <>
-                        <p className="num text-[26px] font-extrabold leading-none tracking-[-0.02em] text-t1">{price.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')}</p>
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <p className="num text-[26px] font-extrabold leading-none tracking-[-0.02em] text-t1">{price.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')}</p>
+                          {discountActive() && listMonthly(p) !== null && (
+                            <p className="num text-[13px] font-semibold text-t3 line-through decoration-warn/70">{priceOf(p, cycle)!.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')}</p>
+                          )}
+                        </div>
                         <p className="mt-1 text-[11.5px] text-t3">so‘m / {cycle === 'annual' ? 'yil' : 'oy'} · QQS {split!.vat.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m ichida</p>
+                        {discountActive() && (
+                          <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-accent/15 px-2 py-0.5 text-[11px] font-bold text-accent">−{DISCOUNT_PERCENT}% chegirma · {DISCOUNT_ENDS_AT ? `${new Date(DISCOUNT_ENDS_AT).toLocaleDateString('ru-RU')} gacha` : 'doimiy'}</p>
+                        )}
                         {cycle === 'annual' ? (
                           <p className="mt-1 rounded-lg bg-pos/10 px-2 py-1 text-[11px] font-semibold text-pos">≈ {eff!.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m/oy · {annualSaving(p.monthly!).toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m tejaladi</p>
                         ) : (

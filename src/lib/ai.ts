@@ -351,7 +351,7 @@ export function ask(db: DB, s: Scope, cur: Currency, period: { from: string; to:
   if (!hit) {
     return {
       intent: 'unknown', title: 'Savolni aniqlashtiring', insight: 'insight',
-      blocks: [{ kind: 'fact', text: 'Men BALANS AI’dagi buxgalteriya va operatsion ma’lumotlarni tahlil qilaman: foyda, tushum, xarajatlar (kategoriya bo‘yicha), debitorlik, pul oqimi prognozi, mahsulot marjasi, ombor qoldiqlari, ta’minotchilar, ishlab chiqarish tannarxi va soliqlar.' }, { kind: 'recommendation', text: 'Masalan: “Sentyabrda marketingga qancha sarfladik?”, “Keyingi 60 kun cash flow qanday?”, “Qaysi mahsulotning marjasi past?”' }],
+      blocks: [{ kind: 'fact', text: 'Men FINEXPERT’dagi buxgalteriya va operatsion ma’lumotlarni tahlil qilaman: foyda, tushum, xarajatlar (kategoriya bo‘yicha), debitorlik, pul oqimi prognozi, mahsulot marjasi, ombor qoldiqlari, ta’minotchilar, ishlab chiqarish tannarxi va soliqlar.' }, { kind: 'recommendation', text: 'Masalan: “Sentyabrda marketingga qancha sarfladik?”, “Keyingi 60 kun cash flow qanday?”, “Qaysi mahsulotning marjasi past?”' }],
       actions: [{ label: 'Bu oy foydamiz qancha?', type: 'ask', prompt: 'Bu oy foydamiz qancha?' }, { label: 'Qaysi omborda mahsulot kam?', type: 'ask', prompt: 'Qaysi omborda mahsulot kam?' }], sources: [],
     };
   }

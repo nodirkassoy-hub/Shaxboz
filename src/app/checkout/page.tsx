@@ -6,7 +6,7 @@ import { ArrowRight, Check, CreditCard, Building2, ShieldCheck, Loader2, AlertCi
 import { SiteHeader, SiteFooter } from '@/components/marketing/SiteChrome';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
 import { PAYMENT_METHODS, type BillingInvoice, type PaymentMethod } from '@/lib/billing';
-import { PLANS, VAT_RATE, TRIAL_DAYS, planOf, priceOf, annualPrice, annualSaving, splitVat, type Cycle } from '@/lib/config/pricing';
+import { PLANS, VAT_RATE, TRIAL_DAYS, planOf, priceOf, annualPrice, annualSaving, splitVat, listMonthly, discountActive, DISCOUNT_PERCENT, DISCOUNT_ENDS_AT, type Cycle } from '@/lib/config/pricing';
 import { fmtDate } from '@/lib/core/dates';
 import { cx } from '@/components/ui';
 
@@ -121,6 +121,13 @@ function Checkout() {
                     ))}
                   </div>
                 </div>
+                {discountActive() && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-3 py-2 text-[11.5px]">
+                    <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">−{DISCOUNT_PERCENT}%</span>
+                    <span className="font-semibold text-t1">Chegirma avtomatik qo‘llanadi</span>
+                    <span className="text-t2">· {DISCOUNT_ENDS_AT ? `${DISCOUNT_ENDS_AT} gacha, keyin asosiy narx` : 'muddatsiz'}</span>
+                  </div>
+                )}
                 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {PLANS.map((p) => {
                     const price = priceOf(p, cycle);
@@ -129,7 +136,14 @@ function Checkout() {
                       <button key={p.id} onClick={() => setPlanId(p.id)} className={cx('rounded-2xl border p-3.5 text-left transition', active ? 'border-accent bg-accent-soft/40 ring-2 ring-accent/25' : 'border-line bg-surface-2 hover:border-line-strong')} aria-pressed={active}>
                         <span className="flex items-center justify-between"><span className="text-[11px] font-bold uppercase tracking-wider text-accent">{p.name}</span>{p.popular && <span className="rounded bg-accent px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">ommabop</span>}{active && <Check className="h-4 w-4 text-accent" />}</span>
                         <span className="mt-1 block min-h-[30px] text-[11.5px] leading-snug text-t3">{p.tagline}</span>
-                        <span className="num mt-1.5 block text-[17px] font-extrabold text-t1">{price === null ? 'Kelishuv' : `${price.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m`}<span className="text-[10.5px] font-medium text-t3">/{cycle === 'annual' ? 'yil' : 'oy'}</span></span>
+                        <span className="num mt-1.5 flex flex-wrap items-baseline gap-1.5 text-[17px] font-extrabold text-t1">
+                          {price === null ? 'Kelishuv' : <>
+                            {price.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')}
+                            {discountActive() && <span className="text-[11px] font-semibold text-t3 line-through">{annualPrice(listMonthly(p)!).toLocaleString('ru-RU').replace(/\u00a0/g, ' ')}</span>}
+                            <span className="text-[11px] font-medium text-t3">so‘m</span>
+                          </>}
+                          <span className="text-[10.5px] font-medium text-t3">/{cycle === 'annual' ? 'yil' : 'oy'}</span>
+                        </span>
                         {cycle === 'annual' && p.monthly && <span className="mt-0.5 block text-[10.5px] font-semibold text-pos">{annualSaving(p.monthly).toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so‘m tejash</span>}
                         <span className="mt-1 block text-[10.5px] text-t3">{p.limit.users === null ? 'Cheksiz foydalanuvchi' : `${p.limit.users} foydalanuvchi`} · AI: {p.limit.aiQuestions === null ? 'cheksiz' : `${p.limit.aiQuestions}/oy`}</span>
                       </button>
@@ -188,7 +202,7 @@ function Checkout() {
               {method === 'bank' && (
                 <div className="mt-3 rounded-2xl border border-line bg-surface-2 p-3 text-[11.5px] leading-relaxed text-t2">
                   <b className="text-t1">Bank o‘tkazmasi uchun rekvizitlar:</b><br />
-                  Qabul qiluvchi: BALANS AI MChJ · STIR 309 999 888 · MFO 00873 · X/r 2020 8000 1234 5678 9001<br />
+                  Qabul qiluvchi: FINEXPERT MChJ · STIR 309 999 888 · MFO 00873 · X/r 2020 8000 1234 5678 9001<br />
                   To‘lov maqsadi: {invoice.no} — {plan.name} tarifi. To‘lov tushgach tarif avtomatik faollashadi (test rejimida darhol).
                 </div>
               )}

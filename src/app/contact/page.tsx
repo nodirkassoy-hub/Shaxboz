@@ -72,7 +72,7 @@ function Contact() {
         <div className="rounded-2xl border border-line bg-surface-solid p-4">
           <h2 className="text-[13px] font-semibold text-t1">Bog‘lanish</h2>
           <ul className="mt-2 space-y-2.5 text-[12.5px]">
-            <li className="flex items-start gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><b className="block text-t1">Email</b><a href="mailto:hello@balans-ai.uz" className="text-t2 hover:text-t1">hello@balans-ai.uz</a></span></li>
+            <li className="flex items-start gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><b className="block text-t1">Email</b><a href="mailto:hello@finexpert.uz" className="text-t2 hover:text-t1">hello@finexpert.uz</a></span></li>
             <li className="flex items-start gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><b className="block text-t1">Telefon</b><a href="tel:+998712000000" className="text-t2 hover:text-t1">+998 71 200 00 00</a></span></li>
             <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><b className="block text-t1">Ofis</b><span className="text-t2">Toshkent sh., Yunusobod t., Amir Temur ko‘ch. 107B</span></span></li>
             <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><b className="block text-t1">Ish vaqti</b><span className="text-t2">Dushanba–Juma, 9:00–18:00</span></span></li>

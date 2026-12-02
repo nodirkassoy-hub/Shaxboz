@@ -1,5 +1,5 @@
 /**
- * EN tili lug‘ati (BALANS AI).
+ * EN tili lug‘ati (FINEXPERT).
  *
  * Qoidalar:
  *  • Kalitlar `namespace.key` ko‘rinishida (masalan `nav.sales`, `errors.load`).

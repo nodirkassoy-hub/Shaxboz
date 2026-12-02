@@ -10,4 +10,4 @@ cd /home/user/Shaxboz
   --alias:next/link=/home/user/Shaxboz/qa-lab/shim-link.tsx \
   --alias:next/navigation=/home/user/Shaxboz/qa-lab/shim-nav.ts \
   --define:process.env.NODE_ENV='"development"' --log-level=error
-NODE_PATH=/home/user/Shaxboz/node_modules node qa-lab/out.js "${@:2}"
+NODE_PATH=/home/user/Shaxboz/node_modules:/home/user/Shaxboz/qa-lab/node_modules node qa-lab/out.js "${@:2}"

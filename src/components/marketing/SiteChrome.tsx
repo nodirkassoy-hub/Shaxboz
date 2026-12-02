@@ -29,7 +29,7 @@ export function SiteHeader({ sticky = true }: { sticky?: boolean }) {
     <header className={cx('z-50 w-full', sticky && 'sticky top-0')}>
       <div className={cx('border-b transition-colors', scrolled ? 'border-line bg-[color-mix(in_oklab,var(--bg),transparent_12%)] backdrop-blur-xl' : 'border-transparent')}>
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="shrink-0" aria-label="BALANS AI — bosh sahifa"><Logo /></Link>
+          <Link href="/" className="shrink-0" aria-label="FINEXPERT — bosh sahifa"><Logo /></Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Asosiy menyu">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[13px] font-medium text-t2 transition hover:bg-surface-2 hover:text-t1">{l.label}</Link>
@@ -79,7 +79,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-[11.5px] text-t3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© {new Date().getFullYear()} BALANS AI. Barcha huquqlar himoyalangan.</p>
+          <p>© {new Date().getFullYear()} FINEXPERT. Barcha huquqlar himoyalangan.</p>
           <p>Demo ma’lumotlar. To‘lovlar test rejimida. {`QQS 12%`} narxga kiritilgan.</p>
         </div>
       </div>

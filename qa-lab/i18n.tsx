@@ -38,7 +38,7 @@ async function render(lang: string, module = 'accounting', tab?: string) {
     return new Response(fs.readFileSync('/home/user/Shaxboz/src/data/demo-factory.json'), { status: 200, headers: { 'content-type': 'application/json' } });
   };
   // Til saqlangan sozlamadan olinadi (init pref'ni o‘qiydi) — xuddi haqiqiy reload kabi
-  (globalThis as any).localStorage.setItem('balans.pref.v4', JSON.stringify({ lang }));
+  (globalThis as any).localStorage.setItem('finexpert.pref.v5', JSON.stringify({ lang }));
   useApp.setState({ status: 'idle', ready: false, orgType: null, lang: 'uz' as never, nav: { module: module as never, tab, params: {} } } as any);
   const el = w.document.createElement('div'); w.document.body.appendChild(el);
   const errs: string[] = []; const oe = console.error; console.error = (...a: any[]) => errs.push(a.map(String).join(' '));

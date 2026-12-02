@@ -1,7 +1,7 @@
 {
-  "name": "BALANS AI — biznesni boshqarish tizimi",
-  "short_name": "BALANS AI",
-  "description": "Buxgalteriya, savdo, ombor, ishlab chiqarish, HR, soliqlar va AI CFO bitta tizimda.",
+  "name": "FINEXPERT — Smart Finance. Intelligent Business.",
+  "short_name": "FINEXPERT",
+  "description": "FINEXPERT — O‘zbekiston bizneslari uchun aqlli ERP: buxgalteriya, moliya, sotuv, ombor, ishlab chiqarish va AI CFO.",
   "start_url": "/app",
   "display": "standalone",
   "background_color": "#070a12",

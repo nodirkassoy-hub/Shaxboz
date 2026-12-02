@@ -56,7 +56,7 @@ export default function Reports() {
   const { db, s } = useCtx(); const { nav, role, dispatch, filters, setFilters } = useApp();
   const reports = useReports();
   const [open, setOpen] = useState<string | null>(nav.params?.report || null); const [q, setQ] = useState(''); const [sched, setSched] = useState<string | null>(null);
-  const [sf, setSf] = useState({ frequency: 'monthly', format: 'pdf', recipients: 'gulnora@balans.uz' });
+  const [sf, setSf] = useState({ frequency: 'monthly', format: 'pdf', recipients: 'gulnora@finexpert.uz' });
   const r = reports.find((x) => x.id === open);
   if (r) return (
     <div>

@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ShieldCheck, Users, History, KeyRound, Plug, Building2, Monitor, LogIn, Check, X, Minus, Globe, Palette, RotateCcw, Lock, Smartphone } from 'lucide-react';
+import { ShieldCheck, Users, History, KeyRound, Plug, Building2, Monitor, LogIn, Check, X, Minus, Globe, Palette, RotateCcw, Lock, Smartphone, CreditCard, Volume2 } from 'lucide-react';
 import { useApp } from '@/lib/store';
 import { useCtx } from '@/components/dash/hooks';
 import { ROLES, PERMISSIONS, MODULE_IDS, PERM_LABELS, roleOf } from '@/lib/rbac';
@@ -11,18 +11,21 @@ import { PageHeader, Card, CardHeader, Tabs, Button, Badge, cx, Segmented, Selec
 import { DataTable } from '@/components/ui/DataTable';
 import { ExportButton } from '@/components/ui/Export';
 import { AlertRules } from './Notifications';
+import { SubscriptionSettings } from './SettingsBilling';
+import { OrganizationSettings } from './SettingsOrg';
+import { VoiceSection } from './SettingsVoice';
 import type { Perm, ModuleId, Lang } from '@/lib/types';
 
-type Tab = 'general' | 'roles' | 'audit' | 'security' | 'integrations' | 'alerts';
+type Tab = 'general' | 'org' | 'billing' | 'voice' | 'roles' | 'audit' | 'security' | 'integrations' | 'alerts';
 
 export default function Settings() {
   const nav = useApp((s) => s.nav);
   const [tab, setTab] = useState<Tab>((nav.tab as Tab) || 'general');
   return (
     <div>
-      <PageHeader title="Sozlamalar" crumbs={['Nazorat']} subtitle="Rollar va ruxsatlar, audit izi, xavfsizlik, integratsiyalar, ogohlantirishlar" />
-      <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[{ id: 'general', label: 'Umumiy', icon: <Palette className="h-3.5 w-3.5" /> }, { id: 'roles', label: 'Rollar va ruxsatlar', icon: <Users className="h-3.5 w-3.5" /> }, { id: 'audit', label: 'Audit jurnali', icon: <History className="h-3.5 w-3.5" /> }, { id: 'security', label: 'Xavfsizlik', icon: <ShieldCheck className="h-3.5 w-3.5" /> }, { id: 'integrations', label: 'Integratsiyalar', icon: <Plug className="h-3.5 w-3.5" /> }, { id: 'alerts', label: 'Ogohlantirishlar' }]} />
-      {tab === 'general' && <General />}{tab === 'roles' && <Roles />}{tab === 'audit' && <Audit />}{tab === 'security' && <Security />}{tab === 'integrations' && <Integrations />}{tab === 'alerts' && <div className="max-w-2xl"><AlertRules edit /></div>}
+      <PageHeader title="Sozlamalar" crumbs={['Nazorat']} subtitle="Kompaniya, obuna va tariflar, rollar, xavfsizlik, integratsiyalar, audit jurnali" />
+      <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[{ id: 'general', label: 'Umumiy', icon: <Palette className="h-3.5 w-3.5" /> }, { id: 'org', label: 'Tashkilot', icon: <Building2 className="h-3.5 w-3.5" /> }, { id: 'billing', label: 'Obuna va tariflar', icon: <CreditCard className="h-3.5 w-3.5" /> }, { id: 'voice', label: 'AI CFO ovozi', icon: <Volume2 className="h-3.5 w-3.5" /> }, { id: 'roles', label: 'Rollar va ruxsatlar', icon: <Users className="h-3.5 w-3.5" /> }, { id: 'audit', label: 'Audit jurnali', icon: <History className="h-3.5 w-3.5" /> }, { id: 'security', label: 'Xavfsizlik', icon: <ShieldCheck className="h-3.5 w-3.5" /> }, { id: 'integrations', label: 'Integratsiyalar', icon: <Plug className="h-3.5 w-3.5" /> }, { id: 'alerts', label: 'Ogohlantirishlar' }]} />
+      {tab === 'general' && <General />}{tab === 'billing' && <SubscriptionSettings />}{tab === 'org' && <OrganizationSettings />}{tab === 'voice' && <VoiceSection />}{tab === 'roles' && <Roles />}{tab === 'audit' && <Audit />}{tab === 'security' && <Security />}{tab === 'integrations' && <Integrations />}{tab === 'alerts' && <div className="max-w-2xl"><AlertRules edit /></div>}
     </div>
   );
 }
@@ -106,7 +109,7 @@ function Security() {
           ); })}
           <div className="rounded-xl border border-line p-3"><p className="mb-2 text-[13px] font-medium text-t1">Parolni o‘zgartirish</p><div className="space-y-2"><Input type="password" placeholder="Joriy parol" value={pw.cur} onChange={(e) => setPw({ ...pw, cur: e.target.value })} /><Input type="password" placeholder="Yangi parol (kamida 10 belgi)" value={pw.n1} onChange={(e) => setPw({ ...pw, n1: e.target.value })} /><div className="flex gap-1">{[0, 1, 2, 3].map((i) => <div key={i} className={cx('h-1 flex-1 rounded-full', i < strength ? (strength >= 3 ? 'bg-pos' : 'bg-warn') : 'bg-surface-3')} />)}</div><Input type="password" placeholder="Yangi parolni takrorlang" value={pw.n2} onChange={(e) => setPw({ ...pw, n2: e.target.value })} />
             <Button size="sm" variant="primary" disabled={!pw.cur || strength < 3 || pw.n1 !== pw.n2} onClick={() => { toast({ kind: 'info', title: 'Demo rejim', body: 'Autentifikatsiya serveri ulanmagan — parol saqlanmadi.' }); setPw({ cur: '', n1: '', n2: '' }); }}>Saqlash</Button></div></div>
-          <p className="text-[11px] text-t3">BALANS AI hech qanday xavfsizlik sertifikatiga (ISO 27001, SOC 2 va h.k.) ega ekanini da’vo qilmaydi.</p>
+          <p className="text-[11px] text-t3">FINEXPERT hech qanday xavfsizlik sertifikatiga (ISO 27001, SOC 2 va h.k.) ega ekanini da’vo qilmaydi.</p>
         </div>
       </Card>
       <div className="space-y-4">
