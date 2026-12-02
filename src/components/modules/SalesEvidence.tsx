@@ -16,11 +16,12 @@ import { useApp } from '@/lib/store';
 import { useCtx } from '@/components/dash/hooks';
 import { Button, Badge, Field, Input, Modal, cx } from '@/components/ui';
 import { byId } from '@/lib/db';
+import { uploadEvidencePhoto, dataUrlToBlob } from '@/lib/evidence';
 import { stageOf, STAGE_LABEL, needsLoadingEvidence, blockersFor, evidenceProgress } from '@/lib/shipment';
 import { can } from '@/lib/rbac';
 import type { SalesOrder } from '@/lib/types';
 
-interface Draft { name: string; type: string; size: number; dataUrl: string; source: 'camera' | 'file' }
+interface Draft { name: string; type: string; size: number; dataUrl: string; source: 'camera' | 'file'; url?: string; storage?: 'stored' | 'local'; storageError?: string }
 
 /** Rasmni brauzerda kichraytirish (1600px, JPEG 0.82) — 4 MB limitdan oshmasin. */
 async function shrink(file: File): Promise<Draft> {
@@ -73,9 +74,19 @@ export function LoadingEvidence({ so, onClose }: { so: SalesOrder; onClose: () =
     setBusy(true); setErr(null);
     try {
       const arr: Draft[] = [];
-      for (const f of Array.from(files).slice(0, 6)) arr.push({ ...(await shrink(f)), source });
-      const r = dispatch('ship.photo', { id: so.id, photos: arr }, { success: `${arr.length} ta foto dalilga qo‘shildi` });
+      // 1) Brauzerda kichraytirish (4 MB limit, 1600px)
+      const shrunk: Draft[] = [];
+      for (const f of Array.from(files).slice(0, 6)) shrunk.push({ ...(await shrink(f)), source });
+      // 2) Serverga yuklash — dalil qurilmaga bog‘liq bo‘lib qolmasin
+      let localOnly = 0;
+      for (const d of shrunk) {
+        const up = await uploadEvidencePhoto({ blob: dataUrlToBlob(d.dataUrl), name: d.name, orderNo: so.no, source });
+        if (up.storage === 'local') localOnly++;
+        arr.push({ ...d, url: up.url, storage: up.storage, storageError: up.storageError });
+      }
+      const r = dispatch('ship.photo', { id: so.id, photos: arr }, { success: `${arr.length} ta foto dalilga qo‘shildi${localOnly ? ' (mahalliy nusxa)' : ' — serverda saqlandi'}` });
       if (!r) setErr('Foto yuklanmadi — sabab yuqorida ko‘rsatilgan.');
+      else if (localOnly) setErr(`${localOnly} ta foto serverga yuborilmadi (sabab: ${arr.find((x) => x.storageError)?.storageError || 'noma’lum'}). Dalil shu qurilmada saqlandi.`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Foto o‘qilmadi');
     } finally { setBusy(false); }
@@ -175,15 +186,19 @@ export function LoadingEvidence({ so, onClose }: { so: SalesOrder; onClose: () =
         )}
         {ship?.photos.length ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {ship.photos.map((p) => (
-              <button key={p.id} onClick={() => setLightbox(p.dataUrl)} className="group relative overflow-hidden rounded-lg border border-line">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.dataUrl} alt={p.name} className="h-24 w-full object-cover transition group-hover:scale-105" />
-                <span className="absolute bottom-0 left-0 right-0 bg-black/60 px-1.5 py-0.5 text-left text-[9.5px] text-white">
-                  {p.source === 'camera' ? 'Kamera' : 'Fayl'} · {p.uploadedAt.slice(11, 16)}
-                </span>
-              </button>
-            ))}
+            {ship.photos.map((p) => {
+              const src = p.url || p.dataUrl;
+              return (
+                <button key={p.id} onClick={() => setLightbox(src)} className="group relative overflow-hidden rounded-lg border border-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={p.name} className="h-24 w-full object-cover transition group-hover:scale-105" />
+                  <span className="absolute bottom-0 left-0 right-0 flex items-center gap-1 bg-black/60 px-1.5 py-0.5 text-left text-[9.5px] text-white">
+                    {p.storage === 'stored' ? <span className="rounded bg-pos/90 px-1 text-[8.5px] font-bold text-white">SERVER</span> : <span className="rounded bg-warn/90 px-1 text-[8.5px] font-bold text-white">LOKAL</span>}
+                    {p.source === 'camera' ? 'Kamera' : 'Fayl'} · {p.uploadedAt.slice(11, 16)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         ) : (
           <div className="grid place-items-center rounded-lg border border-dashed border-line py-6 text-center">
@@ -286,7 +301,7 @@ export function LoadingEvidence({ so, onClose }: { so: SalesOrder; onClose: () =
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={lightbox} alt="Yuklash fotosi" className="max-h-[70vh] w-full rounded-xl object-contain" />
-            <p className="mt-2 text-[11px] text-t3">Bu foto buyurtma raqami, vaqt va foydalanuvchi bilan bog‘langan holda saqlanadi.</p>
+            <p className="mt-2 text-[11px] text-t3">Bu foto buyurtma raqami, vaqt va foydalanuvchi bilan bog‘langan holda saqlanadi. “SERVER” belgisi — foto serverda, istalgan qurilmada ochiladi; “LOKAL” — faqat shu brauzerda.</p>
           </div>
         )}
       </Modal>
