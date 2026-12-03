@@ -234,20 +234,10 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   50%  { transform: translate3d(0, -7px, 0) scale(1.012) }
   100% { transform: translate3d(0, 0, 0) scale(1) }
 }
-@keyframes mascot-surprised-kf {
-  0%   { transform: translate3d(0, 0, 0) scale(1) }
-  40%  { transform: translate3d(0, -8px, 0) scale(1.02) }
-  100% { transform: translate3d(0, 0, 0) scale(1) }
-}
 @keyframes mascot-warn-kf {
   0%, 100% { transform: translate3d(0, 0, 0) }
   30%      { transform: translate3d(-3px, 0, 0) }
   70%      { transform: translate3d(3px, 0, 0) }
-}
-@keyframes mascot-success-kf {
-  0%   { transform: translate3d(0, 0, 0) scale(1) }
-  50%  { transform: translate3d(0, -5px, 0) scale(1.01) }
-  100% { transform: translate3d(0, 0, 0) scale(1) }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -256,19 +246,17 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   .mascot-think     { animation: mascot-think-kf 3.6s ease-in-out infinite }
   .mascot-talk      { animation: mascot-talk-kf 0.62s ease-in-out infinite }
   .mascot-happy     { animation: mascot-happy-kf 2.6s ease-in-out infinite }
-  .mascot-surprised { animation: mascot-surprised-kf 0.9s ease-out 2 }
   .mascot-warn      { animation: mascot-warn-kf 2.6s ease-in-out infinite }
-  .mascot-success   { animation: mascot-success-kf 3.2s ease-in-out infinite }
 }
 
 /* Holat o‘tishi silliq bo‘lsin (animatsiya almashganda sakrash yo‘q) */
 .mascot-idle, .mascot-listen, .mascot-think, .mascot-talk,
-.mascot-happy, .mascot-surprised, .mascot-warn, .mascot-success {
+.mascot-happy, .mascot-warn, .mascot-confident, .mascot-error {
   backface-visibility: hidden;
 }
 
 /* ─────────────────────────────────────────────────────────────
-   EMOTSIYA HARAKATLARI — qo‘shimcha 5 holat
+   EMOTSIYA HARAKATLARI — qolgan ifodalar
    Hammasi `transform`/`opacity`: GPU, telefonda silliq.
    ───────────────────────────────────────────────────────────── */
 @keyframes mascot-curious-kf {
