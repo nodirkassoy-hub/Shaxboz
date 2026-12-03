@@ -459,23 +459,44 @@ function InsightsGrid({ onPick }: { onPick: (q: string) => void }) {
  * sekin "nafas oladi". Sof CSS: 60 ta element + animatsiya, JS yo‘q.
  */
 function WaveUnder({ amplitude, active }: { amplitude: number; active: boolean }) {
-  const bars = 42;
+  const bars = 46;
   const a = Math.max(0, Math.min(1, amplitude));
+  // Tirik to'lqin: har bir ustun o'z fazasida tebranadi. `active` bo'lmasa
+  // juda sekin "nafas oladi"; gapirganda amplituda bilan kuchli harakat.
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!active) { setT(0); return; }
+    let raf = 0;
+    let start = 0;
+    const loop = (ts: number) => {
+      if (!start) start = ts;
+      setT((ts - start) / 1000);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [active]);
+
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[13%] z-10 flex h-10 items-end justify-center gap-[2px] px-6">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[12%] z-10 flex h-12 items-center justify-center gap-[3px] px-5">
       {Array.from({ length: bars }, (_, i) => {
         const center = 1 - Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
-        const base = 0.16 + center * 0.55 + a * 0.85 * (0.35 + center * 0.65);
-        const h = Math.max(6, Math.min(38, base * 38));
+        const wave = active
+          ? Math.abs(Math.sin(t * 7 + i * 0.55)) * (0.45 + center * 0.55)
+          : Math.abs(Math.sin(i * 0.4)) * 0.18 + 0.06;
+        const h = Math.max(3, Math.min(40, (0.18 + wave * (0.55 + a * 0.9)) * 40));
         return (
           <span
             key={i}
-            className="w-[2px] rounded-full bg-gradient-to-t from-orange-600/40 to-orange-400"
+            className="w-[2.5px] rounded-full"
             style={{
               height: `${h}px`,
-              opacity: active ? 0.55 + center * 0.45 : 0.28 + center * 0.22,
-              transition: 'height 120ms ease-out, opacity 200ms',
-              animation: active ? `bux-wave 900ms ease-in-out ${i * 26}ms infinite alternate` : undefined,
+              background: active
+                ? 'linear-gradient(to top, rgba(255,77,46,.5), #FF8A1F, #FFC46B)'
+                : 'linear-gradient(to top, rgba(255,120,24,.25), rgba(255,138,31,.55))',
+              opacity: active ? 0.65 + center * 0.35 : 0.35,
+              boxShadow: active ? '0 0 6px rgba(255,138,31,.55)' : 'none',
+              transition: 'height 90ms linear, opacity 200ms',
             }}
           />
         );
