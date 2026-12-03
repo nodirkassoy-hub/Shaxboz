@@ -34,6 +34,12 @@ export interface BuxRobotProps {
   showLabel?: boolean;
   /** Past sifat (telefon) — piksel nisbati cheklanadi */
   lowPower?: boolean;
+  /** Nur (yorug‘lik hoshiyasi) kuchi 0..1. Kichik nusxada kamaytirish mumkin. */
+  glow?: number;
+  /** Kadr balandligi/kengligi nisbati (default 1.12) */
+  aspect?: number;
+  /** Holat yorlig‘ini ko‘rsatish */
+  label?: boolean;
 }
 
 /** WebGL bor-yo‘qligini bir marta tekshiramiz (har renderda emas). */
@@ -54,6 +60,7 @@ function detectWebGL(): boolean {
 
 export function BuxRobot({
   state, amplitude = 0, size = 420, className, onClick, showLabel = true, lowPower = false,
+  glow = 0.9, aspect = 1.12, label,
 }: BuxRobotProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sceneRef = useRef<RobotScene | null>(null);
@@ -144,8 +151,8 @@ export function BuxRobot({
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-0 rounded-full blur-3xl"
         style={{
-          background: 'radial-gradient(circle at 50% 48%, rgba(255,122,24,.42), rgba(255,77,46,.12) 45%, transparent 72%)',
-          opacity: 0.9,
+          background: `radial-gradient(circle at 50% 46%, rgba(255,122,24,${(0.46 * glow).toFixed(2)}), rgba(255,77,46,${(0.14 * glow).toFixed(2)}) 44%, transparent 70%)`,
+          opacity: glow,
         }}
       />
 
@@ -153,11 +160,11 @@ export function BuxRobot({
         ref={canvasRef}
         onClick={onClick}
         className={cx('relative block w-full touch-manipulation', onClick && 'cursor-pointer')}
-        style={{ aspectRatio: '1 / 1.12', height: 'auto' }}
+        style={{ aspectRatio: `1 / ${aspect}`, height: 'auto' }}
       />
 
       {/* Holat yorlig‘i */}
-      {showLabel && (
+      {(label ?? showLabel) && (
         <div className="relative mt-1 flex items-center gap-2 rounded-full border border-white/[.08] bg-black/40 px-3 py-1 backdrop-blur-xl">
           <span
             className="h-1.5 w-1.5 rounded-full"

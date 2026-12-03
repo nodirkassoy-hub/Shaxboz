@@ -144,12 +144,12 @@ function eyeGeo(state: RobotState3D): THREE.BufferGeometry {
     case 'thinking':
     case 'warning':
       // Tor, e’tiborli ko‘z — qisilgan yoy
-      return new THREE.TorusGeometry(0.072, 0.022, 10, 22, Math.PI * 0.9);
+      return new THREE.TorusGeometry(0.072, 0.023, 14, 32, Math.PI * 0.9);
     case 'surprised':
-      return new THREE.SphereGeometry(0.062, 20, 16);
+      return new THREE.SphereGeometry(0.064, 30, 24);
     default:
       // idle/listening/speaking/happy/success — reference yoy
-      return new THREE.TorusGeometry(0.092, 0.03, 12, 28, Math.PI);
+      return new THREE.TorusGeometry(0.092, 0.031, 16, 40, Math.PI);
   }
 }
 
@@ -165,7 +165,7 @@ export function createRobotScene(opts: RobotSceneOptions): RobotScene {
   let onTap: (() => void) | null = null;
 
   const renderer: RendererLike = opts.rendererOverride ?? new THREE.WebGLRenderer({
-    canvas, antialias: !lowPower, alpha: true,
+    canvas, antialias: true, alpha: true,
     powerPreference: lowPower ? 'low-power' : 'high-performance',
   });
   renderer.setClearColor(0x000000, 0);
@@ -173,7 +173,12 @@ export function createRobotScene(opts: RobotSceneOptions): RobotScene {
   renderer.toneMappingExposure = 1.25;
   if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  const dpr = () => Math.min(lowPower ? 1.4 : 2, typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1);
+  // Tiniqlik: piksel nisbati qurilma nisbatidan past bo'lmasin.
+  // Telefon (lowPower) 2.0 gacha, desktop 2.5 gacha — qirralar silliq chiqadi.
+  const dpr = () => {
+    const device = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+    return Math.min(lowPower ? 2.0 : 2.5, Math.max(lowPower ? 1.5 : 2, device));
+  };
 
   const scene = new THREE.Scene();
   const env = studioEnvironment(renderer);
@@ -217,13 +222,13 @@ export function createRobotScene(opts: RobotSceneOptions): RobotScene {
   robot.add(headGroup);
 
   // Bosh: keng sfera (reference: katta yumaloq bosh)
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, lowPower ? 30 : 56, lowPower ? 22 : 42), shellMat());
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, lowPower ? 44 : 72, lowPower ? 32 : 56), shellMat());
   head.scale.set(1.08, 1.0, 0.96);
   headGroup.add(head);
 
   // Yuz ekrani — bosh old qismidagi qora "shisha", biroz chiqib turadi
   const faceScreen = new THREE.Mesh(
-    new THREE.SphereGeometry(0.455, lowPower ? 28 : 52, lowPower ? 22 : 40, 0, Math.PI * 2, 0, Math.PI * 0.66),
+    new THREE.SphereGeometry(0.455, lowPower ? 40 : 64, lowPower ? 30 : 50, 0, Math.PI * 2, 0, Math.PI * 0.66),
     screenMat(),
   );
   faceScreen.position.set(0, -0.02, 0.10);
@@ -270,7 +275,7 @@ export function createRobotScene(opts: RobotSceneOptions): RobotScene {
 
   // Og‘iz — mayda yoy, gapirganda ochiladi
   const mouthMat = neon(STATE_COLORS[state].eye);
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 8, 22, Math.PI), mouthMat);
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.024, 14, 32, Math.PI), mouthMat);
   mouth.position.set(0, -0.15, 0.005);
   mouth.rotation.z = Math.PI;
   faceGroup.add(mouth);
