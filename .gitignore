@@ -9,3 +9,7 @@ next-env.d.ts
 .data/
 .qa/
 qa-lab/
+
+# Robot render (vaqtinchalik natijalar)
+.render/
+robot-preview.png

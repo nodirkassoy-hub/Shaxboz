@@ -8,6 +8,7 @@ import { cx, Badge, Delta, Button, Modal } from '@/components/ui';
 import { useT } from '@/lib/i18n';
 import { roleOf } from '@/lib/rbac';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
+import { BuxRobot, type BuxState } from './BuxRobot';
 import { RobotFace, RobotAvatar, type RobotMood } from './RobotFace';
 import { VoiceSettings } from './VoiceSettings';
 import { useVoice } from '@/lib/voice';
@@ -47,6 +48,16 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
   const [introAnswered, setIntroAnswered] = useState(false);
 
   const lastAnswer = useMemo(() => [...msgs].reverse().find((m) => m.answer)?.answer ?? null, [msgs]);
+  /**
+   * 3D robot holati — `RobotMood` (10 xil) dan `BuxState` (8 xil, 3D sahna)
+   * ga o‘girish. 3D robot drawer’ning yuqori qismida ko‘rinadi.
+   */
+  const bux = (m: RobotMood): BuxState =>
+    m === 'listening' || m === 'speaking' || m === 'thinking' ? m
+      : m === 'error' || m === 'concerned' ? 'warning'
+        : m === 'celebrating' || m === 'happy' ? 'happy'
+          : m === 'surprised' ? 'surprised'
+            : 'idle';
   /** Robotning joriy emotsiyasi — holat va oxirgi javob mazmunidan. */
   const mood: RobotMood = voice.listening
     ? 'listening'
@@ -145,6 +156,36 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4">
+        {/*
+          HAQIQIY 3D ROBOT — drawer ichida ham ko‘rinadi.
+          Balandlik telefonda ixcham (36vh), katta ekranda 40vh, shunda
+          suhbat va savollar pastda qoladi. `lowPower` telefonda.
+        */}
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070707]">
+          <div className="mx-auto w-full max-w-[320px]">
+            <BuxRobot
+              state={introAnswered ? bux(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')}
+              amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
+              size={320}
+              aspect={1.06}
+              glow={0.85}
+              label={false}
+              className="mx-auto !w-full !max-w-[320px]"
+              onClick={voice.sttEngine === 'none' ? undefined : askByVoice}
+            />
+          </div>
+          {/* Holat satri — "AI CFO faol" uslubida */}
+          <div className="absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-xl border border-white/[.08] bg-black/55 px-2.5 py-1.5 backdrop-blur-md">
+            <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full',
+              bux(mood) === 'warning' ? 'bg-red-400' : bux(mood) === 'success' || bux(mood) === 'happy' ? 'bg-emerald-400' : 'bg-orange-400',
+              (voice.listening || voice.speaking || thinking) && 'animate-pulse')} />
+            <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-white/75">
+              {voice.listening ? 'Sizni tinglayapman…' : voice.speaking ? 'Javob beryapman…' : thinking ? 'Tahlil qilyapman…' : 'AI CFO faol — savol bering'}
+            </span>
+            <span className="text-[9.5px] uppercase tracking-wider text-white/30">3D</span>
+          </div>
+        </div>
+
         {/* Robot salomlashuvi — ovozli suhbat shu yerdan boshlanadi */}
         <div className="flex gap-3">
           <div className="flex flex-col items-center gap-1">
