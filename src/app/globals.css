@@ -234,20 +234,10 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   50%  { transform: translate3d(0, -7px, 0) scale(1.012) }
   100% { transform: translate3d(0, 0, 0) scale(1) }
 }
-@keyframes mascot-surprised-kf {
-  0%   { transform: translate3d(0, 0, 0) scale(1) }
-  40%  { transform: translate3d(0, -8px, 0) scale(1.02) }
-  100% { transform: translate3d(0, 0, 0) scale(1) }
-}
 @keyframes mascot-warn-kf {
   0%, 100% { transform: translate3d(0, 0, 0) }
   30%      { transform: translate3d(-3px, 0, 0) }
   70%      { transform: translate3d(3px, 0, 0) }
-}
-@keyframes mascot-success-kf {
-  0%   { transform: translate3d(0, 0, 0) scale(1) }
-  50%  { transform: translate3d(0, -5px, 0) scale(1.01) }
-  100% { transform: translate3d(0, 0, 0) scale(1) }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -256,13 +246,77 @@ select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   .mascot-think     { animation: mascot-think-kf 3.6s ease-in-out infinite }
   .mascot-talk      { animation: mascot-talk-kf 0.62s ease-in-out infinite }
   .mascot-happy     { animation: mascot-happy-kf 2.6s ease-in-out infinite }
-  .mascot-surprised { animation: mascot-surprised-kf 0.9s ease-out 2 }
   .mascot-warn      { animation: mascot-warn-kf 2.6s ease-in-out infinite }
-  .mascot-success   { animation: mascot-success-kf 3.2s ease-in-out infinite }
 }
 
 /* Holat o‘tishi silliq bo‘lsin (animatsiya almashganda sakrash yo‘q) */
 .mascot-idle, .mascot-listen, .mascot-think, .mascot-talk,
-.mascot-happy, .mascot-surprised, .mascot-warn, .mascot-success {
+.mascot-happy, .mascot-warn, .mascot-confident, .mascot-error {
   backface-visibility: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   EMOTSIYA HARAKATLARI — qolgan ifodalar
+   Hammasi `transform`/`opacity`: GPU, telefonda silliq.
+   ───────────────────────────────────────────────────────────── */
+@keyframes mascot-curious-kf {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) }
+  40%  { transform: translate3d(-5px, -4px, 0) rotate(-2.4deg) }
+  75%  { transform: translate3d(3px, -2px, 0) rotate(1.4deg) }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) }
+}
+@keyframes mascot-confident-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) }
+  50%      { transform: translate3d(0, -4px, 0) scale(1.008) }
+}
+@keyframes mascot-sleepy-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) }
+  50%      { transform: translate3d(0, 5px, 0) scale(0.994) }
+}
+@keyframes mascot-excited-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) }
+  30%      { transform: translate3d(0, -10px, 0) scale(1.016) }
+  65%      { transform: translate3d(0, -3px, 0) scale(1.006) }
+}
+@keyframes mascot-love-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg) }
+  50%      { transform: translate3d(0, -6px, 0) scale(1.01) rotate(-1.2deg) }
+}
+@keyframes mascot-shy-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) }
+  50%      { transform: translate3d(0, 3px, 0) rotate(1.6deg) }
+}
+@keyframes mascot-error-kf {
+  0%, 100% { transform: translate3d(0, 0, 0) }
+  20%      { transform: translate3d(-3px, 0, 0) }
+  45%      { transform: translate3d(3px, 0, 0) }
+  70%      { transform: translate3d(-2px, 0, 0) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-curious   { animation: mascot-curious-kf 3.2s ease-in-out infinite }
+  .mascot-confident { animation: mascot-confident-kf 3.6s ease-in-out infinite }
+  .mascot-sleepy    { animation: mascot-sleepy-kf 6.2s ease-in-out infinite }
+  .mascot-excited   { animation: mascot-excited-kf 0.9s ease-out 2 }
+  .mascot-love      { animation: mascot-love-kf 2.8s ease-in-out infinite }
+  .mascot-shy       { animation: mascot-shy-kf 3.4s ease-in-out infinite }
+  .mascot-error     { animation: mascot-error-kf 2.4s ease-in-out infinite }
+}
+
+/* Yuz qatlami — ko‘zlar yumshoq "nafas oladi" */
+@keyframes bux-face-breath {
+  0%, 100% { opacity: 1 }
+  50%      { opacity: .92 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bux-face-anim { animation: bux-face-breath 4.2s ease-in-out infinite }
+}
+
+/* Fikrlash nuqtalari */
+@keyframes bux-think-dot-kf {
+  0%, 100% { opacity: .3; transform: translateY(0) }
+  50%      { opacity: 1; transform: translateY(-5px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bux-think-dot { animation: bux-think-dot-kf 1.1s ease-in-out infinite }
 }

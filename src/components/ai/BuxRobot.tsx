@@ -8,16 +8,22 @@
  * robot ustidagi yorug‘lik qo‘shmaydi: faqat rasm, original nisbatda,
  * `object-fit: contain` bilan.
  *
- * Holatlar (idle · listening · thinking · speaking · happy · surprised ·
- * warning · success) faqat **mayin transformatsiya** orqali ko‘rsatiladi:
+ * **10 TA YUZ IFODASI** (`BuxFace` — asl visor geometriyasida chiziladi):
+ *   happy · confused · speaking · confident · sleepy · excited · thinking ·
+ *   love · warning · shy  (+ listening · error · idle)
  *
- *   idle      — sekin nafas (4.6s), deyarli sezilmaydigan suzish
- *   listening — bir oz yaqinlashadi va yengil tebranadi (mikrofonga diqqat)
+ * Har bir ifoda uchun **o‘z animatsiyasi** bor (`mascot-*` sinflari):
+ *
+ *   idle      — sekin nafas, deyarli sezilmaydigan suzish
+ *   listening — bir oz yaqinlashadi va yengil tebranadi
  *   thinking  — sekin chapga-o‘ngga egilish
  *   speaking  — ovoz balandligiga (`amplitude`) mos tebranish
- *   happy     — quvnoq, kichik sakrash (yumshoq)
+ *   happy     — yumshoq ko‘tarilish
  *   warning   — qisqa, xushmuomala silkinish
- *   success   — barqaror ko‘tarilish
+ *   … va h.k. Aylanish/sakrash/miltillash yo‘q.
+ *
+ * Rasm o‘zgarmaydi: ifodalar **faqat visor ustiga** chiziladi, keyin
+ * asl ko‘zlar to‘sish qatlami bilan yopiladi (qarang: `BuxFace.tsx`).
  *
  * Rasm yuklanmasa — **boshqa robot chizilmaydi** (bu taqiqlangan): o‘rniga
  * brend belgisi `B` va qisqa izoh ko‘rsatiladi, AI CFO funksiyasi esa
@@ -26,20 +32,17 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '@/components/ui';
+import { BuxFace } from './BuxFace';
+import { EMOTION_COLOR, EMOTION_LABEL, EMOTION_MOTION, type Emotion } from './emotion';
 
-/** Maskot holatlari — 8 xil, har biri o‘z harakati va yorlig‘i bilan. */
-export type BuxState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'happy' | 'surprised' | 'warning' | 'success';
+/**
+ * Maskot holati — endi **emotsiya** bilan bir xil.
+ * Eski `BuxState` nomi saqlanadi (boshqa modullar ishlatadi), lekin
+ * qiymatlar to‘liq emotsiya ro‘yxati.
+ */
+export type BuxState = Emotion;
 
-export const BUX_LABEL: Record<BuxState, string> = {
-  idle: 'Tayyor',
-  listening: 'Sizni tinglayapman…',
-  thinking: 'Ma’lumotlarni tahlil qilyapman…',
-  speaking: 'Javob beryapman…',
-  happy: 'Ajoyib natija!',
-  surprised: 'Qiziq natija!',
-  warning: 'Diqqat — moliyaviy xavf',
-  success: 'Yaxshi o‘sish bor',
-};
+export const BUX_LABEL: Record<BuxState, string> = EMOTION_LABEL;
 
 export interface BuxRobotProps {
   state: BuxState;
@@ -86,17 +89,25 @@ const HEAD_ZOOM = HEAD.imgW / HEAD.w;            // 1.187 — rasm necha marta k
 const HEAD_LEFT = (-HEAD.x / HEAD.w) * 100;      // -1.16%
 const HEAD_TOP = (-HEAD.y / HEAD.w) * 100;       // -1.30% (kenglikka nisbatan)
 
-/** Holat → CSS animatsiya sinfi (globals.css dagi `mascot-*`). */
-const MOTION: Record<BuxState, string> = {
+/** Emotsiya → CSS animatsiya sinfi (globals.css dagi `mascot-*`). */
+const MOTION_CLASS: Record<Emotion, string> = {
   idle: 'mascot-idle',
   listening: 'mascot-listen',
   thinking: 'mascot-think',
   speaking: 'mascot-talk',
   happy: 'mascot-happy',
-  surprised: 'mascot-surprised',
   warning: 'mascot-warn',
-  success: 'mascot-success',
+  confused: 'mascot-curious',
+  confident: 'mascot-confident',
+  sleepy: 'mascot-sleepy',
+  excited: 'mascot-excited',
+  love: 'mascot-love',
+  shy: 'mascot-shy',
+  error: 'mascot-error',
 };
+
+/** Emotsiya → harakat turi (yorug‘lik rangi va tezligi uchun). */
+const motion = (e: Emotion) => EMOTION_MOTION[e];
 
 export function BuxRobot({
   state, amplitude = 0, size = 420, className, onClick, showLabel = true,
@@ -186,42 +197,53 @@ export function BuxRobot({
           />
         )}
 
-        <picture>
-          <source srcSet="/buxai/robot.webp" type="image/webp" />
-          <img
-            ref={imgRef}
-            src="/buxai/robot.png"
-            alt=""
-            aria-hidden
-            width={819}
-            height={1292}
-            draggable={false}
-            decoding="async"
-            // Birinchi ekranda ko‘rinadigan asosiy maskot — erta yuklanadi
-            loading="eager"
-            fetchPriority="high"
-            onLoad={() => setLoaded(true)}
-            onError={() => setFailed(true)}
-            className={cx(
-              'absolute transition-opacity duration-500',
-              small ? 'h-auto max-w-none' : 'inset-0 h-full w-full object-contain',
-              loaded ? 'opacity-100' : 'opacity-0',
-              onClick && 'cursor-pointer',
-              !small && !reduced && MOTION[state],
-            )}
-            style={small ? {
-              // Avatar: boshga yaqinlashtirilgan (rasmning faqat bosh qismi)
-              width: `${(HEAD_ZOOM * 100).toFixed(2)}%`,
-              left: `${HEAD_LEFT.toFixed(2)}%`,
-              top: `${HEAD_TOP.toFixed(2)}%`,
-            } : {
-              // Gapirganda tebranish kuchi ovoz balandligiga bog‘lanadi
-              ['--mascot-amp' as string]: amp.toFixed(3),
-              transformOrigin: '50% 88%',
-              willChange: 'transform',
-            }}
-          />
-        </picture>
+        {/*
+          Rasm va yuz — **bitta o‘ramda**. Shuning uchun yuz ifodasi rasm
+          bilan bir xil masshtabda, bir xil `object-contain` qoidasida
+          chiziladi: hech qachon siljimaydi yoki cho‘zilmaydi.
+        */}
+        <div
+          className={cx('absolute transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0',
+            small ? 'left-0 top-0' : 'inset-0')}
+          style={small ? {
+            width: `${(HEAD_ZOOM * 100).toFixed(2)}%`,
+            left: `${HEAD_LEFT.toFixed(2)}%`,
+            top: `${HEAD_TOP.toFixed(2)}%`,
+            aspectRatio: '819 / 1292',
+          } : { inset: 0 }}
+        >
+          <picture>
+            <source srcSet="/buxai/robot.webp" type="image/webp" />
+            <img
+              ref={imgRef}
+              src="/buxai/robot.png"
+              alt=""
+              aria-hidden
+              width={819}
+              height={1292}
+              draggable={false}
+              decoding="async"
+              loading="eager"
+              fetchPriority="high"
+              onLoad={() => setLoaded(true)}
+              onError={() => setFailed(true)}
+              className={cx(
+                'absolute inset-0 h-full w-full',
+                small ? 'object-cover object-top' : 'object-contain',
+                onClick && 'cursor-pointer',
+                !reduced && MOTION_CLASS[state],
+              )}
+              style={{
+                ['--mascot-amp' as string]: amp.toFixed(3),
+                transformOrigin: '50% 88%',
+                willChange: 'transform',
+              }}
+            />
+          </picture>
+
+          {/* YUZ QATLAMI — 10 ta ifoda, asl visor ustida */}
+          <BuxFace emotion={state} amplitude={amp} still={reduced} />
+        </div>
 
         {/* Yuklanish indikatori — rasm kelguncha bo‘sh joy ko‘rinmaydi */}
         {!loaded && (
@@ -235,7 +257,7 @@ export function BuxRobot({
         <div className="relative mt-1 flex items-center gap-2 rounded-full border border-white/[.08] bg-black/40 px-3 py-1 backdrop-blur-xl">
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ background: state === 'warning' ? '#FF4D2E' : state === 'success' ? '#2FE0A0' : state === 'thinking' ? '#9C7BFF' : '#FF7900' }}
+            style={{ background: EMOTION_COLOR[state] }}
           />
           <span className="text-[11px] font-medium text-white/60" data-bux-label>{BUX_LABEL[state]}</span>
         </div>
