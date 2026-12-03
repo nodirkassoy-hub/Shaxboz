@@ -18,7 +18,7 @@ import { DEMO_ERROR_KEY } from '@/lib/demo/loader';
 import { ErrorBoundary } from './ErrorBoundary';
 
 import { SetupBanner } from '@/components/dash/SetupBanner';
-import { RobotFace } from '@/components/ai/RobotFace';
+import { BuxRobot } from '@/components/ai/BuxRobot';
 
 // Lazy-loaded modules (code-splitting per module)
 const MODULES: Record<ModuleId, React.ComponentType> = {
@@ -159,7 +159,7 @@ export function App() {
       {aiOpen && <Suspense fallback={null}><AiDrawer /></Suspense>}
       {!aiOpen && nav.module !== 'ai' && can(role, 'ai') && (
         <button onClick={() => openAi()} className="anim-pop fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-2xl border border-line bg-surface-solid py-2 pl-2 pr-4 text-[13px] font-semibold text-t1 shadow-pop transition hover:scale-[1.03] hover:border-accent/40 md:flex" aria-label="AI CFO — ovozli yordamchi">
-          <RobotFace mood="happy" size={34} />
+          <BuxRobot state="idle" size={30} showLabel={false} glow={0} />
           <span className="flex flex-col items-start leading-tight">
             <span className="text-[10px] font-medium uppercase tracking-wider text-t3">Ovozli yordamchi</span>
             <span className="text-[13px] font-semibold text-t1">AI CFO</span>

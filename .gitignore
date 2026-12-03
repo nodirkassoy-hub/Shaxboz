@@ -10,6 +10,6 @@ next-env.d.ts
 .qa/
 qa-lab/
 
-# Robot render (vaqtinchalik natijalar)
+# Robot render (vaqtinchalik natijalar) — endi maskot rasm asosida
 .render/
 robot-preview.png

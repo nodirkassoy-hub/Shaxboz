@@ -1,170 +1,237 @@
 'use client';
 /**
  * ─────────────────────────────────────────────────────────────────────
- * BUXAI — HAQIQIY 3D ROBOT (three.js) + SVG zaxira
+ * BUXAI — RASMGA ASOSLANGAN MASKOT
  *
- * `createRobotScene` (src/lib/ai/robot3d.ts) WebGL sahnasini quradi va
- * `canvas` ustida ishlaydi. Bu komponent:
- *   • WebGL mavjudligini tekshiradi (telefon/brauzer cheklovlari);
- *   • saytdan chiqib ketilganda sahnani **to‘liq yo‘q qiladi** (xotira);
- *   • oyna o‘lchami o‘zgarganda qayta o‘lchaydi;
- *   • WebGL ishlamasa — oldingi SVG robotga tushadi (funksiya yo‘qolmaydi).
+ * Yagona rasmiy maskot — `public/buxai/robot.webp` (zaxira: `.png`).
+ * Komponent **hech qanday** qo‘shimcha halqa, poydevor, platforma yoki
+ * robot ustidagi yorug‘lik qo‘shmaydi: faqat rasm, original nisbatda,
+ * `object-fit: contain` bilan.
  *
- * Holatlar: idle · listening · thinking · speaking · happy · surprised ·
- * warning · success. Har bir holat ko‘z shakli, rang va harakatni o‘zgartiradi.
+ * Holatlar (idle · listening · thinking · speaking · happy · surprised ·
+ * warning · success) faqat **mayin transformatsiya** orqali ko‘rsatiladi:
+ *
+ *   idle      — sekin nafas (4.6s), deyarli sezilmaydigan suzish
+ *   listening — bir oz yaqinlashadi va yengil tebranadi (mikrofonga diqqat)
+ *   thinking  — sekin chapga-o‘ngga egilish
+ *   speaking  — ovoz balandligiga (`amplitude`) mos tebranish
+ *   happy     — quvnoq, kichik sakrash (yumshoq)
+ *   warning   — qisqa, xushmuomala silkinish
+ *   success   — barqaror ko‘tarilish
+ *
+ * Rasm yuklanmasa — **boshqa robot chizilmaydi** (bu taqiqlangan): o‘rniga
+ * brend belgisi `B` va qisqa izoh ko‘rsatiladi, AI CFO funksiyasi esa
+ * to‘liq ishlashda davom etadi.
  * ─────────────────────────────────────────────────────────────────────
  */
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '@/components/ui';
-import { createRobotScene, type RobotScene, type RobotState3D } from '@/lib/ai/robot3d';
-import { BuxRobotSvg, BUX_LABEL, type BuxStateSvg } from './BuxRobotSvg';
 
-export type BuxState = RobotState3D;
-export { BUX_LABEL };
+/** Maskot holatlari — 8 xil, har biri o‘z harakati va yorlig‘i bilan. */
+export type BuxState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'happy' | 'surprised' | 'warning' | 'success';
+
+export const BUX_LABEL: Record<BuxState, string> = {
+  idle: 'Tayyor',
+  listening: 'Sizni tinglayapman…',
+  thinking: 'Ma’lumotlarni tahlil qilyapman…',
+  speaking: 'Javob beryapman…',
+  happy: 'Ajoyib natija!',
+  surprised: 'Qiziq natija!',
+  warning: 'Diqqat — moliyaviy xavf',
+  success: 'Yaxshi o‘sish bor',
+};
 
 export interface BuxRobotProps {
   state: BuxState;
-  /** Gapirish/mikrofon balandligi 0..1 */
+  /** Gapirish/mikrofon balandligi 0..1 — tebranish kuchini belgilaydi */
   amplitude?: number;
+  /** Maksimal kenglik (px). Balandlik nisbatdan kelib chiqadi. */
   size?: number;
   className?: string;
   /** Robotga bosilganda (mikrofon) */
   onClick?: () => void;
-  /** Holat matni ko‘rsatilsinmi */
-  showLabel?: boolean;
-  /** Past sifat (telefon) — piksel nisbati cheklanadi */
-  lowPower?: boolean;
-  /** Nur (yorug‘lik hoshiyasi) kuchi 0..1. Kichik nusxada kamaytirish mumkin. */
-  glow?: number;
-  /** Kadr balandligi/kengligi nisbati (default 1.12) */
-  aspect?: number;
   /** Holat yorlig‘ini ko‘rsatish */
+  showLabel?: boolean;
+  /**
+   * Rasm ostidagi juda mayin yorug‘lik kuchi 0..1. `0` — butunlay o‘chiq.
+   * Bu **robot ustidagi** nur emas: faqat orqa fonda turgan yumshoq dog‘,
+   * rasmning o‘zi hech qanday filtr/nur olmaydi.
+   */
+  glow?: number;
+  /** Rasm kengligi/balandligi nisbati (default: haqiqiy rasm nisbati) */
+  aspect?: number;
+  /** Holat yorlig‘ini majburan ko‘rsatish/yashirish */
   label?: boolean;
+  /**
+   * Maksimal balandlik (vh). Rasm baland (nisbat 0.63) — telefonda ekranni
+   * to‘ldirib yubormasligi uchun balandlik cheklanadi. `object-fit: contain`
+   * tufayli robot **hech qachon** kesilmaydi, faqat kichrayadi.
+   */
+  maxVh?: number;
 }
 
-/** WebGL bor-yo‘qligini bir marta tekshiramiz (har renderda emas). */
-function detectWebGL(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const c = document.createElement('canvas');
-    const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
-    if (!gl) return false;
-    // Ba’zi brauzerlar kontekst beradi, lekin darhol yo‘qotadi
-    const lose = (gl as WebGLRenderingContext).getExtension?.('WEBGL_lose_context');
-    lose?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
+/** Rasmning haqiqiy nisbati (819×1292) — `object-fit` cho‘zmasligi uchun. */
+const IMG_ASPECT = 1292 / 819;
+
+/**
+ * Kichik nusxalar (avatar, 72px gacha) uchun rasmdan faqat **bosh** qismi
+ * ko‘rsatiladi: butun tanani 32px ga siqqanda yuz o‘qilmay qoladi. Rasmdagi
+ * bosh o‘lchamlari: x 8…698 (kenglik 690), y 9…600 (balandlik 591).
+ * Shu bilan avatar ham o‘sha rasmiy maskotning yuzi bo‘lib qoladi — boshqa
+ * robot chizilmaydi.
+ */
+const HEAD = { w: 690, h: 591, x: 8, y: 9, imgW: 819, imgH: 1292 } as const;
+const HEAD_ASPECT = HEAD.w / HEAD.h;             // 1.167 — avatar o‘rami
+const HEAD_ZOOM = HEAD.imgW / HEAD.w;            // 1.187 — rasm necha marta kattalashtiriladi
+const HEAD_LEFT = (-HEAD.x / HEAD.w) * 100;      // -1.16%
+const HEAD_TOP = (-HEAD.y / HEAD.w) * 100;       // -1.30% (kenglikka nisbatan)
+
+/** Holat → CSS animatsiya sinfi (globals.css dagi `mascot-*`). */
+const MOTION: Record<BuxState, string> = {
+  idle: 'mascot-idle',
+  listening: 'mascot-listen',
+  thinking: 'mascot-think',
+  speaking: 'mascot-talk',
+  happy: 'mascot-happy',
+  surprised: 'mascot-surprised',
+  warning: 'mascot-warn',
+  success: 'mascot-success',
+};
 
 export function BuxRobot({
-  state, amplitude = 0, size = 420, className, onClick, showLabel = true, lowPower = false,
-  glow = 0.9, aspect = 1.12, label,
+  state, amplitude = 0, size = 420, className, onClick, showLabel = true,
+  glow = 0.5, aspect = IMG_ASPECT, label, maxVh = 78,
 }: BuxRobotProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const sceneRef = useRef<RobotScene | null>(null);
-  const [webgl, setWebgl] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
-  const [prefersReduced, setPrefersReduced] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Kichik nusxada (avatar) yorug‘lik va harakat kamayadi
+  const small = size <= 72;
+  const amp = Math.max(0, Math.min(1, amplitude));
+
+  // `prefers-reduced-motion` — harakat butunlay o‘chadi
   useEffect(() => {
     try {
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      setPrefersReduced(mq.matches);
-      const on = () => setPrefersReduced(mq.matches);
+      setReduced(mq.matches);
+      const on = () => setReduced(mq.matches);
       mq.addEventListener?.('change', on);
       return () => mq.removeEventListener?.('change', on);
     } catch { return; }
   }, []);
 
-  // WebGL mavjudligini faqat brauzerda aniqlaymiz
-  useEffect(() => { setWebgl(detectWebGL()); }, []);
-
-  // Sahna yaratish / yo‘q qilish
+  // Keshdan darhol yuklangan bo‘lsa (onLoad o‘tib ketmasin)
   useEffect(() => {
-    if (webgl !== true || failed) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    let scene: RobotScene | null = null;
-    try {
-      scene = createRobotScene({
-        canvas,
-        state,
-        lowPower: lowPower || prefersReduced,
-      });
-      sceneRef.current = scene;
-      scene.setAmplitude(amplitude);
-    } catch {
-      setFailed(true);
-      return;
-    }
+    const el = imgRef.current;
+    if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+  }, []);
 
-    const ro = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(() => sceneRef.current?.resize())
-      : null;
-    if (ro && canvas.parentElement) ro.observe(canvas.parentElement);
-    const onWin = () => sceneRef.current?.resize();
-    window.addEventListener('resize', onWin);
-    window.addEventListener('orientationchange', onWin);
-
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener('resize', onWin);
-      window.removeEventListener('orientationchange', onWin);
-      scene?.dispose();
-      sceneRef.current = null;
-    };
-    // `state` ataylab ro‘yxatda emas — u alohida effekt bilan yangilanadi
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [webgl, failed, lowPower, prefersReduced]);
-
-  // Holat va amplituda — sahna qayta qurilmasdan yangilanadi
-  useEffect(() => { sceneRef.current?.setState(state); }, [state]);
-  useEffect(() => { sceneRef.current?.setAmplitude(amplitude); }, [amplitude]);
-  useEffect(() => { sceneRef.current?.setOnTap(onClick ?? null); }, [onClick]);
-
-  // WebGL ishlamasa — SVG zaxira (funksiya to‘liq saqlanadi)
-  if (webgl === false || failed) {
+  // Rasm yuklanmasa — boshqa robot chizilmaydi, qisqa izoh ko‘rsatiladi
+  if (failed) {
     return (
-      <BuxRobotSvg
-        state={(state as BuxStateSvg)}
-        amplitude={amplitude}
-        size={size}
-        className={className}
-        onClick={onClick}
-        showLabel={showLabel}
-      />
+      <div
+        className={cx('flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/[.07] bg-white/[.03] p-4 text-center', className)}
+        style={{ width: size, minHeight: Math.round(size * 0.6) }}
+        data-bux-mascot="error"
+        data-bux-state={state}
+        role="img"
+        aria-label="BUXAI maskoti yuklanmadi"
+      >
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-500 text-[17px] font-black text-black">B</span>
+        <p className="text-[11.5px] leading-snug text-white/45">Maskot rasmi yuklanmadi.<br />AI CFO ishlashda davom etadi.</p>
+      </div>
     );
   }
 
+  /**
+   * Yakuniy o‘lcham. Ikki cheklov bor: `size` (px) va `maxVh` (ekran balandligi).
+   * `contain` bilan rasm hech qachon kesilmaydi/cho‘zilmaydi, lekin o‘ram ham
+   * rasmga mos bo‘lishi kerak — aks holda yon tomonlarda bo‘sh joy qoladi.
+   */
+  const vhWidth = (maxVh / 100) * 0.634; // 1vh ga to‘g‘ri keladigan rasm kengligi
+  const boxWidth = `min(${size}px, ${(vhWidth * 100).toFixed(2)}vh)`;
+
   return (
     <div
-      className={cx('relative flex flex-col items-center select-none', className)}
-      style={{ width: size }}
-      data-bux-3d="1"
+      className={cx('relative flex select-none flex-col items-center', className)}
+      style={{ width: '100%', maxWidth: small ? size : boxWidth }}
+      data-bux-mascot="1"
       data-bux-state={state}
-      role="img"
+      role={onClick ? 'group' : 'img'}
       aria-label={`BUXAI roboti — ${BUX_LABEL[state]}`}
     >
-      {/* Yorug‘lik hoshiyasi */}
+      {/*
+        Rasm o‘rami. `paddingBottom` o‘rniga aniq nisbat berilgan — shu bilan
+        yuklanish paytida sahifa sakramaydi (CLS 0).
+      */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-0 rounded-full blur-3xl"
+        className="relative w-full overflow-hidden"
         style={{
-          background: `radial-gradient(circle at 50% 46%, rgba(255,122,24,${(0.46 * glow).toFixed(2)}), rgba(255,77,46,${(0.14 * glow).toFixed(2)}) 44%, transparent 70%)`,
-          opacity: glow,
+          aspectRatio: small ? String(HEAD_ASPECT) : `${1 / aspect}`,
+          borderRadius: small ? '9999px' : undefined,
         }}
-      />
-
-      <canvas
-        ref={canvasRef}
         onClick={onClick}
-        className={cx('relative block w-full touch-manipulation', onClick && 'cursor-pointer')}
-        style={{ aspectRatio: `1 / ${aspect}`, height: 'auto' }}
-      />
+        {...(onClick ? { role: 'button', tabIndex: 0, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } } : {})}
+      >
+        {/* Mayin orqa yorug‘lik — rasm OSTIDA, robot ustida emas */}
+        {glow > 0 && !small && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-[6%] bottom-[4%] top-[10%] -z-10 rounded-full blur-3xl"
+            style={{
+              background: `radial-gradient(circle at 50% 62%, rgba(255,122,24,${(0.16 * glow).toFixed(3)}), transparent 68%)`,
+            }}
+          />
+        )}
 
-      {/* Holat yorlig‘i */}
-      {(label ?? showLabel) && (
+        <picture>
+          <source srcSet="/buxai/robot.webp" type="image/webp" />
+          <img
+            ref={imgRef}
+            src="/buxai/robot.png"
+            alt=""
+            aria-hidden
+            width={819}
+            height={1292}
+            draggable={false}
+            decoding="async"
+            // Birinchi ekranda ko‘rinadigan asosiy maskot — erta yuklanadi
+            loading="eager"
+            fetchPriority="high"
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            className={cx(
+              'absolute transition-opacity duration-500',
+              small ? 'h-auto max-w-none' : 'inset-0 h-full w-full object-contain',
+              loaded ? 'opacity-100' : 'opacity-0',
+              onClick && 'cursor-pointer',
+              !small && !reduced && MOTION[state],
+            )}
+            style={small ? {
+              // Avatar: boshga yaqinlashtirilgan (rasmning faqat bosh qismi)
+              width: `${(HEAD_ZOOM * 100).toFixed(2)}%`,
+              left: `${HEAD_LEFT.toFixed(2)}%`,
+              top: `${HEAD_TOP.toFixed(2)}%`,
+            } : {
+              // Gapirganda tebranish kuchi ovoz balandligiga bog‘lanadi
+              ['--mascot-amp' as string]: amp.toFixed(3),
+              transformOrigin: '50% 88%',
+              willChange: 'transform',
+            }}
+          />
+        </picture>
+
+        {/* Yuklanish indikatori — rasm kelguncha bo‘sh joy ko‘rinmaydi */}
+        {!loaded && (
+          <div aria-hidden className="absolute inset-0 grid place-items-center">
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-orange-500/25 border-t-orange-500" />
+          </div>
+        )}
+      </div>
+
+      {(label ?? showLabel) && !small && (
         <div className="relative mt-1 flex items-center gap-2 rounded-full border border-white/[.08] bg-black/40 px-3 py-1 backdrop-blur-xl">
           <span
             className="h-1.5 w-1.5 rounded-full"
