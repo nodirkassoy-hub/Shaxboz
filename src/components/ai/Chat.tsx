@@ -9,7 +9,7 @@ import { useT } from '@/lib/i18n';
 import { roleOf } from '@/lib/rbac';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
 import { BuxRobot, type BuxState } from './BuxRobot';
-import { RobotFace, RobotAvatar, type RobotMood } from './RobotFace';
+import type { RobotMood } from './mood';
 import { VoiceSettings } from './VoiceSettings';
 import { useVoice } from '@/lib/voice';
 import { answerToSpeech, moodForAnswer } from '@/lib/ai-speech';
@@ -27,6 +27,19 @@ export const INSIGHT_META = {
 const KIND = { fact: { label: 'FAKT', cls: 'border-pos/30 bg-pos/[.06]', badge: 'pos' as const }, estimate: { label: 'TAXMIN', cls: 'border-sky-500/30 bg-sky-500/[.06]', badge: 'info' as const }, recommendation: { label: 'TAVSIYA', cls: 'border-accent/30 bg-accent-soft', badge: 'accent' as const } };
 
 let seq = 1;
+/**
+ * `RobotMood` (10 xil, suhbat mantig‘i) → `BuxState` (8 xil, maskot holati).
+ * Bitta joyda — `Chat` ham, `AnswerView` ham shu funksiyani ishlatadi.
+ */
+function buxOf(m: RobotMood): BuxState {
+  return m === 'listening' || m === 'speaking' || m === 'thinking' ? m
+    : m === 'error' || m === 'concerned' ? 'warning'
+      : m === 'celebrating' || m === 'happy' || m === 'explaining' ? 'happy'
+        : m === 'surprised' ? 'surprised'
+          : m === 'waiting' ? 'idle'
+            : 'idle';
+}
+
 const STORE_KEY = 'finexpert.ai.history';
 
 export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPrompt?: string }) {
@@ -48,16 +61,6 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
   const [introAnswered, setIntroAnswered] = useState(false);
 
   const lastAnswer = useMemo(() => [...msgs].reverse().find((m) => m.answer)?.answer ?? null, [msgs]);
-  /**
-   * 3D robot holati — `RobotMood` (10 xil) dan `BuxState` (8 xil, 3D sahna)
-   * ga o‘girish. 3D robot drawer’ning yuqori qismida ko‘rinadi.
-   */
-  const bux = (m: RobotMood): BuxState =>
-    m === 'listening' || m === 'speaking' || m === 'thinking' ? m
-      : m === 'error' || m === 'concerned' ? 'warning'
-        : m === 'celebrating' || m === 'happy' ? 'happy'
-          : m === 'surprised' ? 'surprised'
-            : 'idle';
   /** Robotning joriy emotsiyasi — holat va oxirgi javob mazmunidan. */
   const mood: RobotMood = voice.listening
     ? 'listening'
@@ -157,43 +160,39 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
     <div className="flex h-full min-h-0 flex-col">
       <div className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4">
         {/*
-          HAQIQIY 3D ROBOT — drawer ichida ham ko‘rinadi.
-          Balandlik telefonda ixcham (36vh), katta ekranda 40vh, shunda
-          suhbat va savollar pastda qoladi. `lowPower` telefonda.
+          RASMIY MASKOT — drawer ichida ham ko‘rinadi (`public/buxai/robot.webp`).
+          Telefonda balandligi `clamp` bilan cheklanadi: robot butunlay ko‘rinadi
+          (bosh, qo‘llar, oyoqlar kesilmaydi), lekin suhbat maydoni ham qulay
+          qoladi. Hech qanday halqa/poydevor/nur qo‘shilmaydi.
         */}
         <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070707]">
-          <div className="mx-auto w-full max-w-[320px]">
+          <div className="mx-auto w-full max-w-[min(46vw,240px)] sm:max-w-[min(38vh,260px)]">
             <BuxRobot
-              state={introAnswered ? bux(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')}
+              state={introAnswered ? buxOf(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')}
               amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
-              size={320}
-              aspect={1.06}
-              glow={0.85}
+              size={300}
+              maxVh={34}
+              glow={0}
               label={false}
-              className="mx-auto !w-full !max-w-[320px]"
+              className="mx-auto"
               onClick={voice.sttEngine === 'none' ? undefined : askByVoice}
             />
           </div>
           {/* Holat satri — "AI CFO faol" uslubida */}
-          <div className="absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-xl border border-white/[.08] bg-black/55 px-2.5 py-1.5 backdrop-blur-md">
+          <div className="mt-1 flex items-center gap-2 px-3 pb-2.5">
             <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full',
-              bux(mood) === 'warning' ? 'bg-red-400' : bux(mood) === 'success' || bux(mood) === 'happy' ? 'bg-emerald-400' : 'bg-orange-400',
+              buxOf(mood) === 'warning' ? 'bg-red-400' : buxOf(mood) === 'success' || buxOf(mood) === 'happy' ? 'bg-emerald-400' : 'bg-orange-400',
               (voice.listening || voice.speaking || thinking) && 'animate-pulse')} />
             <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-white/75">
               {voice.listening ? 'Sizni tinglayapman…' : voice.speaking ? 'Javob beryapman…' : thinking ? 'Tahlil qilyapman…' : 'AI CFO faol — savol bering'}
             </span>
-            <span className="text-[9.5px] uppercase tracking-wider text-white/30">3D</span>
+            <span className="text-[9.5px] uppercase tracking-wider text-white/30">BUXAI</span>
           </div>
         </div>
 
-        {/* Robot salomlashuvi — ovozli suhbat shu yerdan boshlanadi */}
+        {/* Salomlashuv — katta maskot yuqorida, shuning uchun alohida yuz yo‘q */}
         <div className="flex gap-3">
-          <div className="flex flex-col items-center gap-1">
-            <RobotFace mood={introAnswered ? mood : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'happy')} size={compact ? 44 : 56} amplitude={voice.level} />
-            <span className={cx('text-[9.5px] font-medium', voice.speaking ? 'text-accent' : voice.listening ? 'text-pos' : 'text-t3')}>
-              {voice.listening ? 'Tinglayapman…' : voice.speaking ? 'Gapiryapman…' : thinking ? 'O‘ylayapman…' : 'AI CFO'}
-            </span>
-          </div>
+          <BuxAvatar state={introAnswered ? buxOf(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')} />
           <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-line bg-surface-2 px-4 py-3">
             <p className="text-[13.5px] font-semibold text-t1">{t('ai.greeting')}</p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-t2">{roleOf(role).persona.split(' ')[0]}, men kompaniyangizning buxgalteriya va operatsion ma’lumotlari asosida javob beraman. Har bir javobda <b className="text-pos">FAKT</b>, <b className="text-sky-500">TAXMIN</b> va <b className="text-accent">TAVSIYA</b> ajratib ko‘rsatiladi.</p>
@@ -233,10 +232,10 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
         ) : m.answer ? <AnswerView key={m.id} a={m.answer} onAction={(x) => act(x, m.answer!)} compact={compact}
             robotMood={speakingId === m.id ? 'speaking' : undefined} level={voice.level}
             onReplay={() => replay(m)} speaking={speakingId === m.id} onStop={voice.stop} /> : (
-          <div key={m.id} className="flex gap-3"><RobotAvatar mood={speakingId === m.id ? 'speaking' : 'happy'} size={32} /><div className="rounded-2xl rounded-tl-md border border-pos/25 bg-pos/[.06] px-4 py-2.5 text-[13px] text-t1">{m.text}</div></div>
+          <div key={m.id} className="flex gap-3"><BuxAvatar state={speakingId === m.id ? 'speaking' : 'idle'} /><div className="rounded-2xl rounded-tl-md border border-pos/25 bg-pos/[.06] px-4 py-2.5 text-[13px] text-t1">{m.text}</div></div>
         ))}
         {thinking && (
-          <div className="flex gap-3"><RobotAvatar mood="thinking" size={32} /><div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-line bg-surface-2 px-4 py-3 text-[12.5px] text-t3">
+          <div className="flex gap-3"><BuxAvatar state="thinking" /><div className="flex items-center gap-2 rounded-2xl rounded-tl-md border border-line bg-surface-2 px-4 py-3 text-[12.5px] text-t3">
             <span className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent" style={{ animationDelay: `${i * 120}ms` }} />)}</span> Bosh kitob va sub-kitoblar tahlil qilinmoqda…
           </div></div>
         )}
@@ -297,8 +296,10 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
   );
 }
 
-/** Kichik robot avatar (xabarlar uchun). */
-function AiAvatar() { return <RobotAvatar mood="happy" size={32} />; }
+/** Kichik avatar — rasmiy maskotning boshi (boshqa robot chizilmaydi). */
+function BuxAvatar({ state = 'idle', size = 32 }: { state?: BuxState; size?: number }) {
+  return <BuxRobot state={state} size={size} showLabel={false} glow={0} />;
+}
 
 function AnswerView({ a, onAction, compact, robotMood, level = 0, onReplay, speaking, onStop }: {
   a: AiAnswer; onAction: (x: AiAction) => void; compact?: boolean;
@@ -308,7 +309,7 @@ function AnswerView({ a, onAction, compact, robotMood, level = 0, onReplay, spea
   const meta = INSIGHT_META[a.insight] ?? INSIGHT_META.analysis;
   return (
     <div className="anim-rise flex gap-3">
-      <RobotFace mood={robotMood ?? moodForAnswer(a)} size={32} amplitude={level} idle={false} />
+      <BuxAvatar state={robotMood ? buxOf(robotMood) : buxOf(moodForAnswer(a))} size={32} />
       <div className="min-w-0 max-w-[96%] flex-1 rounded-2xl rounded-tl-md border border-line bg-surface-2 p-4">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className={cx('rounded-md border px-1.5 py-0.5 text-[10.5px] font-semibold', meta.tone)}>{meta.label}</span><Badge tone="warn">DEMO</Badge>

@@ -246,12 +246,29 @@ export default function AiPage() {
         <div className="relative grid gap-4 lg:grid-cols-[minmax(280px,44%)_1fr] xl:gap-6">
           {/* ── CHAP: robot ── */}
           <div className="flex flex-col items-center lg:sticky lg:top-4 lg:self-start">
-            <div className="relative w-full max-w-[460px]">
-              {/* Ostidagi to‘lqin — reference dizayndagi kabi robot poydevori */}
-              <WaveUnder amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.22) : 0.12}
-                active={voice.listening || voice.speaking} />
-              <BuxRobot state={mood} amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
-                size={440} className="mx-auto !w-full" onClick={voice.sttEngine === 'none' ? undefined : onMic} />
+            {/*
+              RASMIY MASKOT — `public/buxai/robot.webp` (819×1292, shaffof fon).
+              Original nisbat saqlanadi (`object-fit: contain`), hech qanday
+              halqa/poydevor/platforma qo‘shilmaydi. Ovoz to‘lqini robot
+              poydevoridan **pastga** — holat kartasi ustiga — ko‘chirildi.
+            */}
+            {/*
+              Robot o‘lchami: kenglik `size` bilan, balandlik esa `maxVh` bilan
+              cheklanadi. Telefonda 62vw → balandligi ~58vh (qulay), planshet va
+              kompyuterda esa to‘liq 440px (balandligi ~56vh) — ya’ni har qanday
+              ekranda butun robot ko‘rinadi, kesilmaydi.
+            */}
+            <div className="relative mx-auto w-full max-w-[min(62vw,300px)] sm:max-w-[min(58vh,440px)]">
+              <BuxRobot
+                state={mood}
+                amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
+                size={440}
+                maxVh={68}
+                glow={0}
+                label={false}
+                className="mx-auto"
+                onClick={voice.sttEngine === 'none' ? undefined : onMic}
+              />
             </div>
 
             {/* Holat kartasi — reference dizayndagi "AI CFO faol" bloki */}
@@ -453,54 +470,3 @@ function InsightsGrid({ onPick }: { onPick: (q: string) => void }) {
   );
 }
 
-/**
- * Robot poydevoridagi to‘lqin — reference dizayndagi audio chizig‘i.
- * Balandlik `amplitude` (mikrofon/gapirish) ga bog‘liq, `active` bo‘lmasa
- * sekin "nafas oladi". Sof CSS: 60 ta element + animatsiya, JS yo‘q.
- */
-function WaveUnder({ amplitude, active }: { amplitude: number; active: boolean }) {
-  const bars = 46;
-  const a = Math.max(0, Math.min(1, amplitude));
-  // Tirik to'lqin: har bir ustun o'z fazasida tebranadi. `active` bo'lmasa
-  // juda sekin "nafas oladi"; gapirganda amplituda bilan kuchli harakat.
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    if (!active) { setT(0); return; }
-    let raf = 0;
-    let start = 0;
-    const loop = (ts: number) => {
-      if (!start) start = ts;
-      setT((ts - start) / 1000);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [active]);
-
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[12%] z-10 flex h-12 items-center justify-center gap-[3px] px-5">
-      {Array.from({ length: bars }, (_, i) => {
-        const center = 1 - Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
-        const wave = active
-          ? Math.abs(Math.sin(t * 7 + i * 0.55)) * (0.45 + center * 0.55)
-          : Math.abs(Math.sin(i * 0.4)) * 0.18 + 0.06;
-        const h = Math.max(3, Math.min(40, (0.18 + wave * (0.55 + a * 0.9)) * 40));
-        return (
-          <span
-            key={i}
-            className="w-[2.5px] rounded-full"
-            style={{
-              height: `${h}px`,
-              background: active
-                ? 'linear-gradient(to top, rgba(255,77,46,.5), #FF8A1F, #FFC46B)'
-                : 'linear-gradient(to top, rgba(255,120,24,.25), rgba(255,138,31,.55))',
-              opacity: active ? 0.65 + center * 0.35 : 0.35,
-              boxShadow: active ? '0 0 6px rgba(255,138,31,.55)' : 'none',
-              transition: 'height 90ms linear, opacity 200ms',
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}

@@ -8,7 +8,7 @@
 import { useState } from 'react';
 import { Volume2, Mic, Bot, ShieldCheck, Check } from 'lucide-react';
 import { useVoice, VOICE_LANGS, VOICE_HINT } from '@/lib/voice';
-import { RobotFace } from '@/components/ai/RobotFace';
+import { BuxRobot } from '@/components/ai/BuxRobot';
 import { Card, CardHeader, Button, Badge, Field, cx } from '@/components/ui';
 
 export function VoiceSection() {
@@ -21,7 +21,13 @@ export function VoiceSection() {
         <CardHeader title="Robot ovozli yordamchi" subtitle="AI CFO javobni ovozda aytadi va mikrofon orqali savol oladi" icon={<Bot className="h-4 w-4" />}
           actions={<Badge tone={voice.engine === 'none' ? 'neg' : 'pos'}>{engineLabel}</Badge>} />
         <div className="flex items-center gap-4">
-          <RobotFace mood={voice.speaking ? 'speaking' : voice.listening ? 'listening' : 'happy'} size={88} amplitude={voice.level} />
+          <BuxRobot
+            state={voice.speaking ? 'speaking' : voice.listening ? 'listening' : 'idle'}
+            size={84}
+            amplitude={voice.level}
+            showLabel={false}
+            glow={0}
+          />
           <div className="min-w-0 flex-1 space-y-1.5 text-[12px]">
             <p className="flex items-center gap-1.5 text-t1"><Volume2 className={cx('h-3.5 w-3.5', voice.engine === 'none' ? 'text-t3' : 'text-pos')} />Ovoz chiqarish: {voice.engine === 'none' ? 'ulanmagan' : 'tayyor'}</p>
             <p className="flex items-center gap-1.5 text-t1"><Mic className={cx('h-3.5 w-3.5', voice.sttEngine !== 'none' ? 'text-pos' : 'text-t3')} />Mikrofon: {voice.sttEngine === 'server' ? 'server orqali (yozib yuboriladi)' : voice.sttEngine === 'browser' ? 'brauzer orqali' : 'qo‘llanmaydi'}</p>

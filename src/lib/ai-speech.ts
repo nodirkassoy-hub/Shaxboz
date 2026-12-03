@@ -12,7 +12,7 @@
  *    foydalanuvchi raqam qayerdan kelganini eshitadi.
  */
 import type { AiAnswer } from './ai';
-import type { RobotMood } from '@/components/ai/RobotFace';
+import type { RobotMood } from '@/components/ai/mood';
 
 const KIND_UZ = { fact: 'Fakt', estimate: 'Taxminiy hisob', recommendation: 'Tavsiya' } as const;
 
