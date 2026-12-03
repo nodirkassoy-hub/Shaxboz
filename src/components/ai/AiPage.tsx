@@ -26,6 +26,9 @@ import { VoiceSettings } from './VoiceSettings';
 import RadarPage from './RadarPage';
 import { insightCards } from '@/lib/ai';
 import type { AiAnswer } from '@/lib/ai';
+import { toEmotion } from './emotion';
+import { emotionController } from '@/lib/emotion-controller';
+import { useEmotion } from './useEmotion';
 
 type Tab = 'voice' | 'insights' | 'radar';
 
@@ -39,18 +42,27 @@ interface AskResponse {
   left?: number | null;
   limit?: number | null;
   error?: string;
+  /** Server aniqlagan emotsiya (Gemini yoki matn tahlili) */
+  emotion?: string;
+  intensity?: number;
+  segments?: { text: string; emotion: string; hold: number }[];
 }
 
 /** Robot holati uchun qisqa, professional matnlar (reference: "AI CFO faol"). */
 const BUX_STATUS: Record<BuxState, { title: string; sub: string }> = {
-  idle: { title: 'AI CFO faol', sub: 'Moliyaviy yordamchingiz' },
-  listening: { title: 'Sizni tinglayapman', sub: 'Savolingizni ayting…' },
-  thinking: { title: 'Tahlil qilyapman', sub: 'Kompaniya ma’lumotlari tekshirilmoqda' },
-  speaking: { title: 'Javob beryapman', sub: 'Ovoz bilan eshityapsiz' },
-  happy: { title: 'AI CFO faol', sub: 'Savolga tayyor' },
-  surprised: { title: 'Qiziq natija', sub: 'Raqamlar kutilganidan farq qiladi' },
+  idle: { title: 'AI CFO tayyor', sub: 'Moliyaviy yordamchingiz' },
+  listening: { title: 'AI CFO sizni tinglayapti…', sub: 'Savolingizni ayting' },
+  thinking: { title: 'AI CFO o‘ylayapti…', sub: 'Kompaniya ma’lumotlari tekshirilmoqda' },
+  speaking: { title: 'AI CFO javob bermoqda…', sub: 'Ovoz bilan eshityapsiz' },
+  happy: { title: 'Xush kelibsiz!', sub: 'Savolga tayyor' },
+  confused: { title: 'Aniqlashtiray…', sub: 'Savolni batafsil ayting' },
+  confident: { title: 'Ishonchli tavsiya', sub: 'Aniq raqamlarga asoslangan' },
+  sleepy: { title: 'Kutish rejimi', sub: 'Mikrofonni bosing — uyg‘onaman' },
+  excited: { title: 'Ajoyib natija!', sub: 'Ijobiy o‘sish aniqlandi' },
+  love: { title: 'Rahmat!', sub: 'Suhbatdan mamnunman' },
   warning: { title: 'Diqqat — xavf', sub: 'Moliyaviy ko‘rsatkichda ogohlantirish bor' },
-  success: { title: 'Yaxshi natija', sub: 'Ijobiy o‘sish aniqlandi' },
+  shy: { title: 'Tashakkur!', sub: 'Maqtovingiz uchun rahmat' },
+  error: { title: 'Xatolik', sub: 'Qayta urinib ko‘ring yoki matn bilan yozing' },
 };
 
 const SUGGESTIONS: { q: string; short: string }[] = [
@@ -73,6 +85,12 @@ export default function AiPage() {
   const [intent, setIntent] = useState<string>('overview');
   const [thinking, setThinking] = useState(false);
   const [engine, setEngine] = useState<'gemini' | 'rules' | null>(null);
+  /** Server aniqlagan emotsiya (Gemini `emotion` yoki matn tahlili) */
+  const [answerEmotion, setAnswerEmotion] = useState<BuxState | null>(null);
+  /** Emotsiya kuchi 0..1 — harakat va og‘iz amplitudasi */
+  const [intensity, setIntensity] = useState(0.6);
+  /** Ovoz segmentlari — gap bo‘yicha ifoda almashadi */
+  const segments = useRef<{ text: string; emotion: string; hold: number }[]>([]);
   const [gemini, setGemini] = useState<AskResponse['gemini'] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [limit, setLimit] = useState<{ left: number | null; limit: number | null } | null>(null);
@@ -119,7 +137,7 @@ export default function AiPage() {
     const q = question.trim();
     if (!q || busy.current) return;
     busy.current = true;
-    setAsked(q); setError(null); setThinking(true); setAnswerText(null);
+    setAsked(q); setError(null); setThinking(true); setAnswerText(null); setAnswerEmotion(null);
     voice.stop();
     try {
       const r = await fetch('/api/ai/ask', {
@@ -143,9 +161,19 @@ export default function AiPage() {
       if (j.left !== undefined) setLimit({ left: j.left ?? null, limit: j.limit ?? null });
       const text = j.answer ? answerToSpeech(j.answer) : '';
       setAnswerText(j.answer?.explain || j.answer?.blocks?.[0]?.text || text);
+      // Server aniqlagan ifoda — robot shunga o‘tadi
+      if (j.emotion) setAnswerEmotion(toEmotion(j.emotion, 'happy'));
+      if (typeof j.intensity === 'number') setIntensity(Math.max(0, Math.min(1, j.intensity)));
+      segments.current = j.segments || [];
       history.current = [...history.current, { role: 'user' as const, text: q }, { role: 'model' as const, text: j.answer?.explain || text }].slice(-8);
       setThinking(false);
       if (text && voice.settings.enabled) {
+        // Ovoz segmentlari — har gap o‘z ifodasi bilan
+        const segs = segments.current.map((sg) => ({
+          emotion: toEmotion(sg.emotion, 'speaking'),
+          hold: sg.hold,
+        }));
+        if (segs.length > 1) emotionController.playSegments(segs);
         void voice.speak(text).catch(() => undefined);
       }
     } catch {
@@ -180,15 +208,33 @@ export default function AiPage() {
     return Number.isFinite(pct as number) && panel?.alerts.some((a) => a.level === 'warn') === false;
   }, [answerText, panel]);
 
-  const mood: BuxState = voice.listening ? 'listening'
-    : thinking ? 'thinking'
-      : voice.speaking ? 'speaking'
-        : error ? 'warning'
+  /**
+   * Robot emotsiyasi — ustuvorlik tartibi bilan:
+   *   xatolik → tinglash → o‘ylash → gapirish → javob mazmuni → tinch.
+   * `answerEmotion` Gemini/qoida javobidan keladi (server aniqlaydi).
+   */
+  const mood: BuxState = error ? 'error'
+    : voice.listening ? 'listening'
+      : thinking ? 'thinking'
+        : voice.speaking ? 'speaking'
           : answerText
-            ? (panel?.alerts.some((a) => a.level === 'danger') || intent === 'tax' ? 'warning'
-              : (intent === 'profit' || intent === 'growth') ? 'success'
-                : surprise ? 'surprised' : 'happy')
+            ? (answerEmotion
+              ?? (panel?.alerts.some((a) => a.level === 'danger') || intent === 'tax' ? 'warning'
+                : (intent === 'profit' || intent === 'growth') ? 'confident'
+                  : surprise ? 'excited' : 'happy'))
             : 'idle';
+
+  /** Ovoz holati → emotsiya kontrolleri (tizim holatlari). */
+  useEffect(() => {
+    if (voice.listening) emotionController.setSystem('listening');
+    else if (thinking) emotionController.setSystem('thinking');
+    else if (voice.speaking) emotionController.setSystem('speaking');
+    else emotionController.setSystem(null);
+  }, [voice.listening, voice.speaking, thinking]);
+
+  useEffect(() => {
+    if (error) emotionController.set('error', { force: true, hold: 5000 });
+  }, [error]);
 
   const micHint = voice.sttEngine === 'none'
     ? 'Brauzerda mikrofon yo‘q — pastdagi matn maydonidan yozing'
@@ -275,11 +321,11 @@ export default function AiPage() {
             <div className="mt-1 flex w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/[.07] bg-[#0d0d0d]/80 px-3.5 py-2.5 backdrop-blur-xl">
               <span className={cx('relative grid h-6 w-6 shrink-0 place-items-center rounded-full',
                 mood === 'warning' ? 'bg-red-500/15 text-red-400'
-                  : mood === 'success' ? 'bg-emerald-500/15 text-emerald-400'
+                  : mood === 'confident' || mood === 'excited' ? 'bg-emerald-500/15 text-emerald-400'
                     : mood === 'thinking' ? 'bg-violet-500/15 text-violet-300'
                       : 'bg-emerald-500/15 text-emerald-400')}>
                 <span className={cx('h-2 w-2 rounded-full',
-                  mood === 'warning' ? 'bg-red-400' : mood === 'success' ? 'bg-emerald-400'
+                  mood === 'warning' ? 'bg-red-400' : mood === 'confident' || mood === 'excited' ? 'bg-emerald-400'
                     : mood === 'thinking' ? 'bg-violet-300' : 'bg-emerald-400',
                   (voice.listening || voice.speaking || thinking) && 'animate-pulse')} />
                 {(voice.listening || voice.speaking || thinking) && (

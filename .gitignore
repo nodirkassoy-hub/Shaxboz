@@ -8,7 +8,10 @@ next-env.d.ts
 # Server-side hisoblar (fayl drayveri) — maxfiy ma’lumot, repoga kirmaydi
 .data/
 .qa/
-qa-lab/
+# QA testlari repoga kiradi (faqat keraksiz chiqimlar emas)
+qa-lab/out.js
+qa-lab/node_modules/
+qa-lab/package-lock.json
 
 # Robot render (vaqtinchalik natijalar) — endi maskot rasm asosida
 .render/

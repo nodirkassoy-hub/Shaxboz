@@ -9,6 +9,9 @@ import { useT } from '@/lib/i18n';
 import { roleOf } from '@/lib/rbac';
 import { useBilling, useEntitlements } from '@/lib/billing/store';
 import { BuxRobot, type BuxState } from './BuxRobot';
+import { EMOTION_COLOR, EMOTION_LABEL, toEmotion } from './emotion';
+import { emotionController } from '@/lib/emotion-controller';
+import { useEmotion } from './useEmotion';
 import type { RobotMood } from './mood';
 import { VoiceSettings } from './VoiceSettings';
 import { useVoice } from '@/lib/voice';
@@ -28,16 +31,68 @@ const KIND = { fact: { label: 'FAKT', cls: 'border-pos/30 bg-pos/[.06]', badge: 
 
 let seq = 1;
 /**
- * `RobotMood` (10 xil, suhbat mantig‘i) → `BuxState` (8 xil, maskot holati).
+ * `RobotMood` (suhbat mantig‘i, 10 xil) → `BuxState` (maskot emotsiyasi).
  * Bitta joyda — `Chat` ham, `AnswerView` ham shu funksiyani ishlatadi.
  */
 function buxOf(m: RobotMood): BuxState {
-  return m === 'listening' || m === 'speaking' || m === 'thinking' ? m
-    : m === 'error' || m === 'concerned' ? 'warning'
-      : m === 'celebrating' || m === 'happy' || m === 'explaining' ? 'happy'
-        : m === 'surprised' ? 'surprised'
-          : m === 'waiting' ? 'idle'
-            : 'idle';
+  switch (m) {
+    case 'listening': return 'listening';
+    case 'speaking': return 'speaking';
+    case 'thinking': return 'thinking';
+    case 'error': return 'error';
+    case 'concerned': return 'warning';
+    case 'surprised': return 'excited';
+    case 'celebrating': return 'excited';
+    case 'explaining': return 'confident';
+    case 'happy': return 'happy';
+    default: return 'idle';
+  }
+}
+
+/** `/api/ai/chat` javobi (server shakli). */
+interface ChatResponse {
+  ok: boolean;
+  answer?: string;
+  speech?: string;
+  emotion?: string;
+  intensity?: number;
+  emotionLabel?: string;
+  askedEmotion?: string;
+  segments?: { text: string; emotion: string; hold: number }[];
+  language?: string;
+  engine?: 'gemini' | 'rules';
+  gemini?: { configured: boolean; used: boolean; model: string | null; latencyMs: number | null; error: string | null; numbersVerified: boolean | null; emotionSource?: string };
+  left?: number | null;
+  limit?: number | null;
+  error?: string;
+}
+
+/**
+ * Server javobini `AiAnswer` shakliga keltirish.
+ *
+ * Nega shunday: mavjud `AnswerView` FAKT/TAXMIN/TAVSIYA bloklarini chizadi
+ * va bu dizayn allaqachon tekshirilgan. Suhbat javobi shu tuzilishga
+ * joylanadi — yangi UI ixtiro qilinmaydi.
+ */
+function chatToAnswer(j: ChatResponse): AiAnswer {
+  const text = (j.answer || '').trim();
+  const g = j.gemini;
+  const engineNote = g?.used
+    ? `Manba: Gemini${g.model ? ` (${g.model})` : ''}${g.numbersVerified ? ' · raqamlar tekshirildi' : ''}.`
+    : g?.error
+      ? `Gemini ishlatilmadi: ${g.error}`
+      : 'Qoidaga asoslangan dvigatel ishlatildi.';
+  return {
+    title: j.emotionLabel || 'AI CFO javobi',
+    insight: j.emotion === 'warning' ? 'risk' : j.emotion === 'excited' ? 'opportunity' : 'analysis',
+    explain: text,
+    blocks: [
+      { kind: 'fact', text },
+      { kind: 'estimate', text: engineNote },
+    ],
+    actions: [],
+    sources: [],
+  } as AiAnswer;
 }
 
 const STORE_KEY = 'finexpert.ai.history';
@@ -59,18 +114,33 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [speakingId, setSpeakingId] = useState<number | null>(null);
   const [introAnswered, setIntroAnswered] = useState(false);
+  /** Serverdan kelgan emotsiya kuchi 0..1 — og‘iz/ekvalayzer shunga moslashadi */
+  const [intensity, setIntensity] = useState(0.6);
 
   const lastAnswer = useMemo(() => [...msgs].reverse().find((m) => m.answer)?.answer ?? null, [msgs]);
-  /** Robotning joriy emotsiyasi — holat va oxirgi javob mazmunidan. */
-  const mood: RobotMood = voice.listening
-    ? 'listening'
-    : voice.speaking
-      ? 'speaking'
-      : thinking
-        ? 'thinking'
-        : voice.error
-          ? 'error'
-          : lastAnswer ? moodForAnswer(lastAnswer) : 'waiting';
+
+  /**
+   * EMOTSIYA KONTROLLERI — robotning yagona holat manbai.
+   * Ovoz, o‘ylash, javob segmentlari — hammasi shu yerga yoziladi,
+   * shuning uchun animatsiyalar to‘qnashmaydi.
+   */
+  const emo = useEmotion();
+
+  /** Ovoz holati → tizim holati (tinglash / o‘ylash / gapirish). */
+  useEffect(() => {
+    if (voice.listening) emotionController.setSystem('listening');
+    else if (thinking) emotionController.setSystem('thinking');
+    else if (voice.speaking) emotionController.setSystem('speaking');
+    else emotionController.setSystem(null);
+  }, [voice.listening, voice.speaking, thinking]);
+
+  /** Xatolik — darhol ko‘rsatiladi (kutish yo‘q). */
+  useEffect(() => {
+    if (voice.error) emotionController.set('error', { force: true, hold: 5000 });
+  }, [voice.error]);
+
+  /** Ko‘rinadigan emotsiya: kontroller → zaxira mantiq. */
+  const mood: BuxState = emo.current ?? (lastAnswer ? buxOf(moodForAnswer(lastAnswer)) : 'idle');
 
   useEffect(() => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(msgs.slice(-30))); } catch { /* ignore */ } endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, thinking]);
   /** Server javob bermaganda (limit/tarmoq) — yolg‘on tahlil o‘rniga ochiq xabar. */
@@ -107,13 +177,44 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
     };
     void (async () => {
       try {
-        const r = await fetch('/api/ai/ask', {
+        /**
+         * Jonli suhbat endpointi: javob + emotsiya + ovoz segmentlari.
+         * Gemini kaliti bo‘lsa — AI javob; bo‘lmasa `engine: "rules"` va
+         * robot buni ochiq ko‘rsatadi (yashirmaydi).
+         */
+        const r = await fetch('/api/ai/chat', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ question: text, brand, companyId: filters.companyId, branchId: filters.branchId, from: filters.from, to: filters.to, currency: filters.currency }),
+          body: JSON.stringify({
+            question: text, brand,
+            companyId: filters.companyId, branchId: filters.branchId,
+            from: filters.from, to: filters.to, currency: filters.currency,
+            lang: voice.settings.lang.slice(0, 2),
+            history: msgs.filter((m) => m.text || m.answer)
+              .slice(-4)
+              .map((m) => ({ role: m.role === 'user' ? 'user' : 'model', text: m.text || m.answer?.explain || '' })),
+          }),
         });
         if (r.ok) {
-          const j = (await r.json()) as { answer?: AiAnswer; left?: number | null };
-          if (j.answer) { finish(j.answer); return; }
+          const j = (await r.json()) as ChatResponse;
+          if (j.ok && j.speech) {
+            // Server javobini `AiAnswer` shakliga keltiramiz (UI o‘sha ko‘rinishni chizadi)
+            const a = chatToAnswer(j);
+            finish(a);
+            // Emotsiya: segmentlar navbati (agar bo‘lsa) yoki yakuniy holat
+            if (j.emotion) {
+              const segs = (j.segments || []).map((sg) => ({
+                emotion: toEmotion(sg.emotion, toEmotion(j.emotion, 'happy')),
+                hold: sg.hold,
+              }));
+              if (segs.length > 1 && voice.settings.enabled && voice.settings.autoSpeak) {
+                emotionController.playSegments(segs);
+              } else {
+                emotionController.set(toEmotion(j.emotion, 'happy'), { force: true });
+              }
+            }
+            if (j.intensity !== undefined) setIntensity(j.intensity);
+            return;
+          }
         } else if (r.status === 402 || r.status === 429) {
           // Server kvotasi tugadi — mijozdagi hisobni ham yangilaymiz
           const j = (await r.json().catch(() => ({}))) as { error?: string };
@@ -168,8 +269,8 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
         <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070707]">
           <div className="mx-auto w-full max-w-[min(46vw,240px)] sm:max-w-[min(38vh,260px)]">
             <BuxRobot
-              state={introAnswered ? buxOf(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')}
-              amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
+              state={mood}
+              amplitude={voice.listening || voice.speaking ? Math.max(voice.level * intensity, 0.25) : 0}
               size={300}
               maxVh={34}
               glow={0}
@@ -180,11 +281,13 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
           </div>
           {/* Holat satri — "AI CFO faol" uslubida */}
           <div className="mt-1 flex items-center gap-2 px-3 pb-2.5">
-            <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full',
-              buxOf(mood) === 'warning' ? 'bg-red-400' : buxOf(mood) === 'success' || buxOf(mood) === 'happy' ? 'bg-emerald-400' : 'bg-orange-400',
-              (voice.listening || voice.speaking || thinking) && 'animate-pulse')} />
-            <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-white/75">
-              {voice.listening ? 'Sizni tinglayapman…' : voice.speaking ? 'Javob beryapman…' : thinking ? 'Tahlil qilyapman…' : 'AI CFO faol — savol bering'}
+            <span
+              className={cx('h-1.5 w-1.5 shrink-0 rounded-full',
+                (voice.listening || voice.speaking || thinking) && 'animate-pulse')}
+              style={{ background: EMOTION_COLOR[mood] }}
+            />
+            <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-white/75" data-bux-status>
+              {EMOTION_LABEL[mood]}
             </span>
             <span className="text-[9.5px] uppercase tracking-wider text-white/30">BUXAI</span>
           </div>
@@ -192,7 +295,7 @@ export function Chat({ compact, initialPrompt }: { compact?: boolean; initialPro
 
         {/* Salomlashuv — katta maskot yuqorida, shuning uchun alohida yuz yo‘q */}
         <div className="flex gap-3">
-          <BuxAvatar state={introAnswered ? buxOf(mood) : (voice.listening ? 'listening' : voice.speaking ? 'speaking' : 'idle')} />
+          <BuxAvatar state={mood} />
           <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-line bg-surface-2 px-4 py-3">
             <p className="text-[13.5px] font-semibold text-t1">{t('ai.greeting')}</p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-t2">{roleOf(role).persona.split(' ')[0]}, men kompaniyangizning buxgalteriya va operatsion ma’lumotlari asosida javob beraman. Har bir javobda <b className="text-pos">FAKT</b>, <b className="text-sky-500">TAXMIN</b> va <b className="text-accent">TAVSIYA</b> ajratib ko‘rsatiladi.</p>
