@@ -1,5 +1,4 @@
 /* Har bir modulni jsdom'da ochib: konsol xatosi, NaN, bo'sh ekran, error-boundary. */
-import { JSDOM } from 'jsdom';
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
@@ -9,28 +8,8 @@ import { App } from '@/components/shell/App';
 const fs = require('node:fs');
 const loader = loaderNS as any;
 
-export function mkDom(theme = 'dark') {
-  const dom = new JSDOM(`<!doctype html><html class="${theme}"><body><div id="root"></div></body></html>`, { url: 'http://localhost:3000/app', pretendToBeVisual: true });
-  const w = dom.window as any;
-  const g = globalThis as any;
-  g.window = w; g.document = w.document;
-  try { Object.defineProperty(g, 'navigator', { value: w.navigator, configurable: true }); } catch { /* mavjud */ }
-  g.self = w; g.sessionStorage = w.sessionStorage;
-  for (const k of ['HTMLElement', 'Element', 'Node', 'Event', 'MouseEvent', 'KeyboardEvent', 'HTMLInputElement', 'HTMLTextAreaElement', 'HTMLSelectElement', 'HTMLAnchorElement', 'SVGElement', 'DocumentFragment', 'getComputedStyle']) g[k] = w[k];
-  g.requestAnimationFrame = (cb: any) => setTimeout(() => cb(Date.now()), 0);
-  g.cancelAnimationFrame = (id: any) => clearTimeout(id);
-  g.ResizeObserver = w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
-  g.IntersectionObserver = w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
-  g.matchMedia = w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
-  w.Element.prototype.scrollIntoView = function () {};
-  g.scrollTo = () => {}; w.scrollTo = () => {};
-  const m = new Map<string, string>();
-  const ls = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => m.set(k, String(v)), removeItem: (k: string) => m.delete(k), clear: () => m.clear(), key: (i: number) => [...m.keys()][i] ?? null, get length() { return m.size; } };
-  Object.defineProperty(w, 'localStorage', { value: ls, configurable: true });
-  g.localStorage = ls;
-  g.IS_REACT_ACT_ENVIRONMENT = true;
-  return w;
-}
+import { mkDom } from './dom';
+export { mkDom };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Maktab ma’lumoti ham shu bazaga `seedSchoolDemo` orqali qo‘shiladi (store.init).
