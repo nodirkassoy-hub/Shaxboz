@@ -41,6 +41,18 @@ interface AskResponse {
   error?: string;
 }
 
+/** Robot holati uchun qisqa, professional matnlar (reference: "AI CFO faol"). */
+const BUX_STATUS: Record<BuxState, { title: string; sub: string }> = {
+  idle: { title: 'AI CFO faol', sub: 'Moliyaviy yordamchingiz' },
+  listening: { title: 'Sizni tinglayapman', sub: 'Savolingizni ayting…' },
+  thinking: { title: 'Tahlil qilyapman', sub: 'Kompaniya ma’lumotlari tekshirilmoqda' },
+  speaking: { title: 'Javob beryapman', sub: 'Ovoz bilan eshityapsiz' },
+  happy: { title: 'AI CFO faol', sub: 'Savolga tayyor' },
+  surprised: { title: 'Qiziq natija', sub: 'Raqamlar kutilganidan farq qiladi' },
+  warning: { title: 'Diqqat — xavf', sub: 'Moliyaviy ko‘rsatkichda ogohlantirish bor' },
+  success: { title: 'Yaxshi natija', sub: 'Ijobiy o‘sish aniqlandi' },
+};
+
 const SUGGESTIONS: { q: string; short: string }[] = [
   { q: 'Bu oy foydamiz qancha?', short: 'Bu oy foyda' },
   { q: 'Eng katta xarajatimiz nima?', short: 'Xarajatlar' },
@@ -154,11 +166,28 @@ export default function AiPage() {
   // STT natijasi baribir matn bo‘lib keladi — yuqoridagi callback uni yuboradi.
   const stt = voice.transcript;
 
+  /**
+   * Robot kayfiyati. Tartib muhim: jonli holatlar (tinglash/o‘ylash/gapirish)
+   * har doim ustun; keyin javobning mazmuni (xavf / o‘sish / hayrat).
+   * `surprised` — raqam kutilganidan keskin farq qilganda (masalan, foyda
+   * sezilarli sakragan yoki xarajat keskin oshgan), savol turi emas.
+   */
+  const surprise = useMemo(() => {
+    if (!answerText) return false;
+    const pct = panel?.facts
+      .map((f) => Number.parseFloat(String(f.value ?? '').replace(/[^\d.-]/g, '')))
+      .find((n) => Number.isFinite(n) && Math.abs(n) > 40);
+    return Number.isFinite(pct as number) && panel?.alerts.some((a) => a.level === 'warn') === false;
+  }, [answerText, panel]);
+
   const mood: BuxState = voice.listening ? 'listening'
     : thinking ? 'thinking'
       : voice.speaking ? 'speaking'
         : error ? 'warning'
-          : answerText ? (intent === 'tax' || intent === 'growth' ? 'warning' : (panel?.alerts.some((a) => a.level === 'danger') ? 'warning' : (intent === 'profit' ? 'success' : 'happy')))
+          : answerText
+            ? (panel?.alerts.some((a) => a.level === 'danger') || intent === 'tax' ? 'warning'
+              : (intent === 'profit' || intent === 'growth') ? 'success'
+                : surprise ? 'surprised' : 'happy')
             : 'idle';
 
   const micHint = voice.sttEngine === 'none'
@@ -217,9 +246,43 @@ export default function AiPage() {
         <div className="relative grid gap-4 lg:grid-cols-[minmax(280px,44%)_1fr] xl:gap-6">
           {/* ── CHAP: robot ── */}
           <div className="flex flex-col items-center lg:sticky lg:top-4 lg:self-start">
-            <div className="w-full max-w-[420px]">
+            <div className="relative w-full max-w-[460px]">
+              {/* Ostidagi to‘lqin — reference dizayndagi kabi robot poydevori */}
+              <WaveUnder amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.22) : 0.12}
+                active={voice.listening || voice.speaking} />
               <BuxRobot state={mood} amplitude={voice.listening || voice.speaking ? Math.max(voice.level, 0.25) : 0}
-                size={380} className="mx-auto !w-full" onClick={voice.sttEngine === 'none' ? undefined : onMic} />
+                size={440} className="mx-auto !w-full" onClick={voice.sttEngine === 'none' ? undefined : onMic} />
+            </div>
+
+            {/* Holat kartasi — reference dizayndagi "AI CFO faol" bloki */}
+            <div className="mt-1 flex w-full max-w-[380px] items-center gap-3 rounded-2xl border border-white/[.07] bg-[#0d0d0d]/80 px-3.5 py-2.5 backdrop-blur-xl">
+              <span className={cx('relative grid h-6 w-6 shrink-0 place-items-center rounded-full',
+                mood === 'warning' ? 'bg-red-500/15 text-red-400'
+                  : mood === 'success' ? 'bg-emerald-500/15 text-emerald-400'
+                    : mood === 'thinking' ? 'bg-violet-500/15 text-violet-300'
+                      : 'bg-emerald-500/15 text-emerald-400')}>
+                <span className={cx('h-2 w-2 rounded-full',
+                  mood === 'warning' ? 'bg-red-400' : mood === 'success' ? 'bg-emerald-400'
+                    : mood === 'thinking' ? 'bg-violet-300' : 'bg-emerald-400',
+                  (voice.listening || voice.speaking || thinking) && 'animate-pulse')} />
+                {(voice.listening || voice.speaking || thinking) && (
+                  <span className="absolute inset-0 animate-ping rounded-full border border-current opacity-30" />
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12px] font-semibold leading-tight text-white/90">{BUX_STATUS[mood].title}</p>
+                <p className="truncate text-[10.5px] text-white/40">{BUX_STATUS[mood].sub}</p>
+              </div>
+              {/* Kichik to‘lqin — gapirganda jonlanadi */}
+              <div aria-hidden className="flex h-5 items-center gap-[2px]">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <span key={i} className="w-[2px] rounded-full bg-orange-400/80"
+                    style={{
+                      height: voice.speaking || voice.listening ? `${5 + Math.abs(Math.sin((i + 1) * 1.3)) * 12}px` : `${3 + (i % 3) * 2}px`,
+                      transition: 'height 160ms ease-out',
+                    }} />
+                ))}
+              </div>
             </div>
 
             {/* Eshitilgan savol (pufakcha emas — bitta satr) */}
@@ -386,6 +449,37 @@ function InsightsGrid({ onPick }: { onPick: (q: string) => void }) {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Robot poydevoridagi to‘lqin — reference dizayndagi audio chizig‘i.
+ * Balandlik `amplitude` (mikrofon/gapirish) ga bog‘liq, `active` bo‘lmasa
+ * sekin "nafas oladi". Sof CSS: 60 ta element + animatsiya, JS yo‘q.
+ */
+function WaveUnder({ amplitude, active }: { amplitude: number; active: boolean }) {
+  const bars = 42;
+  const a = Math.max(0, Math.min(1, amplitude));
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[13%] z-10 flex h-10 items-end justify-center gap-[2px] px-6">
+      {Array.from({ length: bars }, (_, i) => {
+        const center = 1 - Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
+        const base = 0.16 + center * 0.55 + a * 0.85 * (0.35 + center * 0.65);
+        const h = Math.max(6, Math.min(38, base * 38));
+        return (
+          <span
+            key={i}
+            className="w-[2px] rounded-full bg-gradient-to-t from-orange-600/40 to-orange-400"
+            style={{
+              height: `${h}px`,
+              opacity: active ? 0.55 + center * 0.45 : 0.28 + center * 0.22,
+              transition: 'height 120ms ease-out, opacity 200ms',
+              animation: active ? `bux-wave 900ms ease-in-out ${i * 26}ms infinite alternate` : undefined,
+            }}
+          />
+        );
+      })}
     </div>
   );
 }

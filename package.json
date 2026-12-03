@@ -13,6 +13,8 @@
     "test:data": "tsx scripts/verify.ts"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^24.0.4",
     "@types/react": "^19.1.8",
@@ -27,6 +29,7 @@
     "read-excel-file": "^9.3.10",
     "recharts": "^2.15.4",
     "tailwindcss": "^4.1.11",
+    "three": "^0.187.0",
     "zustand": "^5.0.5"
   },
   "devDependencies": {

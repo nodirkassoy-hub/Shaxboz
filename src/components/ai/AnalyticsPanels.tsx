@@ -131,7 +131,9 @@ function MetricCard({ fact, cur, compact }: { fact: Fact; cur: Currency; compact
 /** Oddiy SVG grafik — tashqi kutubxonasiz, telefonda ham silliq. */
 function MiniChart({ chart, cur }: { chart: Chart; cur: Currency }) {
   const [hover, setHover] = useState<number | null>(null);
-  const pts = chart.points;
+  // Himoya: serverdan `points` kelmasa (yoki bo‘sh bo‘lsa) panel yiqilmasin.
+  // Bo‘sh grafik — javob shakli buzilgani belgisi, lekin sahifa ishlashda davom etadi.
+  const pts = Array.isArray(chart?.points) ? chart.points : [];
   if (!pts.length) return null;
   const max = Math.max(...pts.map((p) => Math.max(Math.abs(p.a), Math.abs(p.b ?? 0))), 1);
   const W = 300, H = 96;
